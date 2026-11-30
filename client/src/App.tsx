@@ -19,6 +19,13 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const StudyAssistant = lazy(() => import("./pages/StudyAssistant"));
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
+const BooksSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.BooksSuitePage })));
+const Book7AgriPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.Book7AgriPage })));
+const ThanawiyaSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.ThanawiyaSuitePage })));
+const MarketplaceSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.MarketplaceSuitePage })));
+const EngineeringSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.EngineeringSuitePage })));
+const AcademySuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.AcademySuitePage })));
+const B2BEnterprisePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.B2BEnterprisePage })));
 
 function AppRouter() {
   const [lang, setLangState] = useState<Language>(() => {
@@ -56,6 +63,13 @@ function AppRouter() {
               <Route path="/admin">{() => <AdminDashboard {...shared} />}</Route>
               <Route path="/study">{() => <StudyAssistant {...shared} />}</Route>
               <Route path="/library">{() => <LibraryPage {...shared} />}</Route>
+              <Route path="/books-suite">{() => <BooksSuitePage />}</Route>
+              <Route path="/books-suite/agriculture">{() => <Book7AgriPage />}</Route>
+              <Route path="/thanawiya">{() => <ThanawiyaSuitePage />}</Route>
+              <Route path="/marketplace">{() => <MarketplaceSuitePage />}</Route>
+              <Route path="/engineering-hub">{() => <EngineeringSuitePage />}</Route>
+              <Route path="/academy">{() => <AcademySuitePage />}</Route>
+              <Route path="/academy/b2b">{() => <B2BEnterprisePage />}</Route>
               <Route path="/404">{() => <NotFound />}</Route>
               <Route>{() => <NotFound />}</Route>
             </Switch>

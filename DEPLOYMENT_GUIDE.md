@@ -31,30 +31,23 @@ npm install
 ### 2. إعداد المتغيرات البيئية (`.env`):
 أنشئ ملف `.env` في المجلد الرئيسي للمشروع وضع المتغيرات التالية:
 ```env
-PORT=3000
+# انسخ .env.example إلى .env ثم املأ القيم. أهم المتغيرات:
 NODE_ENV=development
-
-# قاعدة البيانات (SQLite للتطوير المحلي أو PostgreSQL للإنتاج)
-DATABASE_URL=file:./dev.db
-
-# مفتاح الذكاء الاصطناعي (Gemini)
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# بوابة الدفع Paymob (Sandbox أو Live)
-PAYMOB_API_KEY=your_paymob_api_key_here
-PAYMOB_INTEGRATION_ID=your_integration_id_here
-PAYMOB_HMAC=your_hmac_secret_here
-
-# رمز تأسيس حساب المدير الأمني
-ADMIN_SETUP_TOKEN=mihwar_secure_admin_2026
-
-# الجلسات والأمان
-SESSION_SECRET=mihwar_super_secret_session_key_2026
+PORT=3000
+DATABASE_URL=mysql://mihwar:<MYSQL_PASSWORD>@db:3306/mihwar
+SESSION_SECRET=<نص عشوائي طويل>
+BOOTSTRAP_ADMIN_EMAIL=<بريد المدير>
+BOOTSTRAP_ADMIN_TOKEN=<رمز عشوائي طويل>
+PAYMOB_SECRET_KEY=
+PAYMOB_PUBLIC_KEY=
+PAYMOB_HMAC_SECRET=
+AI_API_KEY=
 ```
+ولّد الأسرار بالأمر: `openssl rand -base64 48`. لا تضع أي أسرار في ملفات التوثيق أو في الـ zip.
 
 ### 3. تهيئة وتحديث قاعدة البيانات:
 ```bash
-npm run db:push
+pnpm db:push
 ```
 
 ### 4. تشغيل خادم التطوير المباشر:

@@ -30,9 +30,9 @@ describe("Subjects Grid and Curriculum Integrity", () => {
     expect(values).toContain("UAE Ministry");
     expect(values).toContain("Egyptian Ministry");
     expect(values).toContain("Saudi Ministry");
-    expect(values).toContain("British / Cambridge");
+    expect(values).toContain("British (IGCSE/GCSE/A-Level)");
     expect(values).toContain("American");
-    expect(values).toContain("International Baccalaureate");
+    expect(values).toContain("IB");
   });
 
   it("localizes curriculum labels correctly in Arabic and English", () => {

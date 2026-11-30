@@ -19,18 +19,21 @@
 
 ---
 
-## 🗄️ 2. إنشاء قاعدة بيانات سحابية (Cloud Database):
+## 🗄️ 2. قاعدة البيانات (MySQL):
 
-لتخزين حسابات الطلاب، تقارير المعلمين، والحجوزات بشكل دائم على الإنترنت:
-* **الخيار الموصى به:** استخدم [Supabase](https://supabase.com) أو [Neon](https://neon.tech) (مجانية 100% لخطة البداية وتدعم PostgreSQL).
-* بمجرد إنشاء المشروع في Supabase أو Neon، انسخ **Connection String** وضعه في ملف `.env`:
+المنصة مبنية على **MySQL** عبر Drizzle (وليس PostgreSQL). الطريقة المعتمدة هي Docker Compose، فهو يشغّل MySQL وMinIO وCaddy معاً:
+* انسخ `.env.example` إلى `.env` واملأ القيم بأسرار **عشوائية طويلة** (لا تستخدم أي قيمة تجريبية):
    ```env
-   DATABASE_URL=postgresql://user:password@host:5432/mihwar
+   MYSQL_PASSWORD=...
+   MYSQL_ROOT_PASSWORD=...
+   DATABASE_URL=mysql://mihwar:<MYSQL_PASSWORD>@db:3306/mihwar
    ```
-* نفذ أمر التهيئة التلقائية:
+* شغّل الخدمات ثم أنشئ الجداول:
    ```bash
-   npm run db:push
+   docker compose up -d --build
+   docker compose exec app pnpm db:migrate
    ```
+* لو استخدمت قاعدة MySQL مُدارة خارجية، ضع رابطها في `DATABASE_URL` بصيغة `mysql://...`.
 
 ---
 
