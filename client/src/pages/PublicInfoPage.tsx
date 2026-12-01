@@ -5,6 +5,7 @@ import type { SharedPageProps } from "@/pages/Home";
 import { t } from "@/lib/i18n";
 
 const SUPPORT_PROFILE = "https://www.linkedin.com/in/amrabdelshafi2308/";
+const OFFICIAL_EMAIL = "info@mihwar-edu.com";
 
 type PublicInfoPageProps = SharedPageProps & {
   kind: "contact" | "privacy" | "terms";
@@ -34,13 +35,13 @@ export default function PublicInfoPage({ kind, lang, setLang, user, onLogin }: P
           {isContact ? (
             <>
               <p className="panel-description">
-                {t(lang, "For questions about Mihwar, contact the platform team through the public LinkedIn profile below.", "للاستفسارات المتعلقة بمِحور، تواصل مع فريق المنصة عبر الملف العام على LinkedIn.")}
+                {t(lang, "For questions about Mihwar, contact the platform team by email.", "للاستفسارات المتعلقة بمِحور، تواصل مع فريق المنصة عبر البريد الرسمي.")}
               </p>
               <p className="panel-description">
                 {t(lang, "“Mihwar-edu · Egypt” is the supplied platform display name and location; it does not by itself confirm a registered legal entity.", "«Mihwar-edu · مصر» هو اسم العرض والموقع المقدمَين للمنصة، ولا يثبت الاسم وحده تسجيل كيان قانوني.")}
               </p>
-              <a className="button button-primary" href={SUPPORT_PROFILE} target="_blank" rel="noopener noreferrer">
-                {t(lang, "Open LinkedIn contact profile", "فتح ملف التواصل على LinkedIn")}
+              <a className="button button-primary" href={`mailto:${OFFICIAL_EMAIL}`}>
+                {OFFICIAL_EMAIL}
                 <ExternalLink size={16} />
               </a>
             </>

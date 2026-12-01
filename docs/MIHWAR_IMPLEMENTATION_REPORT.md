@@ -76,3 +76,10 @@ Verified in the current environment before this report:
 - independent security review: no high-confidence findings
 
 External verification remains pending for email, Caddy/HTTPS, object storage, Paymob, PWA install, and restored production-like database data.
+
+## Visual and access update
+
+- The application received a practical dark engineering-and-agriculture visual identity using field-oriented navy, steel, cyan, green, and gold accents.
+- `info@mihwar-edu.com` is displayed on the public contact and shared footer.
+- The static suite locks every book chapter after the first, every engineering lesson after lesson 01, every academy lesson after the first lesson in each course, and all school subjects after the first subject in each country.
+- The pull request process was stopped and PR #2 was closed. No merge or deployment was performed.

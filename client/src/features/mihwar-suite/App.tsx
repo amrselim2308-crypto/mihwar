@@ -231,8 +231,8 @@ export default function App({
     })
   );
 
-  const activeUnitId = activeVolume.allUnits.some(
-    (u) => u.id === activeUnitByBook[activeBookId]
+  const activeUnitId = activeVolume.chapters.some(
+    (unit) => unit.id === activeUnitByBook[activeBookId]
   )
     ? activeUnitByBook[activeBookId]
     : activeVolume.chapters[0].id;
@@ -339,13 +339,19 @@ export default function App({
 
   const handleSelectUnit = useCallback(
     (unit: BookUnit) => {
+      if (
+        unit.category !== 'chapter' ||
+        unit.id !== activeVolume.chapters[0].id
+      ) {
+        return;
+      }
       if (activeTab !== 'full') {
         setActiveTab(tabForUnit(unit));
       }
       setActiveUnitId(unit.id);
       scrollToElement('reader');
     },
-    [activeTab, scrollToElement, setActiveUnitId]
+    [activeTab, activeVolume, scrollToElement, setActiveUnitId]
   );
 
   const handleChangeTab = useCallback(
@@ -356,21 +362,11 @@ export default function App({
           setActiveUnitId(activeVolume.chapters[0].id);
         }
       } else if (tab === 'appendices') {
-        const firstAppendix = activeVolume.appendices[0];
-        const currentIsAppendix = activeVolume.appendices.some(
-          (a) => a.id === activeUnitId
-        );
-        if (!currentIsAppendix && firstAppendix) {
-          setActiveUnitId(firstAppendix.id);
-        }
+        setActiveTab('chapters');
+        setActiveUnitId(activeVolume.chapters[0].id);
       } else if (tab === 'reflections') {
-        const firstReflection = activeVolume.reflections[0];
-        const currentIsReflection = activeVolume.reflections.some(
-          (r) => r.id === activeUnitId
-        );
-        if (!currentIsReflection && firstReflection) {
-          setActiveUnitId(firstReflection.id);
-        }
+        setActiveTab('chapters');
+        setActiveUnitId(activeVolume.chapters[0].id);
       }
     },
     [activeUnitId, activeVolume, setActiveUnitId]
@@ -408,61 +404,69 @@ export default function App({
 
   if (bookshelfMode === 'marketplace') {
     return (
-      <Suspense fallback={<HubFallback />}>
-      <MarketplaceHub
-        onSwitchMode={setBookshelfMode}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        initialDivision={marketDivision}
-        onJumpToThanawiyaCountry={(country) => {
-          setThanawiyaCountry(country);
-          setBookshelfMode('thanawiya');
-        }}
-        />
-      </Suspense>
+      <div className="mihwar-ecosystem">
+        <Suspense fallback={<HubFallback />}>
+          <MarketplaceHub
+            onSwitchMode={setBookshelfMode}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((prev) => !prev)}
+            initialDivision={marketDivision}
+            onJumpToThanawiyaCountry={(country) => {
+              setThanawiyaCountry(country);
+              setBookshelfMode('thanawiya');
+            }}
+          />
+        </Suspense>
+      </div>
     );
   }
 
   if (bookshelfMode === 'thanawiya') {
     return (
-      <Suspense fallback={<HubFallback />}>
-      <ThanawiyaHub
-        onSwitchMode={setBookshelfMode}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        initialCountry={thanawiyaCountry}
-        />
-      </Suspense>
+      <div className="mihwar-ecosystem">
+        <Suspense fallback={<HubFallback />}>
+          <ThanawiyaHub
+            onSwitchMode={setBookshelfMode}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((prev) => !prev)}
+            initialCountry={thanawiyaCountry}
+          />
+        </Suspense>
+      </div>
     );
   }
 
   if (bookshelfMode === 'engineering') {
     return (
-      <Suspense fallback={<HubFallback />}>
-      <EngineeringLibraryHub
-        onSwitchToLiterary={() => setBookshelfMode('literary')}
-        onSwitchMode={setBookshelfMode}
-        />
-      </Suspense>
+      <div className="mihwar-ecosystem">
+        <Suspense fallback={<HubFallback />}>
+          <EngineeringLibraryHub
+            onSwitchToLiterary={() => setBookshelfMode('literary')}
+            onSwitchMode={setBookshelfMode}
+          />
+        </Suspense>
+      </div>
     );
   }
 
   if (bookshelfMode === 'academy') {
     return (
-      <Suspense fallback={<HubFallback />}>
-      <AcademyHub
-        onSwitchMode={setBookshelfMode}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        initialTab={initialAcademyTab ?? queryInit.tab ?? 'courses'}
-        initialCourseId={initialCourseId ?? queryInit.course ?? 1}
-        />
-      </Suspense>
+      <div className="mihwar-ecosystem">
+        <Suspense fallback={<HubFallback />}>
+          <AcademyHub
+            onSwitchMode={setBookshelfMode}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((prev) => !prev)}
+            initialTab={initialAcademyTab ?? queryInit.tab ?? 'courses'}
+            initialCourseId={initialCourseId ?? queryInit.course ?? 1}
+          />
+        </Suspense>
+      </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#12363E] dark:bg-[#081418] dark:text-[#E5F2F3] transition-colors duration-200">
+    <div className="mihwar-ecosystem min-h-screen flex flex-col transition-colors duration-200">
       <Header
         bookTitle={activeVolume.title}
         prefaceAnchorId={activeVolume.preface.id}
