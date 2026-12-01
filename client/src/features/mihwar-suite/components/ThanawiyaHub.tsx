@@ -24,6 +24,7 @@ import {
 import { MihwarBrandIcon } from './MihwarBrandIcon';
 import { PlatformLauncherBar, PlatformMode } from './PlatformLauncherBar';
 import { PWAInstallButton } from './PWAInstallButton';
+import { LockedContentNotice } from '@/components/ContentAccessGate';
 
 interface ThanawiyaHubProps {
   onSwitchMode: (mode: PlatformMode) => void;
@@ -230,7 +231,7 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
             <div className="max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#D1FAE5] dark:bg-[#0F352A] border border-[#6EE7B7]/60 dark:border-[#1E6B52] text-[#065F46] dark:text-[#6EE7B7] text-xs sm:text-sm font-extrabold">
                 <Flame className="w-4 h-4" aria-hidden="true" />
-                <span>مجاني · مفتوح المصدر بالكامل لطلبة الثانوية العامة</span>
+                <span>الدرس الأول فقط متاح لكل مادة</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#084F5A] dark:text-white leading-tight">
@@ -287,7 +288,7 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                       {country.nameAr}
                     </span>
                     <span className="text-xs font-extrabold text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#0F352A] px-2.5 py-1 rounded-md">
-                      مجاني 100%
+                      الدرس الأول متاح
                     </span>
                   </div>
                   <p className="text-sm font-bold text-[#0B6E7A] dark:text-[#56C8CE]">
@@ -317,18 +318,20 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
               </p>
             </div>
             <span className="text-sm font-bold text-[#047857] dark:text-[#6EE7B7]">
-              ✓ مفتوح للجميع بدون اشتراك
+              ✓ الدرس الأول في كل مادة متاح
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {countrySubjects.map((subj) => {
               const isSelected = subj.id === activeSubject.id;
+              const isLocked = countrySubjects[0]?.id !== subj.id;
               return (
                 <button
                   key={subj.id}
                   type="button"
-                  onClick={() => setSelectedSubjectId(subj.id)}
+                  disabled={isLocked}
+                  onClick={() => !isLocked && setSelectedSubjectId(subj.id)}
                   className={`text-right p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                     isSelected
                       ? 'bg-[#084F5A] text-white border-[#084F5A] dark:bg-[#123842] dark:border-[#56C8CE] shadow-md'
@@ -343,7 +346,7 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                           : 'text-[#047857] dark:text-[#6EE7B7]'
                       }`}
                     >
-                      ملخص مجاني · مفتوح المصدر
+                      {isLocked ? 'محتوى مقفل' : 'الدرس الأول · متاح'}
                     </div>
                     <h3
                       className={`text-base font-extrabold leading-snug ${
@@ -362,6 +365,7 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                   >
                     {subj.summaryHook}
                   </p>
+                  {isLocked && <LockedContentNotice lang="ar" compact />}
                 </button>
               );
             })}
@@ -373,7 +377,7 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
           <div className="pb-5 border-b border-[#DCEBEB] dark:border-[#1B3A44] flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#0F352A] px-3 py-1 rounded-md border border-[#A7F3D0] dark:border-[#1E6B52]">
-                <span>مجاني · مفتوح المصدر</span>
+                <span>الدرس الأول · متاح فقط</span>
                 <span aria-hidden="true">·</span>
                 <span>{activeSubject.trackLabel}</span>
               </div>
@@ -407,6 +411,9 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                   key={idx}
                   className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#122A33] border border-[#CFE4E6] dark:border-[#1E404C] space-y-2.5 flex flex-col justify-between"
                 >
+                  {idx > 0 && <LockedContentNotice lang="ar" />}
+                  {idx === 0 && (
+                  <>
                   <div className="space-y-2">
                     <div className="text-sm font-extrabold text-[#0B6E7A] dark:text-[#56C8CE]">
                       {law.label}
@@ -421,6 +428,8 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                   <p className="text-sm text-[#1D4B54] dark:text-[#C5E4E8] leading-relaxed">
                     {law.note}
                   </p>
+                  </>
+                  )}
                 </div>
               ))}
             </div>
@@ -440,6 +449,13 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {activeSubject.traps.map((trap, idx) => {
                 const key = `${activeSubject.id}-trap-${idx}`;
+                if (idx > 0) {
+                  return (
+                    <div key={key} className="p-5 rounded-xl border border-[#D9C39E]">
+                      <LockedContentNotice lang="ar" />
+                    </div>
+                  );
+                }
                 const isOpen = revealedTraps[key] ?? true;
                 return (
                   <div
@@ -491,6 +507,13 @@ export const ThanawiyaHub: React.FC<ThanawiyaHubProps> = ({
                   const picked = quizAnswers[q.id];
                   const hasPicked = picked !== undefined;
                   const isCorrect = picked === q.correctIndex;
+                  if (qIdx > 0) {
+                    return (
+                      <div key={q.id} className="p-5 rounded-xl border border-[#DCEBEB] dark:border-[#1B3A44]">
+                        <LockedContentNotice lang="ar" />
+                      </div>
+                    );
+                  }
                   return (
                     <div
                       key={q.id}

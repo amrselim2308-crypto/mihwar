@@ -1,8 +1,28 @@
 import { z } from "zod";
 import { notifyOwner } from "./notification";
 import { adminProcedure, publicProcedure, router } from "./trpc";
+import { ENV } from "./env";
 
 export const systemRouter = router({
+  paymentReadiness: publicProcedure.query(() => {
+    const configured = [
+      ENV.paymobBaseUrl,
+      ENV.paymobCheckoutBaseUrl,
+      ENV.paymobSecretKey,
+      ENV.paymobPublicKey,
+      ENV.paymobHmacSecret,
+      ENV.paymobPaymentMethods,
+      ENV.paymobCurrency,
+      ENV.paymobNotificationUrl,
+      ENV.paymobRedirectionUrl,
+    ].every(value => Boolean(value));
+    return {
+      provider: "paymob",
+      configured,
+      sandboxVerified: false,
+      status: configured ? "awaiting_sandbox_verification" : "not_configured",
+    } as const;
+  }),
   health: publicProcedure
     .input(
       z.object({

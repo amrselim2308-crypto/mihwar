@@ -9,6 +9,8 @@ import { registerPaymobWebhook } from "./paymob";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { requireCsrf } from "./security";
+import { randomUUID } from "node:crypto";
 
 async function startServer() {
   if (process.env.NODE_ENV === "production") {
@@ -20,9 +22,27 @@ async function startServer() {
   const app = express();
   app.set("trust proxy", 1);
   const server = createServer(app);
+  app.use((req, res, next) => {
+    const requestId = randomUUID();
+    const startedAt = Date.now();
+    res.setHeader("X-Request-Id", requestId);
+    res.on("finish", () => {
+      console.info(JSON.stringify({
+        level: "info",
+        event: "http.request",
+        requestId,
+        method: req.method,
+        path: req.path,
+        statusCode: res.statusCode,
+        durationMs: Date.now() - startedAt,
+      }));
+    });
+    next();
+  });
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  app.use(requireCsrf);
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
   app.get("/api/platform/config.js", (_req, res) => {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
@@ -44,6 +64,22 @@ async function startServer() {
   } else {
     serveStatic(app);
   }
+  app.use((error: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (res.headersSent) {
+      next(error);
+      return;
+    }
+    const requestId = res.getHeader("X-Request-Id");
+    console.error(JSON.stringify({
+      level: "error",
+      event: "http.unhandled_error",
+      requestId: typeof requestId === "string" ? requestId : undefined,
+      method: req.method,
+      path: req.path,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    }));
+    res.status(500).json({ error: "Internal server error", requestId });
+  });
 
   const port = Number(process.env.PORT || "3000");
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid PORT");

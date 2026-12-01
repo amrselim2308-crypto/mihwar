@@ -1,4 +1,4 @@
-export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+export { COOKIE_NAME, ONE_DAY_MS } from "@shared/const";
 
 /** Navigate to Mihwar's self-hosted sign-in page. */
 export const startLogin = () => {

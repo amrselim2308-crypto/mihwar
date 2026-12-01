@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { MihwarBrandIcon } from './MihwarBrandIcon';
+import { LockedContentNotice } from '@/components/ContentAccessGate';
 import { PlatformLauncherBar, type PlatformMode } from './PlatformLauncherBar';
 import { PWAInstallButton } from './PWAInstallButton';
 import {
@@ -160,6 +161,11 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
       ACADEMY_TRACKS[0]
     );
   }, [activeCourse.trackId]);
+
+  const openLessonId = useMemo(
+    () => activeCourse.modules.flatMap((module) => module.lessons)[0]?.id ?? null,
+    [activeCourse]
+  );
 
   const activeCourseIndex = useMemo(() => {
     return filteredCourses.findIndex((c) => c.id === activeCourse.id);
@@ -893,6 +899,7 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
                               const isDone = Boolean(
                                 completedLessons[lesson.id]
                               );
+                              const isLocked = lesson.id !== openLessonId;
                               return (
                                 <div
                                   key={lesson.id}
@@ -902,8 +909,9 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
                                     <div className="flex items-center gap-3 min-w-0">
                                       <button
                                         type="button"
+                                        disabled={isLocked}
                                         onClick={() =>
-                                          toggleLessonComplete(lesson.id)
+                                          !isLocked && toggleLessonComplete(lesson.id)
                                         }
                                         aria-label={
                                           isDone
@@ -920,8 +928,9 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
                                       </button>
                                       <button
                                         type="button"
+                                        disabled={isLocked}
                                         onClick={() =>
-                                          toggleLessonExpand(lesson.id)
+                                          !isLocked && toggleLessonExpand(lesson.id)
                                         }
                                         className="text-right min-w-0 cursor-pointer"
                                       >
@@ -934,10 +943,16 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
                                         </h4>
                                       </button>
                                     </div>
+                                    {isLocked && (
+                                      <div className="px-4 sm:px-5 pb-4">
+                                        <LockedContentNotice lang="ar" />
+                                      </div>
+                                    )}
                                     <button
                                       type="button"
+                                      disabled={isLocked}
                                       onClick={() =>
-                                        toggleLessonExpand(lesson.id)
+                                        !isLocked && toggleLessonExpand(lesson.id)
                                       }
                                       aria-label={
                                         isExpanded ? 'طي الدرس' : 'فتح الدرس'
@@ -952,7 +967,7 @@ export const AcademyHub: React.FC<AcademyHubProps> = ({
                                     </button>
                                   </div>
 
-                                  {isExpanded && (
+                                  {isExpanded && !isLocked && (
                                     <div className="p-4 sm:p-5 space-y-4">
                                       {/* Key Terms */}
                                       {lesson.keyTerms.length > 0 && (

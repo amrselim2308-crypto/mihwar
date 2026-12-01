@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { MihwarBrandIcon } from './MihwarBrandIcon';
+import { LockedContentNotice } from '@/components/ContentAccessGate';
 import { PlatformLauncherBar, type PlatformMode } from './PlatformLauncherBar';
 import { PWAInstallButton } from './PWAInstallButton';
 import {
@@ -92,6 +93,7 @@ export const EngineeringLibraryHub: React.FC<EngineeringLibraryHubProps> = ({
   };
 
   const goToLesson = (num: number) => {
+    if (num > 1) return;
     setActiveLessonNum(num);
     setActiveTab('reader');
     const el = document.getElementById('eng-reader-stage');
@@ -488,16 +490,20 @@ export const EngineeringLibraryHub: React.FC<EngineeringLibraryHubProps> = ({
                               key={lesson.lessonNumber}
                               type="button"
                               onClick={() => goToLesson(lesson.lessonNumber)}
+                              disabled={lesson.lessonNumber > 1}
                               className={`w-full text-left px-2.5 py-2 rounded-md text-xs transition-colors cursor-pointer flex items-start gap-2 ${
                                 isActive
                                   ? 'bg-[#0B6E7A] text-white font-semibold'
                                   : 'text-[#173038] hover:bg-[#EFF6F6]'
-                              }`}
+                              } ${lesson.lessonNumber > 1 ? 'opacity-70 cursor-not-allowed' : ''}`}
                             >
                               <span className="font-mono shrink-0 tabular-nums opacity-80">
                                 {String(lesson.lessonNumber).padStart(2, '0')}.
                               </span>
                               <span className="leading-snug">{lesson.title}</span>
+                              {lesson.lessonNumber > 1 && (
+                                <LockedContentNotice lang="en" compact />
+                              )}
                             </button>
                           );
                         })}

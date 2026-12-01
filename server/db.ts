@@ -17,6 +17,8 @@ import {
 import { ENV } from "./_core/env";
 import { canTransitionBookingStatus, type BookingStatus, type BookingTransitionTarget } from "./booking-state";
 import type { PreparedPublicApplicationDocument } from "./teacher-application-documents";
+import { randomUUID } from "node:crypto";
+import { storagePut } from "./storage";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -251,6 +253,23 @@ export async function savePublicTeacherApplication(
   if (!db) throw new Error("Database is not available");
   const submissionDate = new Date().toISOString().slice(0, 10);
 
+  const preparedDocuments = await Promise.all(documents.map(async document => {
+    const extension = document.mimeType === "application/pdf" ? "pdf" : document.mimeType === "image/jpeg" ? "jpg" : "png";
+    const uploaded = await storagePut(
+      `mihwar/teacher-applications/${submissionDate}/${randomUUID()}.${extension}`,
+      document.fileContent,
+      document.mimeType,
+    );
+    return {
+      documentType: document.documentType,
+      originalName: document.originalName,
+      mimeType: document.mimeType,
+      fileSize: document.fileSize,
+      storageKey: uploaded.key,
+      retentionExpiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+    };
+  }));
+
   try {
     const saved = await db.transaction(async tx => {
       const duplicate = await tx.select({ id: teacherPublicApplications.id })
@@ -281,7 +300,7 @@ export async function savePublicTeacherApplication(
 
       if (documents.length) {
         await tx.insert(teacherPublicApplicationDocuments).values(
-          documents.map(document => ({ ...document, applicationId })),
+          preparedDocuments.map(document => ({ ...document, applicationId })),
         );
       }
       return true;
@@ -336,7 +355,7 @@ export async function getPublicTeacherApplicationDocument(id: number) {
     originalName: teacherPublicApplicationDocuments.originalName,
     mimeType: teacherPublicApplicationDocuments.mimeType,
     fileSize: teacherPublicApplicationDocuments.fileSize,
-    fileContent: teacherPublicApplicationDocuments.fileContent,
+    storageKey: teacherPublicApplicationDocuments.storageKey,
   }).from(teacherPublicApplicationDocuments)
     .innerJoin(teacherPublicApplications, eq(teacherPublicApplications.id, teacherPublicApplicationDocuments.applicationId))
     .where(eq(teacherPublicApplicationDocuments.id, id))
@@ -368,8 +387,11 @@ export async function getChildrenForGuardian(guardianUserId: number) {
 export async function addChildProfile(guardianUserId: number, fullName: string, grade: string, curriculum: string) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  await db.insert(studentProfiles).values({ guardianUserId, fullName, grade, curriculum });
-  return getChildrenForGuardian(guardianUserId);
+  const [result] = await db.insert(studentProfiles).values({ guardianUserId, fullName, grade, curriculum });
+  return {
+    profiles: await getChildrenForGuardian(guardianUserId),
+    createdProfileId: Number(result.insertId),
+  };
 }
 
 export async function getChildForGuardian(guardianUserId: number, childId: number) {

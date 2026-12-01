@@ -31,7 +31,7 @@ describe("self-hosted platform configuration", () => {
   it("binds signed sessions to the self-hosted application id", async () => {
     vi.stubEnv("MIHWAR_APP_ID", "mihwar-test");
     vi.stubEnv("SESSION_SECRET", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
-    const token = await sdk.signSession({ openId: "user-test", appId: "mihwar-test", name: "" });
+    const token = await sdk.signSession({ openId: "user-test", appId: "mihwar-test", name: "", sessionId: "test-session", sessionEpoch: 0 });
     expect(await sdk.verifySession(token)).toMatchObject({ openId: "user-test" });
     vi.stubEnv("MIHWAR_APP_ID", "different-project");
     expect(await sdk.verifySession(token)).toBeNull();

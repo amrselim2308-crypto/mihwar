@@ -264,9 +264,6 @@ export const Frontispiece: React.FC<FrontispieceProps> = ({
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#063840]/85 to-transparent"
                     />
-                    <span className="absolute bottom-2 right-2 text-xs font-extrabold text-white drop-shadow-xs">
-                      {book.bookNumberLabel}
-                    </span>
                   </div>
                   <div className="px-0.5 space-y-1">
                     <div
@@ -278,6 +275,14 @@ export const Frontispiece: React.FC<FrontispieceProps> = ({
                     >
                       {book.title}
                     </div>
+                    <div className="text-xs text-[#5E7E86] dark:text-[#A8C7CB] line-clamp-1">
+                      تأليف: {book.author}
+                    </div>
+                    {book.subtitle && (
+                      <div className="text-xs leading-relaxed text-[#274F57] dark:text-[#B4D3D8] line-clamp-2">
+                        {book.subtitle}
+                      </div>
+                    )}
                     <div className="text-xs font-extrabold text-[#047857] dark:text-[#6EE7B7]">
                       مجاني · PDF مفتوح
                     </div>
@@ -298,7 +303,7 @@ export const Frontispiece: React.FC<FrontispieceProps> = ({
               {/* Top Series & Platform Imprint */}
               <div className="space-y-1.5">
                 <p className="text-sm font-extrabold text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#0F352A] px-3 py-0.5 rounded-md inline-block">
-                  {volume.bookNumberLabel} · مفتوح المصدر ومجاني
+                  {volume.edition} · متاح للقراءة
                 </p>
                 <p className="text-base font-bold text-[#1D4B54] dark:text-[#B4D3D8]">
                   {volume.series}

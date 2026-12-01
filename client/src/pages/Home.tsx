@@ -12,11 +12,13 @@ import {
   Brain,
   Calculator,
   CalendarDays,
+  Leaf,
   ChevronDown,
   CircleCheck,
   Compass,
   Cpu,
   Dna,
+  Lightbulb,
   FlaskConical,
   Globe,
   Globe2,
@@ -29,11 +31,14 @@ import {
   ShieldCheck,
   Sparkles,
   UsersRound,
+  Search,
+  Wrench,
 } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import SiteShell, { SectionEyebrow } from "@/components/SiteShell";
 import TeacherCard from "@/components/TeacherCard";
 import { Subject3DIcon } from "@/components/Subject3DIcon";
+import { MihwarGlassIcon } from "@/components/MihwarGlassIcon";
 import { t, type Language } from "@/lib/i18n";
 import { curricula, curriculumLabel } from "@/lib/curricula";
 import type { CurrentUser } from "@/lib/types";
@@ -70,12 +75,14 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
   const [subject, setSubject] = React.useState("");
   const [grade, setGrade] = React.useState("");
   const [curriculum, setCurriculum] = React.useState("");
+  const [knowledgeQuery, setKnowledgeQuery] = React.useState("");
   const featured = trpc.teachers.search.useQuery({});
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
   const DownArrow = lang === "ar" ? ArrowDownLeft : ArrowDownRight;
 
   const search = () => {
     const params = new URLSearchParams();
+    if (knowledgeQuery.trim()) params.set("query", knowledgeQuery.trim());
     if (subject) params.set("subject", subject);
     if (grade) params.set("grade", grade);
     if (curriculum) params.set("curriculum", curriculum);
@@ -85,156 +92,202 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
   return (
     <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}>
       <main>
-        <section className="hero-section">
-          <div className="hero-texture" />
-          <div className="hero-library-decor" aria-hidden="true" />
-          <div className="hero-inner">
-            {/* Right Column in RTL: Title, Lead Text, Fixed Distinct Buttons, Three Stats Cards */}
-            <div className="hero-copy">
-              <div className="hero-kicker">
-                <span className="kicker-line" />
-                {t(lang, "PRIVATE TUTORING · UAE, EGYPTIAN & SAUDI CURRICULA", "دروس خصوصية · المناهج الإماراتية والمصرية والسعودية")}
-              </div>
-              <h1 className="hero-title">
-                {t(lang, "All Knowledge... in the Spirit of Understanding & Awareness", "كل المعارف.. بروح الفهم والوعي")}
-              </h1>
-              <p className="hero-lead">
-                {t(
-                  lang,
-                  "In Mihwar, we guide you from authentic understanding and absorption of meaning to deep awareness and real-world application — across diverse curricula and fields of study.",
-                  "في محور، نأخذك من الفهم الحقيقي واستيعاب المعنى، إلى مرحلة الوعي والإدراك العميق لما تتعلمه وتراه في الواقع — عبر مختلف التخصصات والمناهج."
-                )}
-              </p>
+        <section className="mihwar-landing-hero">
+          <div className="mihwar-hero-grid" aria-hidden="true" />
+          <div className="mihwar-orbital mihwar-orbital-one" aria-hidden="true" />
+          <div className="mihwar-orbital mihwar-orbital-two" aria-hidden="true" />
+          <div className="mihwar-earth-horizon" aria-hidden="true"><span className="mihwar-earth-shine" /></div>
 
-              {/* Distinct Action Buttons: "تصفح المعلمين" & "احجز حصة الآن" */}
-              <div className="hero-actions">
-                <Link href="/teachers" className="hero-action-btn hero-btn-browse">
-                  <span>{t(lang, "Browse Teachers", "تصفح المعلمين")}</span>
-                  <Arrow size={18} />
-                </Link>
-                <Link href="/teachers" className="hero-action-btn hero-btn-book">
-                  <CalendarDays size={18} />
-                  <span>{t(lang, "Book a Lesson Now", "احجز حصة الآن")}</span>
-                </Link>
-              </div>
-
-              {/* Three Stat Cards aligned with grid base */}
-              <div className="hero-stats-row">
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">10,000+</strong>
-                  <span className="hero-stat-label">{t(lang, "Students", "الطلاب")}</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">500+</strong>
-                  <span className="hero-stat-label">{t(lang, "Teachers", "المعلمون")}</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">1,200+</strong>
-                  <span className="hero-stat-label">{t(lang, "Purchases & Lessons", "المشتريات")}</span>
-                </div>
-              </div>
+          <div className="mihwar-hero-content">
+            <div className="mihwar-hero-kicker">
+              <span />
+              {t(lang, "MIHWAR · Knowledge and Awareness", "مِحور · المعرفة والوعي")}
             </div>
+            <h1 className="mihwar-hero-title">
+              {t(lang, "All knowledge — through understanding and awareness", "كل المعارف.. بروح الفهم والوعي")}
+            </h1>
+            <p className="mihwar-hero-lead">
+              {t(lang, "Mihwar is your gateway to discovering knowledge and understanding the world.", "منصة مِحور.. بوابتك لاكتشاف المعرفة وفهم العالم.")}
+            </p>
 
-            {/* Left Column in RTL: 16 Subject Cards Grid (4x4) */}
-            <div className="hero-visual hero-subjects-visual">
-              <div className="hero-subjects-grid-16">
-                {subjects.map(({ en, ar, colorClass }) => (
-                  <Link
-                    key={en}
-                    href={`/teachers?subject=${encodeURIComponent(en)}`}
-                    className={`hero-subject-card ${colorClass}`}
-                    title={t(lang, en, ar)}
-                  >
-                    <span className="hero-subject-icon-box">
-                      <Subject3DIcon name={ar} size={36} />
-                    </span>
-                    <span className="hero-subject-name">{t(lang, en, ar)}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-search-wrap">
-            <div className="hero-search-label">
-              <span>{t(lang, "A good place to begin", "بداية موفقة")}</span>
-              <span className="search-label-mark">M / 01</span>
-            </div>
-            <div className="hero-search">
-              <label>
-                <span>{t(lang, "Subject", "المادة")}</span>
-                <select value={subject} onChange={event => setSubject(event.target.value)}>
-                  <option value="">{t(lang, "Choose a subject", "اختر المادة")}</option>
-                  {subjects.map(item => (
-                    <option key={item.en} value={item.en}>
-                      {t(lang, item.en, item.ar)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t(lang, "Grade", "الصف")}</span>
-                <select value={grade} onChange={event => setGrade(event.target.value)}>
-                  <option value="">{t(lang, "Any grade", "كل الصفوف")}</option>
-                  {Array.from({ length: 12 }, (_, index) => (
-                    <option key={index + 1} value={`Grade ${index + 1}`}>
-                      {t(lang, `Grade ${index + 1}`, `الصف ${index + 1}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t(lang, "Curriculum", "المنهج")}</span>
-                <select value={curriculum} onChange={event => setCurriculum(event.target.value)}>
-                  <option value="">{t(lang, "Choose a curriculum", "اختر المنهج")}</option>
-                  {curricula.map(item => (
-                    <option key={item.value} value={item.value}>
-                      {curriculumLabel(item.value, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button className="button button-dark search-submit" onClick={search}>
-                {t(lang, "Explore teachers", "استكشف المعلمين")}
-                <Arrow size={17} />
+            <div className="mihwar-knowledge-search">
+              <Search size={19} aria-hidden="true" />
+              <input
+                value={knowledgeQuery}
+                onChange={event => setKnowledgeQuery(event.target.value)}
+                onKeyDown={event => { if (event.key === "Enter") search(); }}
+                aria-label={t(lang, "Search Mihwar", "البحث في مِحور")}
+                placeholder={t(lang, "Search for a subject, knowledge, course or content...", "ابحث عن موضوع، معرفة، دورة أو محتوى...")}
+              />
+              <button type="button" onClick={search}>
+                {t(lang, "Search", "ابحث")}
+                <Arrow size={16} />
               </button>
+            </div>
+
+            <div className="mihwar-learning-strip" aria-label={t(lang, "Learning journey", "مسار التعلم")}>
+              {[
+                [BookOpen, t(lang, "Learn", "نتعلم")],
+                [Compass, t(lang, "Discover", "نكتشف")],
+                [FlaskConical, t(lang, "Experiment", "نجرب")],
+                [Lightbulb, t(lang, "Innovate", "نبتكر")],
+                [Leaf, t(lang, "Build a better future", "نبني مستقبلًا أفضل")],
+              ].map(([Icon, label], index) => (
+                <React.Fragment key={String(label)}>
+                  <div className="mihwar-learning-step">
+                    <MihwarGlassIcon icon={Icon as typeof BookOpen} size={18} tone={index === 4 ? "gold" : index % 2 ? "green" : "teal"} />
+                    <span>{label as string}</span>
+                  </div>
+                  {index < 4 && <span className="mihwar-learning-arrow" aria-hidden="true">‹</span>}
+                </React.Fragment>
+              ))}
+            </div>
+
+            <div className="mihwar-pillars" aria-label={t(lang, "MIHWAR pillars", "مفاهيم مِحور")}>
+              {[
+                [GraduationCap, t(lang, "Education", "التعليم"), t(lang, "Learning that builds understanding", "تعلم يبني الفهم")],
+                [Compass, t(lang, "Discovery", "الاكتشاف"), t(lang, "Exploration that opens horizons", "استكشاف يفتح الآفاق")],
+                [FlaskConical, t(lang, "Experiment", "التجربة"), t(lang, "Experience that turns knowledge into practice", "خبرة تحوّل المعرفة إلى ممارسة")],
+                [Lightbulb, t(lang, "Innovation", "الابتكار"), t(lang, "Ideas that create meaningful possibilities", "أفكار تصنع إمكانيات ذات معنى")],
+                [Leaf, t(lang, "Sustainability", "الاستدامة"), t(lang, "Knowledge for people and the world", "معرفة للإنسان والعالم")],
+              ].map(([Icon, title, description]) => (
+                <article className="mihwar-pillar-card" key={String(title)}>
+                  <MihwarGlassIcon icon={Icon as typeof GraduationCap} size={28} tone={String(title) === "الاكتشاف" || String(title) === "Discovery" ? "green" : "teal"} />
+                  <div>
+                    <h2>{title as string}</h2>
+                    <p>{description as string}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Trust Ribbon */}
         <section className="trust-ribbon">
-          <div><BadgeCheck size={19} /><span>{t(lang, "100% Vetted Teacher Profiles", "ملفات معلّمين مراجعة ومعتمدة")}</span></div>
+          <div><BadgeCheck size={19} /><span>{t(lang, "Profiles reviewed before public listing", "تُراجع الملفات قبل عرضها للعامة")}</span></div>
           <div><BookOpen size={19} /><span>{t(lang, "UAE · EG · KSA Curricula Matching", "مطابقة تامة للمناهج (إماراتية، مصرية، سعودية)")}</span></div>
-          <div><UsersRound size={19} /><span>{t(lang, "Parent Progress Dashboard & Reports", "لوحة متابعة وتقارير فورية لولي الأمر")}</span></div>
+          <div><UsersRound size={19} /><span>{t(lang, "Parent portal for lesson tracking", "بوابة ولي الأمر لمتابعة الدروس")}</span></div>
           <div><Sparkles size={19} /><span>{t(lang, "Integrated AI Study Guide", "مساعد دراسي مدعوم بالذكاء الاصطناعي")}</span></div>
         </section>
 
-        {/* Flagship Course Banner: AI for Engineers */}
+        <section className="mihwar-about-section">
+          <div className="mihwar-about-orbit" aria-hidden="true" />
+          <div className="mihwar-about-copy">
+            <SectionEyebrow>{t(lang, "ABOUT MIHWAR", "عن مِحور")}</SectionEyebrow>
+            <h2>{t(lang, "Knowledge that helps us understand life.", "مِحور.. المعرفة التي تساعدنا على فهم الحياة")}</h2>
+            <p>{t(lang, "Mihwar connects knowledge with understanding, exploration, experience, and the real world.", "يربط محور المعرفة بالفهم والاستكشاف والخبرة والحياة الواقعية.")}</p>
+          </div>
+          <div className="mihwar-about-visual" aria-hidden="true">
+            <MihwarGlassIcon icon={Globe} size={42} tone="blue" />
+            <MihwarGlassIcon icon={Leaf} size={42} tone="green" />
+            <MihwarGlassIcon icon={Cpu} size={42} tone="teal" />
+          </div>
+        </section>
+
+        <section className="mihwar-explore-section">
+          <div className="section-heading">
+            <div>
+              <SectionEyebrow>{t(lang, "EXPLORE KNOWLEDGE", "استكشف المعرفة")}</SectionEyebrow>
+              <h2>{t(lang, "Real areas of learning, organized clearly.", "مجالات معرفة حقيقية، مترابطة بوضوح.")}</h2>
+            </div>
+          </div>
+          <div className="mihwar-content-cards">
+            {[
+              ["/books-suite", BookOpen, t(lang, "Library", "المكتبة"), t(lang, "Books and knowledge resources", "كتب وموارد معرفية")],
+              ["/academy", GraduationCap, t(lang, "Courses & programs", "الدورات والبرامج"), t(lang, "Structured professional learning", "تعلم مهني منظم")],
+              ["/thanawiya", Globe2, t(lang, "Education", "التعليم"), t(lang, "Curricula and learning resources", "مناهج ومصادر تعليمية")],
+              ["/academy", Award, t(lang, "Professional development", "التطوير المهني"), t(lang, "Skills for work and practice", "مهارات للعمل والممارسة")],
+              ["/study", Brain, t(lang, "MIHWAR AI", "ذكاء مِحور"), t(lang, "Study assistance and explanations", "مساعدة دراسية وشروحات")],
+              ["/engineering-hub", Wrench, t(lang, "Tools", "الأدوات"), t(lang, "Useful learning and engineering tools", "أدوات تعلم وهندسة مفيدة")],
+            ].map(([href, Icon, title, description]) => (
+              <Link href={String(href)} className="mihwar-content-card" key={String(title)}>
+                <MihwarGlassIcon icon={Icon as typeof BookOpen} size={30} tone={String(title) === "المكتبة" || String(title) === "Library" ? "gold" : "teal"} />
+                <div>
+                  <h3>{title as string}</h3>
+                  <p>{description as string}</p>
+                </div>
+                <Arrow size={16} />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mihwar-philosophy-section">
+          <div className="section-heading">
+            <div>
+              <SectionEyebrow>{t(lang, "WHY MIHWAR?", "لماذا مِحور؟")}</SectionEyebrow>
+              <h2>{t(lang, "A way of learning for life.", "طريقة للتعلم من أجل الحياة.")}</h2>
+            </div>
+          </div>
+          <div className="mihwar-philosophy-grid">
+            {[
+              [CircleCheck, t(lang, "Understand before memorizing", "نفهم قبل أن نحفظ")],
+              [Compass, t(lang, "Ask and explore", "نسأل ونبحث")],
+              [Globe2, t(lang, "Connect knowledge to life", "نربط المعرفة بالحياة")],
+              [Brain, t(lang, "Think independently", "نفكر باستقلالية")],
+              [Lightbulb, t(lang, "Keep learning", "نتعلم باستمرار")],
+            ].map(([Icon, label]) => (
+              <div className="mihwar-philosophy-item" key={String(label)}>
+                <MihwarGlassIcon icon={Icon as typeof CircleCheck} size={24} tone="green" />
+                <span>{label as string}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mihwar-everyone-section">
+          <div>
+            <SectionEyebrow>{t(lang, "KNOWLEDGE FOR EVERYONE", "المعرفة للجميع")}</SectionEyebrow>
+            <h2>{t(lang, "A continuous journey for every stage of life.", "رحلة مستمرة في مراحل الحياة المختلفة.")}</h2>
+            <p>{t(lang, "MIHWAR brings learning, curiosity, practice, and understanding into one coherent experience.", "يجمع مِحور التعلم والفضول والممارسة والفهم في تجربة واحدة مترابطة.")}</p>
+          </div>
+          <div className="mihwar-everyone-visual" aria-hidden="true">
+            <span className="mihwar-everyone-ring ring-one" />
+            <span className="mihwar-everyone-ring ring-two" />
+            <MihwarGlassIcon icon={UsersRound} size={44} tone="teal" />
+            <MihwarGlassIcon icon={BookOpen} size={44} tone="gold" />
+            <MihwarGlassIcon icon={Leaf} size={44} tone="green" />
+          </div>
+        </section>
+
+        <section className="mihwar-final-cta">
+          <div>
+            <SectionEyebrow>{t(lang, "BEGIN YOUR JOURNEY", "ابدأ رحلتك")}</SectionEyebrow>
+            <h2>{t(lang, "Begin your journey toward deeper understanding of the world.", "ابدأ رحلتك نحو فهم أعمق للعالم.")}</h2>
+            <p>{t(lang, "Discover knowledge, expand your horizons, and make learning part of life.", "اكتشف المعرفة، وسّع آفاقك، واجعل التعلم جزءًا من حياتك.")}</p>
+          </div>
+          <div className="mihwar-final-actions">
+            <Link href="/books-suite" className="mihwar-final-primary">{t(lang, "Start now", "ابدأ الآن")}<Arrow size={17} /></Link>
+            <Link href="/contact" className="mihwar-final-secondary">{t(lang, "Discover Mihwar", "اكتشف مِحور")}</Link>
+          </div>
+        </section>
+
+        {/* Product preview remains separate from the learning and enrollment flows. */}
         <section className="section py-8 pt-0">
           <div className="bg-gradient-to-r from-[#072420] via-[#041412] to-[#0a3832] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border-2 border-[#f59e0b]/40">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="bg-[#f59e0b] text-[#041210] text-[11px] font-black px-3 py-0.5 rounded-full uppercase tracking-wider">
-                    {t(lang, "🔥 TRENDING ON LINKEDIN", "🔥 الكورس الأكثر طلباً على LinkedIn")}
+                    {t(lang, "SOFTWARE PRODUCT PREVIEW", "معاينة منتج برمجي")}
                   </span>
                   <span className="bg-[#10b981]/20 text-[#6ee7b7] text-xs font-bold px-3 py-0.5 rounded-full border border-[#10b981]/30">
-                    {t(lang, "100% Practical · 11+ Yrs UAE & Egypt", "عملي 100% · خبرة 11+ عاماً بمشاريع الإمارات ومصر")}
+                    {t(lang, "Engineering · AI", "الهندسة · الذكاء الاصطناعي")}
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-3xl font-black text-white">
                   {t(
                     lang,
-                    "Connecting AI with Engineering Drawings & Plans - From Scratch to Pro",
-                    "ربط أدوات الذكاء الاصطناعي بالمخططات والخطط الهندسية - من الصفر للاحتراف"
+                    "AI Engineering Office",
+                    "مكتب الذكاء الاصطناعي الهندسي"
                   )}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed max-w-2xl">
                   {t(
                     lang,
-                    "Automate drawings, BOQs, schedules, and clash coordination with AI prompts and scripts. By Eng. Amr Selim.",
-                    "كورس عملي للمهندسين: أتمتة المخططات، الجداول، حصر الكميات، والـ Clash Coordination بضغطة زر. إشراف وتدريب م. عمرو سليم."
+                    "An independent software product concept for preparing engineering and shop drawings, BOQs, specifications, calculations and technical memos, coordination and clash reports, and project files in multiple formats. All outputs require qualified engineering review.",
+                    "تصور لمنتج برمجي مستقل لإعداد المخططات والرسومات التنفيذية، وجداول الكميات والمواصفات والحسابات والمذكرات الفنية، وتقارير التنسيق واكتشاف التعارضات، وتجهيز ملفات المشروع بصيغ متعددة. تتطلب جميع المخرجات مراجعة مهندس مختص."
                   )}
                 </p>
                 <div className="flex items-center gap-3 pt-1">
@@ -243,33 +296,30 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                   </div>
                   <div className="text-xs text-[#a7f3d0]">
                     <strong className="text-white block font-bold">{t(lang, "Eng. Amr Selim", "م. عمرو سليم")}</strong>
-                    <span className="text-[10px] text-[#cbd5e1]">{t(lang, "Senior Landscape & Infrastructure Engineer", "استشاري وخبير هندسة البنية التحتية واللاندسكيب")}</span>
+                    <span className="text-[10px] text-[#cbd5e1]">{t(lang, "Product concept", "تصور المنتج")}</span>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="/previews/ai_engineering_masterclass.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="button button-light font-bold text-xs sm:text-sm"
                   >
-                    <span>{t(lang, "Explore Course & Register", "استكشف تفاصيل الكورس وسجّل الآن")}</span>
+                    <span>{t(lang, "View software product preview", "استعرض معاينة المنتج البرمجي")}</span>
                     <Arrow size={16} />
                   </a>
-                  <a
-                    href="/previews/breakthroughs_and_courses.html"
-                    className="text-xs text-[#a7f3d0] hover:text-[#fef08a] transition underline underline-offset-4"
-                  >
-                    {t(lang, "View all STEM masterclasses", "استعراض كافة الانفرادات والكورسات")}
-                  </a>
+                  <Link href="/contact" className="text-xs text-[#a7f3d0] hover:text-[#fef08a] transition underline underline-offset-4">
+                    {t(lang, "Contact Mihwar", "تواصل مع مِحور")}
+                  </Link>
                 </div>
               </div>
               <div className="lg:col-span-4 bg-black/40 backdrop-blur-md rounded-xl p-4 border border-[#2dd4bf]/25 text-center space-y-2">
                 <span className="text-xs font-bold text-[#fef08a] block">
-                  {t(lang, "First Batch Early Bird", "عرض إطلاق الدفعة الأولى")}
+                  {t(lang, "Preview only", "معاينة فقط")}
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-[#fef08a] font-mono">490 AED</div>
-                <span className="text-[10px] text-gray-400 line-through block">1,200 AED</span>
-                <span className="text-[11px] text-[#34d399] block font-semibold">
-                  {t(lang, "18 Accredited Practical Hours", "18 ساعة عملية + شهادة معتمدة")}
+                <span className="text-sm text-[#e2ece6] block leading-relaxed">
+                  {t(lang, "Preview only. No pricing, licensing, accreditation or registration is offered or claimed.", "معاينة فقط. لا تُعرض أسعار أو تراخيص أو اعتمادات أو تسجيلات، ولا تُدّعى جاهزيتها.")}
                 </span>
               </div>
             </div>
@@ -277,7 +327,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
         </section>
 
         {/* Founder's Mission & Philosophy */}
-        <section className="section py-6 pt-0">
+        <section className="section py-6 pt-0" id="founder">
           <div className="bg-[#031411]/90 rounded-2xl p-6 sm:p-8 text-white border border-[#2dd4bf]/30 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-3 text-center flex flex-col items-center">
@@ -307,10 +357,10 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                 </p>
                 <div className="pt-2">
                   <a
-                    href="/previews/founder_vision.html"
+                    href="/#founder"
                     className="text-xs text-[#fef08a] hover:underline font-bold inline-flex items-center gap-1.5"
                   >
-                    <span>{t(lang, "Read the Founder's Full Declaration", "اقرأ ميثاق ورؤية المؤسس م. عمرو سليم كاملة ↗")}</span>
+                    <span>{t(lang, "Read the founder's message", "اقرأ رسالة المؤسس")}</span>
                   </a>
                 </div>
               </div>
@@ -453,7 +503,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
         <section className="teacher-invite"><div className="invite-orbit" /><div className="invite-copy"><SectionEyebrow>{t(lang, "FOR GREAT EDUCATORS", "للمعلمين المتميزين")}</SectionEyebrow><h2>{t(lang, "Your teaching deserves a thoughtful home.", "خبرتك التعليمية تستحق مساحة تليق بها.")}</h2><p>{t(lang, "Create a profile, share your approach and meet families looking for your subject and curriculum expertise.", "أنشئ ملفًا، وشارك أسلوبك، وتعرّف إلى أسر تبحث عن خبرتك في المادة والمنهج.")}</p><Link href="/teacher/apply" className="button button-light">{t(lang, "Become a Mihwar teacher", "انضم إلى معلمي محور")}<Arrow size={17} /></Link></div><div className="invite-aside"><span className="invite-number">01</span><span>{t(lang, "Applications are reviewed before a profile goes public.", "تُراجع الطلبات قبل إظهار أي ملف للعامة.")}</span></div></section>
 
-        <section className="section faq-section" id="faq"><div className="faq-heading"><SectionEyebrow>{t(lang, "GOOD TO KNOW", "معلومات مهمة")}</SectionEyebrow><h2>{t(lang, "A few helpful answers.", "إجابات مفيدة قبل البدء.")}</h2></div><div className="faq-list"><details><summary>{t(lang, "Which curricula can I search?", "ما المناهج التي يمكنني البحث عنها؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Search Egyptian, UAE and Saudi Ministry curricula, alongside British (including IGCSE, GCSE and A-Level), American, IB and CBSE curricula.", "يمكن البحث عن مناهج وزارات التعليم في مصر والإمارات والسعودية، إلى جانب المناهج البريطاني (ومنها IGCSE وGCSE وA-Level) والأمريكي وIB وCBSE.")}</p></details><details><summary>{t(lang, "Are teacher credentials verified?", "هل يتم التحقق من مؤهلات المعلم؟")}<ChevronDown size={17} /></summary><p>{t(lang, "A profile is kept out of public search until an administrator marks its credentials reviewed and approves it. Document upload is not enabled in this first release; verification must be completed through the operator's review process.", "لا يظهر الملف في البحث حتى تؤكد الإدارة مراجعة المؤهلات واعتماده. رفع الوثائق غير مفعّل في هذه النسخة الأولى، لذا يلزم إتمام التحقق عبر إجراءات المشغّل.")}</p></details><details><summary>{t(lang, "How does a lesson request work?", "كيف يعمل طلب الدرس؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Choose an approved teacher and propose a time. The request remains pending until the teacher confirms it. Once confirmed, the parent can proceed to the secure payment step; the booking is not paid until the payment provider confirms capture.", "اختر معلّمًا معتمدًا واقترح موعدًا. يبقى الطلب معلّقًا إلى أن يؤكده المعلم. بعد التأكيد يمكن لولي الأمر الانتقال إلى الدفع الآمن؛ ولا يُعد الحجز مدفوعًا إلا بعد تأكيد تحصيل المبلغ من بوابة الدفع.")}</p></details><details><summary>{t(lang, "Can I install Mihwar on my phone?", "هل يمكن تثبيت محور على الهاتف؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Mihwar is built as an installable web app. Native Android and iOS store apps are a later delivery phase.", "صُمم محور كتطبيق ويب قابل للتثبيت. تطبيقات متاجر Android وiOS مرحلة لاحقة.")}</p></details></div></section>
+        <section className="section faq-section" id="faq"><div className="faq-heading"><SectionEyebrow>{t(lang, "GOOD TO KNOW", "معلومات مهمة")}</SectionEyebrow><h2>{t(lang, "A few helpful answers.", "إجابات مفيدة قبل البدء.")}</h2></div><div className="faq-list"><details><summary>{t(lang, "Which curricula can I search?", "ما المناهج التي يمكنني البحث عنها؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Search Egyptian, UAE and Saudi Ministry curricula, alongside British (including IGCSE, GCSE and A-Level), American, IB and CBSE curricula.", "يمكن البحث عن مناهج وزارات التعليم في مصر والإمارات والسعودية، إلى جانب المناهج البريطاني (ومنها IGCSE وGCSE وA-Level) والأمريكي وIB وCBSE.")}</p></details><details><summary>{t(lang, "Are teacher credentials verified?", "هل يتم التحقق من مؤهلات المعلم؟")}<ChevronDown size={17} /></summary><p>{t(lang, "A profile is kept out of public search until an administrator reviews and approves it. Document uploads are temporarily paused while malware screening and a verified deletion process are prepared; applications can still be submitted without attachments.", "لا يظهر الملف في البحث حتى تراجعه الإدارة وتعتمده. رفع المستندات متوقف مؤقتًا لحين تجهيز فحص للبرمجيات الضارة وآلية حذف موثوقة؛ ويمكن إرسال الطلب دون مرفقات.")}</p></details><details><summary>{t(lang, "How does a lesson request work?", "كيف يعمل طلب الدرس؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Choose an approved teacher and propose a time. The request remains pending until the teacher confirms it. Once confirmed, the parent can proceed to the secure payment step; the booking is not paid until the payment provider confirms capture.", "اختر معلّمًا معتمدًا واقترح موعدًا. يبقى الطلب معلّقًا إلى أن يؤكده المعلم. بعد التأكيد يمكن لولي الأمر الانتقال إلى الدفع الآمن؛ ولا يُعد الحجز مدفوعًا إلا بعد تأكيد تحصيل المبلغ من بوابة الدفع.")}</p></details><details><summary>{t(lang, "Can I install Mihwar on my phone?", "هل يمكن تثبيت محور على الهاتف؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Mihwar is built as an installable web app. Native Android and iOS store apps are a later delivery phase.", "صُمم محور كتطبيق ويب قابل للتثبيت. تطبيقات متاجر Android وiOS مرحلة لاحقة.")}</p></details></div></section>
       </main>
     </SiteShell>
   );

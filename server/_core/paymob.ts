@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
+import { capturedPaymentMatchesAttempt, splitMinorAmount, type PaymobCallback } from "../payments/paymob-domain";
 import type { Express, Request, Response } from "express";
 import { and, desc, eq } from "drizzle-orm";
 import { ENV } from "./env";
 import { getDb } from "../db";
+import { writeAuditEvent } from "./audit";
 import {
   bookingRequests, teacherProfiles, users,
   paymentAttempts, providerWebhookEvents, financialLedgerEntries,
@@ -46,8 +48,8 @@ function paymobConfig() {
   return { baseUrl, methods: parsePaymentMethods(), currency: ENV.paymobCurrency };
 }
 export function splitPaymobAmount(totalMinor: number) {
-  const platform = Math.round(totalMinor * 3000 / 10000);
-  return { platform, teacher: totalMinor - platform };
+  const split = splitMinorAmount(totalMinor);
+  return { platform: split.platformMinor, teacher: split.teacherMinor };
 }
 function makeCheckoutUrl(clientSecret: string) {
   paymobConfig();
@@ -152,6 +154,8 @@ export async function createPaymobCheckout(input: {
     platformAmountMinor: shares.platform, teacherAmountMinor: shares.teacher,
     commissionBps: 3000, status: "created", idempotencyKey,
     activeBookingId: booking.id, specialReference,
+    hourlyRateSnapshotMinor: teacher.hourlyRate * 100,
+    durationSnapshotMinutes: booking.durationMinutes,
     expiresAt,
   });
   const paymentAttemptId = Number((inserted as any).insertId);
@@ -214,13 +218,14 @@ export async function createPaymobCheckout(input: {
   }
 }
 
-async function processTransactionCallback(obj: any, payloadHash: string) {
+async function processTransactionCallback(obj: PaymobCallback, payloadHash: string) {
   const db = await getDb();
   if (!db) throw new Error("Database is unavailable");
   const transactionId = asText(obj?.id);
   const orderId = asText(obj?.order?.id);
   if (!transactionId || !orderId) throw new Error("Callback is missing transaction/order identifiers");
   const eventId = `${transactionId}:${payloadHash.slice(0, 24)}`;
+  let processingResult: "processed" | "rejected" | "needs_review" = "processed";
   try {
     await db.transaction(async (tx) => {
       await tx.insert(providerWebhookEvents).values({
@@ -230,6 +235,7 @@ async function processTransactionCallback(obj: any, payloadHash: string) {
       const rows = await tx.select().from(paymentAttempts).where(eq(paymentAttempts.paymobOrderId, orderId)).limit(1).for("update");
       const attempt = rows[0];
       const updateEvent = async (processingStatus: "processed" | "rejected" | "needs_review") => {
+        processingResult = processingStatus;
         await tx.update(providerWebhookEvents).set({
           paymentAttemptId: attempt?.id ?? null, processingStatus, processedAt: new Date(),
         }).where(and(eq(providerWebhookEvents.provider, "paymob"), eq(providerWebhookEvents.providerEventId, eventId)));
@@ -246,17 +252,14 @@ async function processTransactionCallback(obj: any, payloadHash: string) {
         await updateEvent("needs_review");
         return;
       }
-      const currency = asText(obj.currency);
-      const amount = Number(obj.amount_cents);
-      const integrationId = Number(obj.integration_id);
       const configuredMethods = new Set(parsePaymentMethods());
-      const capturedAmount = obj.paid_amount_cents ?? obj.captured_amount ?? obj.amount_cents;
-      const amountOk = Number.isSafeInteger(amount) && amount === attempt.amountMinor &&
-        (capturedAmount === null || capturedAmount === undefined || Number(capturedAmount) === attempt.amountMinor);
-      const providerStateOk = obj.success === true && obj.pending === false &&
-        obj.error_occured !== true && obj.is_voided !== true && obj.is_refunded !== true &&
-        (obj.is_standalone_payment === true || obj.is_capture === true);
-      if (currency !== attempt.currency || !amountOk || !configuredMethods.has(integrationId)) {
+      const callbackValidation = capturedPaymentMatchesAttempt({
+        callback: obj,
+        attemptAmountMinor: attempt.amountMinor,
+        attemptCurrency: attempt.currency,
+        configuredIntegrationIds: configuredMethods,
+      });
+      if (!callbackValidation.valid) {
         await tx.update(paymentAttempts).set({ status: "requires_review", providerPayloadHash: payloadHash, activeBookingId: null }).where(eq(paymentAttempts.id, attempt.id));
         await updateEvent("needs_review");
         return;
@@ -265,7 +268,7 @@ async function processTransactionCallback(obj: any, payloadHash: string) {
         await updateEvent("processed");
         return;
       }
-      if (!providerStateOk) {
+      if (!callbackValidation.providerStateMatches) {
         const terminalFailure = obj.success === false || obj.error_occured === true || obj.is_voided === true;
         if (terminalFailure) {
           await tx.update(paymentAttempts).set({ status: "failed", paymobTransactionId: transactionId, providerPayloadHash: payloadHash, activeBookingId: null }).where(eq(paymentAttempts.id, attempt.id));
@@ -295,7 +298,7 @@ async function processTransactionCallback(obj: any, payloadHash: string) {
       ]);
       await updateEvent("processed");
     });
-    return "processed";
+    return processingResult;
   } catch (error) {
     if (duplicateKey(error)) return "duplicate";
     throw error;
@@ -361,22 +364,59 @@ export function registerPaymobWebhook(app: Express) {
     try {
       const body = req.body;
       if (Buffer.byteLength(JSON.stringify(body ?? null), "utf8") > 256 * 1024) {
+        await writeAuditEvent({
+          action: "payment.paymob_webhook",
+          entityType: "payment_webhook",
+          outcome: "failure",
+          requestId: req.get("X-Request-Id")?.slice(0, 64) ?? null,
+          ipAddress: req.ip?.slice(0, 64) ?? null,
+          actorUserId: null,
+          metadata: { reason: "payload_too_large" },
+        });
         res.status(413).json({ ok: false, error: "Callback payload too large" });
         return;
       }
       if (body?.type !== "TRANSACTION" || !body?.obj) {
+        await writeAuditEvent({
+          action: "payment.paymob_webhook",
+          entityType: "payment_webhook",
+          outcome: "failure",
+          requestId: req.get("X-Request-Id")?.slice(0, 64) ?? null,
+          ipAddress: req.ip?.slice(0, 64) ?? null,
+          actorUserId: null,
+          metadata: { reason: "unsupported_callback" },
+        });
         res.status(400).json({ ok: false, error: "Unsupported callback type" });
         return;
       }
       const hmac = typeof req.query.hmac === "string" ? req.query.hmac : undefined;
       if (!verifyPaymobHmac(body.obj, hmac)) {
+        await writeAuditEvent({
+          action: "payment.paymob_webhook",
+          entityType: "payment_webhook",
+          outcome: "failure",
+          requestId: req.get("X-Request-Id")?.slice(0, 64) ?? null,
+          ipAddress: req.ip?.slice(0, 64) ?? null,
+          actorUserId: null,
+          metadata: { reason: "invalid_signature" },
+        });
         res.status(401).json({ ok: false, error: "Invalid callback signature" });
         return;
       }
       const result = await processTransactionCallback(body.obj, safeJsonHash(body));
+      await writeAuditEvent({
+        actorUserId: null,
+        action: "payment.paymob_webhook",
+        entityType: "payment_webhook",
+        entityId: asText(body.obj.id).slice(0, 64) || null,
+        outcome: result === "processed" || result === "duplicate" ? "success" : "failure",
+        requestId: req.get("X-Request-Id")?.slice(0, 64) ?? null,
+        ipAddress: req.ip?.slice(0, 64) ?? null,
+        metadata: { result },
+      });
       res.status(200).json({ ok: true, result });
     } catch (error) {
-      console.error("[Paymob webhook] Processing failed:", error instanceof Error ? error.message : "unknown");
+      console.error(JSON.stringify({ level: "error", event: "payment.paymob_webhook_failed", errorType: error instanceof Error ? error.name : "UnknownError" }));
       res.status(500).json({ ok: false });
     }
   });

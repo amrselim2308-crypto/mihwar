@@ -4,6 +4,7 @@ import { BookUnit } from '../data/bookData';
 import { BookVolume } from '../data/booksRegistry';
 import { OrnamentalDivider } from './BookOrnaments';
 import { BookPageFrame } from './BookPageFrame';
+import { LockedContentNotice } from '@/components/ContentAccessGate';
 
 interface TableOfContentsProps {
   volume: BookVolume;
@@ -59,12 +60,14 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
               {volume.chapters.map((chapter) => {
                 const isActive = chapter.id === activeUnitId;
                 const isBookmarked = bookmarks.includes(chapter.id);
+                const isLocked = chapter.id !== volume.chapters[0].id;
 
                 return (
                   <button
                     key={chapter.id}
                     type="button"
                     onClick={() => onSelectUnit(chapter)}
+                    disabled={isLocked}
                     className={`group w-full text-right py-4 px-3 -mx-3 rounded-lg transition-colors cursor-pointer flex items-start justify-between gap-4 ${
                       isActive
                         ? 'bg-[#E6F6F7] dark:bg-[#13323C]'
@@ -99,6 +102,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                       <h4 className="font-editorial font-bold text-xl sm:text-2xl text-[#12363E] dark:text-[#F0FAFA] group-hover:text-[#0B6E7A] dark:group-hover:text-[#7AD7DC] transition-colors">
                         {chapter.title}
                       </h4>
+                      {isLocked && <LockedContentNotice lang="ar" compact />}
 
                       {chapter.subtitle && (
                         <p className="mt-1 text-sm sm:text-base leading-relaxed text-[#274F57] dark:text-[#B4D3D8]">
@@ -137,6 +141,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                   <button
                     key={unit.id}
                     type="button"
+                    disabled
                     onClick={() => onSelectUnit(unit)}
                     className={`group w-full text-right py-3.5 px-3 -mx-3 rounded-lg transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                       isActive
@@ -169,6 +174,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                       <h4 className="font-editorial font-bold text-lg sm:text-xl text-[#12363E] dark:text-[#F0FAFA] group-hover:text-[#0B6E7A] dark:group-hover:text-[#7AD7DC] transition-colors">
                         {unit.title}
                       </h4>
+                      <LockedContentNotice lang="ar" compact />
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0 text-xs sm:text-sm font-bold text-[#274F57] dark:text-[#B4D3D8] tabular-nums">

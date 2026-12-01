@@ -37,13 +37,13 @@ export const PRINT_BOOK_PDF_URL = '/books/ala-hafat-albadihi-print.pdf';
 
 export const BOOK_META = {
   series: 'مشروع مِحور الأدبي والفكري — الخماسية',
-  title: 'الكتاب الأول: طلمبة في الظهيرة',
-  shortTitle: 'طلمبة في الظهيرة',
+  title: 'على حافة البديهي',
+  shortTitle: 'على حافة البديهي',
   subtitle: 'عن البدايات، وهشاشة البديهي، وتغير الخرائط في التجربة الإنسانية',
   author: 'عمرو سليم',
   edition: 'منصة مِحور — نسخة كاملة مطولة',
   totalPages: 60,
-  nextBookTitle: 'الكتاب الثاني: «على حافة الجدول»',
+  nextBookTitle: 'الكتاب الثاني: «أقنعة في ميزان الطريق»',
 };
 
 export const COVER_META = {

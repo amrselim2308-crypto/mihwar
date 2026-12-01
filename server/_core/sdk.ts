@@ -1,4 +1,4 @@
-import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+import { COOKIE_NAME, ONE_DAY_MS } from "@shared/const";
 import { ForbiddenError } from "@shared/_core/errors";
 import { parse as parseCookieHeader } from "cookie";
 import type { Request } from "express";
@@ -6,11 +6,17 @@ import { SignJWT, jwtVerify } from "jose";
 import type { User } from "../../drizzle/schema";
 import * as db from "../db";
 import { ENV } from "./env";
+import { randomUUID } from "node:crypto";
+import { eq, and } from "drizzle-orm";
+import { revokedSessions, users } from "../../drizzle/schema";
+import { getDb } from "../db";
 
 export type SessionPayload = {
   openId: string;
   appId: string;
   name: string;
+  sessionId: string;
+  sessionEpoch: number;
 };
 
 export type AuthenticatedUser = User;
@@ -28,10 +34,14 @@ class SDKServer {
     openId: string,
     options: { expiresInMs?: number; name?: string } = {},
   ): Promise<string> {
+    const database = await getDb();
+    const rows = database ? await database.select({ sessionEpoch: users.sessionEpoch }).from(users).where(eq(users.openId, openId)).limit(1) : [];
     return this.signSession({
       openId,
       appId: ENV.appId,
       name: options.name || "",
+      sessionId: randomUUID(),
+      sessionEpoch: rows[0]?.sessionEpoch ?? 0,
     }, options);
   }
 
@@ -40,9 +50,9 @@ class SDKServer {
     options: { expiresInMs?: number } = {},
   ): Promise<string> {
     const issuedAt = Date.now();
-    const expiresInMs = options.expiresInMs ?? ONE_YEAR_MS;
+    const expiresInMs = options.expiresInMs ?? ONE_DAY_MS;
     const expirationSeconds = Math.floor((issuedAt + expiresInMs) / 1000);
-    return new SignJWT({ openId: payload.openId, appId: payload.appId, name: payload.name })
+    return new SignJWT({ openId: payload.openId, appId: payload.appId, name: payload.name, sessionId: payload.sessionId, sessionEpoch: payload.sessionEpoch })
       .setProtectedHeader({ alg: "HS256", typ: "JWT" })
       .setIssuedAt(Math.floor(issuedAt / 1000))
       .setExpirationTime(expirationSeconds)
@@ -53,9 +63,9 @@ class SDKServer {
     if (!cookieValue) return null;
     try {
       const { payload } = await jwtVerify(cookieValue, this.getSessionSecret(), { algorithms: ["HS256"] });
-      const { openId, appId, name } = payload as Record<string, unknown>;
-      if (typeof openId !== "string" || !openId || appId !== ENV.appId || typeof name !== "string") return null;
-      return { openId, appId: String(appId), name };
+      const { openId, appId, name, sessionId, sessionEpoch } = payload as Record<string, unknown>;
+      if (typeof openId !== "string" || !openId || appId !== ENV.appId || typeof name !== "string" || typeof sessionId !== "string" || !sessionId || typeof sessionEpoch !== "number") return null;
+      return { openId, appId: String(appId), name, sessionId, sessionEpoch };
     } catch {
       return null;
     }
@@ -71,6 +81,13 @@ class SDKServer {
     if (!session) throw ForbiddenError("Invalid session cookie");
     const user = await db.getUserByOpenId(session.openId);
     if (!user) throw ForbiddenError("User not found");
+    if (session.sessionEpoch !== (user.sessionEpoch ?? 0)) throw ForbiddenError("Session revoked");
+    const database = await getDb();
+    if (database) {
+      const revoked = await database.select({ id: revokedSessions.id }).from(revokedSessions)
+        .where(and(eq(revokedSessions.userId, user.id), eq(revokedSessions.sessionId, session.sessionId))).limit(1);
+      if (revoked.length) throw ForbiddenError("Session revoked");
+    }
     return user;
   }
 }

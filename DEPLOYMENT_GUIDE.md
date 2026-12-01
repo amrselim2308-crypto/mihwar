@@ -16,8 +16,8 @@
 
 ## 🚀 2. متطلبات التشغيل المحلي (Prerequisites)
 
-- **Node.js:** الإصدار 18 أو 20 فما فوق.
-- **npm** أو **pnpm** أو **bun**.
+- **Node.js:** الإصدار 22.x.
+- **pnpm:** الإصدار 10.18.0 عبر Corepack.
 
 ---
 
@@ -25,7 +25,8 @@
 
 ### 1. تثبيت الحزم البرمجية:
 ```bash
-npm install
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
 ### 2. إعداد المتغيرات البيئية (`.env`):
@@ -38,21 +39,31 @@ DATABASE_URL=mysql://mihwar:<MYSQL_PASSWORD>@db:3306/mihwar
 SESSION_SECRET=<نص عشوائي طويل>
 BOOTSTRAP_ADMIN_EMAIL=<بريد المدير>
 BOOTSTRAP_ADMIN_TOKEN=<رمز عشوائي طويل>
+PUBLIC_APP_URL=https://mihwar-edu.com
+EMAIL_API_URL=https://api.resend.com/emails
+EMAIL_API_KEY=
+EMAIL_FROM=MIHWAR <info@mihwar-edu.com>
 PAYMOB_SECRET_KEY=
 PAYMOB_PUBLIC_KEY=
 PAYMOB_HMAC_SECRET=
+PAYMOB_PAYMENT_METHODS=
 AI_API_KEY=
 ```
 ولّد الأسرار بالأمر: `openssl rand -base64 48`. لا تضع أي أسرار في ملفات التوثيق أو في الـ zip.
 
 ### 3. تهيئة وتحديث قاعدة البيانات:
 ```bash
-pnpm db:push
+pnpm db:migrate
 ```
+
+تتطلب حماية الدخول ومحددات الاستخدام المشترك تشغيل جميع migrations حتى `0010_phase_a_auth_hardening.sql`.
+يُخزن مفتاح TOTP مشفراً اعتماداً على `SESSION_SECRET`؛ يجب الاحتفاظ به ثابتاً وعدم تدويره دون خطة لإعادة إعداد MFA.
+روابط التحقق واستعادة الحساب لا تُرسل إلا بعد إعداد واجهة بريد متوافقة مع Resend عبر `EMAIL_API_URL` و`EMAIL_API_KEY` و`EMAIL_FROM` و`PUBLIC_APP_URL`.
+لا تشغّل migration على قاعدة بيانات إنتاج قبل نسخ احتياطي وتجربة الاستعادة والتحقق من البيانات اليتيمة في migration `0009`.
 
 ### 4. تشغيل خادم التطوير المباشر:
 ```bash
-npm run dev
+pnpm dev
 ```
 افتح المتصفح على: `http://localhost:3000` أو المنفذ المحدد.
 
@@ -62,8 +73,8 @@ npm run dev
 
 لبناء وتجهيز ملفات الإنتاج المجمعة والمحسنة:
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ---

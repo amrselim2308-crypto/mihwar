@@ -23,7 +23,7 @@ export const ColophonFooter: React.FC<ColophonFooterProps> = ({ volume }) => {
               </p>
             </div>
             <h2 className="font-editorial font-bold text-2xl text-[#084F5A] dark:text-[#E5F2F3]">
-              {volume.bookNumberLabel}: {volume.title}
+              {volume.title}
             </h2>
             <p className="text-sm text-[#3F636B] dark:text-[#9FC2C7] leading-relaxed">
               تأليف {volume.author} · {volume.edition} · يليه {volume.nextBookTitle}

@@ -27,7 +27,7 @@ export const ENV = {
   get paymobSecretKey() { return process.env.PAYMOB_SECRET_KEY ?? ""; },
   get paymobPublicKey() { return process.env.PAYMOB_PUBLIC_KEY ?? ""; },
   get paymobHmacSecret() { return process.env.PAYMOB_HMAC_SECRET ?? ""; },
-  get paymobPaymentMethods() { return process.env.PAYMOB_PAYMENT_METHODS ?? ""; },
+  get paymobPaymentMethods() { return process.env.PAYMOB_PAYMENT_METHODS ?? process.env.PAYMOB_INTEGRATION_ID ?? ""; },
   get paymobCurrency() { return process.env.PAYMOB_CURRENCY ?? ""; },
   get paymobNotificationUrl() { return process.env.PAYMOB_NOTIFICATION_URL ?? ""; },
   get paymobRedirectionUrl() { return process.env.PAYMOB_REDIRECTION_URL ?? ""; },

@@ -33,7 +33,7 @@ CREATE TABLE `payment_attempts` (
   KEY `payment_attempts_parent_idx` (`parentUserId`),
   KEY `payment_attempts_status_idx` (`status`)
 ) ENGINE=InnoDB;
-
+--> statement-breakpoint
 CREATE TABLE `provider_webhook_events` (
   `id` int NOT NULL AUTO_INCREMENT,
   `provider` varchar(32) NOT NULL,
@@ -48,7 +48,7 @@ CREATE TABLE `provider_webhook_events` (
   UNIQUE KEY `provider_webhook_event_unique` (`provider`,`providerEventId`),
   KEY `provider_webhook_payment_idx` (`paymentAttemptId`)
 ) ENGINE=InnoDB;
-
+--> statement-breakpoint
 CREATE TABLE `financial_ledger_entries` (
   `id` int NOT NULL AUTO_INCREMENT,
   `paymentAttemptId` int NOT NULL,

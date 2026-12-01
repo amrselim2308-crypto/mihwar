@@ -9,6 +9,12 @@ import { publicPlatformScript } from "./server/_core/publicConfig";
 function vitePluginPublicRuntimeConfig(): Plugin {
   return {
     name: "mihwar-public-runtime-config",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        return html.replace("</head>", '    <script type="module" src="/api/platform/config.js"></script>\n  </head>');
+      },
+    },
     configureServer(server) {
       server.middlewares.use("/api/platform/config.js", (_req, res) => {
         res.setHeader("Content-Type", "application/javascript");

@@ -10,5 +10,5 @@ CREATE TABLE `teacher_public_application_documents` (
 	CONSTRAINT `teacher_public_application_documents_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-ALTER TABLE `teacher_public_application_documents` ADD CONSTRAINT `teacher_public_application_documents_applicationId_teacher_public_applications_id_fk` FOREIGN KEY (`applicationId`) REFERENCES `teacher_public_applications`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE `teacher_public_application_documents` ADD CONSTRAINT `teacher_app_documents_application_fk` FOREIGN KEY (`applicationId`) REFERENCES `teacher_public_applications`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX `teacher_public_app_doc_app_idx` ON `teacher_public_application_documents` (`applicationId`,`id`);
