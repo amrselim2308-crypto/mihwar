@@ -23,6 +23,7 @@ export function MihwarGlassIcon({
   return (
     <span className={`mihwar-glass-icon mihwar-glass-icon-${tone} ${className}`} style={palette[tone]} aria-hidden="true">
       <span className="mihwar-glass-icon-shine" />
+      <span className="mihwar-glass-icon-depth" />
       <Icon size={size} strokeWidth={1.7} aria-hidden={true} />
     </span>
   );

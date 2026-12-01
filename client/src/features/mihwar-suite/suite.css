@@ -221,3 +221,69 @@
   padding: 6px 8px;
   margin: 0;
 }
+
+/* Unified navy glass treatment for all MIHWAR suite workspaces */
+.mihwar-ecosystem main,
+.mihwar-ecosystem article,
+.mihwar-ecosystem aside,
+.mihwar-ecosystem section:not(#eng-top):not(.mihwar-ecosystem) {
+  color: #EAF2F4;
+}
+
+.mihwar-ecosystem section[id="eng-top"] {
+  background:
+    radial-gradient(ellipse at 78% 0%, rgba(24,200,232,0.18), transparent 28rem),
+    linear-gradient(135deg, #071B2D 0%, #09243A 58%, #061722 100%) !important;
+  border-color: rgba(24,200,232,0.18) !important;
+}
+
+.mihwar-ecosystem article,
+.mihwar-ecosystem aside,
+.mihwar-ecosystem [class*="rounded-xl"],
+.mihwar-ecosystem [class*="rounded-lg"] {
+  border-color: rgba(24,200,232,0.16) !important;
+}
+
+.mihwar-ecosystem article,
+.mihwar-ecosystem aside {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)),
+    rgba(9,40,73,0.86) !important;
+  box-shadow: 0 18px 42px rgba(2,12,22,0.30) !important;
+  color: #EAF2F4 !important;
+}
+
+.mihwar-ecosystem [class*="bg-[#EFF6F6"],
+.mihwar-ecosystem [class*="bg-[#F3F8F8"],
+.mihwar-ecosystem [class*="bg-[#F4FAFA"],
+.mihwar-ecosystem [class*="bg-[#FAF7F0"],
+.mihwar-ecosystem [class*="bg-[#FAF8F2"] {
+  background: rgba(7,27,45,0.92) !important;
+  color: #EAF2F4 !important;
+}
+
+.mihwar-ecosystem [class*="text-[#084F5A"],
+.mihwar-ecosystem [class*="text-[#12363E"],
+.mihwar-ecosystem [class*="text-[#173038"],
+.mihwar-ecosystem [class*="text-[#23424A"],
+.mihwar-ecosystem [class*="text-[#274F57"],
+.mihwar-ecosystem [class*="text-[#35565E"],
+.mihwar-ecosystem [class*="text-[#4C6D75"],
+.mihwar-ecosystem [class*="text-[#2F535C"] {
+  color: #DCE8ED !important;
+}
+
+.mihwar-ecosystem [class*="text-[#0B6E7A"],
+.mihwar-ecosystem [class*="text-[#047857"],
+.mihwar-ecosystem [class*="text-[#56C8CE"],
+.mihwar-ecosystem [class*="text-[#7AD7DC"] {
+  color: #18C8E8 !important;
+}
+
+.mihwar-ecosystem [class*="border-[#D5E6E7"],
+.mihwar-ecosystem [class*="border-[#CFE3E5"],
+.mihwar-ecosystem [class*="border-[#CFE4E6"],
+.mihwar-ecosystem [class*="border-[#DCEBEB"],
+.mihwar-ecosystem [class*="border-[#E3EFEF"] {
+  border-color: rgba(24,200,232,0.16) !important;
+}

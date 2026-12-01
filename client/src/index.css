@@ -933,6 +933,23 @@
   pointer-events: none;
 }
 
+.mihwar-glass-icon-depth {
+  position: absolute;
+  z-index: 1;
+  width: 76%;
+  height: 76%;
+  left: 12%;
+  bottom: 6%;
+  border: 1px solid color-mix(in srgb, var(--mihwar-icon-accent) 24%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--mihwar-icon-accent) 18%, transparent), transparent 58%);
+  box-shadow:
+    inset 0 6px 12px rgba(255,255,255,0.08),
+    0 8px 14px rgba(2,12,22,0.32);
+  transform: scaleY(0.72) translateY(8%);
+  pointer-events: none;
+}
+
 .mihwar-glass-icon-green {
   --mihwar-icon-accent: #547A65;
   --mihwar-icon-accent-soft: #16445A;
@@ -1688,4 +1705,271 @@
   .mihwar-final-secondary {
     flex: 1;
   }
+}
+
+/* MIHWAR universal premium surface language */
+.site-frame {
+  background:
+    radial-gradient(circle at 88% 5%, rgba(24,200,232,0.06), transparent 24rem),
+    radial-gradient(circle at 10% 42%, rgba(84,122,101,0.05), transparent 26rem),
+    linear-gradient(180deg, #071B2D 0%, #071826 100%);
+  color: #F5F8FC;
+}
+
+.portal-page,
+.directory-page,
+.profile-page,
+.study-page,
+.library-page,
+.directory-content,
+.profile-layout,
+.study-workspace {
+  color: #EAF2F4;
+}
+
+.portal-page,
+.directory-page,
+.profile-page,
+.study-page,
+.library-page {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(24,200,232,0.07), transparent 26rem),
+    linear-gradient(180deg, #071B2D 0%, #061722 100%) !important;
+}
+
+.dashboard-panel,
+.portal-page .dashboard-panel,
+.directory-results,
+.profile-card,
+.booking-card,
+.study-chat-area,
+.study-sidebar,
+.library-hero,
+.library-content,
+.library-source-panel,
+.library-contribution-section,
+.filter-panel,
+.filter-panel,
+.profile-intro,
+.profile-section,
+.report-card,
+.application-card,
+.student-row,
+.booking-row,
+.metric-card,
+.study-guide-tip,
+.study-chat-head,
+.study-chat-message,
+.study-chat-area .flex.flex-col.bg-card {
+  border: 1px solid rgba(24,200,232,0.16) !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012)),
+    rgba(9,40,73,0.82) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 18px 44px rgba(2,12,22,0.32) !important;
+  backdrop-filter: blur(16px);
+  color: #EAF2F4 !important;
+}
+
+.dashboard-panel h1,
+.dashboard-panel h2,
+.dashboard-panel h3,
+.portal-page h1,
+.portal-page h2,
+.portal-page h3,
+.directory-page h1,
+.directory-page h2,
+.directory-page h3,
+.profile-page h1,
+.profile-page h2,
+.profile-page h3,
+.study-page h1,
+.study-page h2,
+.study-page h3,
+.library-page h1,
+.library-page h2,
+.library-page h3 {
+  color: #F5F8FC !important;
+}
+
+.dashboard-panel p,
+.portal-page p,
+.directory-page p,
+.profile-page p,
+.study-page p,
+.library-page p,
+.field-label,
+.filter-heading,
+.panel-description,
+.teacher-specialty,
+.teacher-location,
+.study-chat-area {
+  color: #AEC3CC !important;
+}
+
+.button-primary,
+.button-dark,
+.nav-book-btn,
+.nav-login-btn,
+.search-submit,
+.mihwar-final-primary {
+  border: 1px solid rgba(24,200,232,0.38) !important;
+  background: linear-gradient(135deg, #2F8582 0%, #16445A 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 10px 24px rgba(7,27,45,0.38) !important;
+  color: #F7FFFF !important;
+}
+
+.button-outline,
+.button-light,
+.language-button,
+.icon-button,
+.mihwar-final-secondary {
+  border: 1px solid rgba(184,201,218,0.16) !important;
+  background: rgba(9,40,73,0.58) !important;
+  color: #DCE8ED !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.site-header,
+.directory-hero,
+.profile-hero,
+.study-sidebar,
+.library-hero {
+  border-bottom: 1px solid rgba(24,200,232,0.16);
+  background:
+    linear-gradient(90deg, rgba(7,27,45,0.96), rgba(9,40,73,0.82)),
+    rgba(7,27,45,0.96) !important;
+  backdrop-filter: blur(18px);
+}
+
+.main-nav a,
+.footer-col a,
+.main-nav a:hover,
+.footer-col a:hover {
+  color: #C7D7DE;
+}
+
+.main-nav a:hover,
+.footer-col a:hover,
+.text-link {
+  color: #18C8E8;
+}
+
+.library-resource-grid,
+.teacher-grid,
+.review-grid,
+.dashboard-stats,
+.application-detail-grid,
+.reports-grid {
+  gap: 12px;
+}
+
+.library-resource-grid > *,
+.teacher-card,
+.teacher-grid > *,
+.directory-results .teacher-card,
+.resource-card,
+.application-card,
+.report-card,
+.review-card,
+.student-row,
+.booking-row {
+  border: 1px solid rgba(24,200,232,0.16) !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012)),
+    rgba(9,40,73,0.78) !important;
+  color: #EAF2F4 !important;
+  box-shadow: 0 16px 38px rgba(2,12,22,0.28) !important;
+}
+
+.teacher-card h3,
+.resource-card h3,
+.application-card h3,
+.review-card h3,
+.student-row strong,
+.booking-row-copy strong,
+.metric-card strong {
+  color: #F5F8FC !important;
+}
+
+.teacher-card p,
+.resource-card p,
+.application-card p,
+.review-card p,
+.student-row span,
+.booking-row-copy span,
+.metric-card small,
+.metric-card > span {
+  color: #AEC3CC !important;
+}
+
+.status-pill,
+.verified-pill,
+.profile-rating,
+.library-source-icon,
+.subject-icon,
+.empty-emblem,
+.step-icon {
+  border: 1px solid rgba(24,200,232,0.22) !important;
+  background: rgba(24,200,232,0.09) !important;
+  color: #18C8E8 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 8px 20px rgba(2,12,22,0.22) !important;
+}
+
+.field-label input,
+.field-label select,
+.field-label textarea,
+.search-input-wrap,
+.payment-action input,
+.review-inline textarea,
+.chat-input,
+.study-chat-area textarea,
+.study-chat-area input,
+.filter-panel input,
+.filter-panel select {
+  border: 1px solid rgba(24,200,232,0.18) !important;
+  background: rgba(7,27,45,0.72) !important;
+  color: #EAF2F4 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.field-label input::placeholder,
+.field-label textarea::placeholder,
+.study-chat-area textarea::placeholder,
+.search-input-wrap input::placeholder {
+  color: #8FA8B5 !important;
+}
+
+.site-footer {
+  background:
+    radial-gradient(circle at 82% 0%, rgba(24,200,232,0.06), transparent 18rem),
+    linear-gradient(180deg, #071B2D, #06131E) !important;
+  border-top: 1px solid rgba(24,200,232,0.16) !important;
+}
+
+.mihwar-ecosystem {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(24,200,232,0.11), transparent 24rem),
+    radial-gradient(circle at 12% 38%, rgba(84,122,101,0.08), transparent 22rem),
+    linear-gradient(155deg, #071B2D 0%, #09243A 56%, #061722 100%) !important;
+}
+
+.mihwar-ecosystem header {
+  background: rgba(7,27,45,0.92) !important;
+  border-color: rgba(24,200,232,0.16) !important;
+  box-shadow: 0 12px 34px rgba(2,12,22,0.28);
+}
+
+.mihwar-ecosystem [class*="bg-white"],
+.mihwar-ecosystem [class*="bg-[#FAF"] {
+  background: rgba(9,40,73,0.88) !important;
+  border-color: rgba(24,200,232,0.16) !important;
+  color: #EAF2F4 !important;
+  box-shadow: 0 16px 38px rgba(2,12,22,0.26);
 }

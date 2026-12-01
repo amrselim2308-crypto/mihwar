@@ -86,6 +86,13 @@ External verification remains pending for email, Caddy/HTTPS, object storage, Pa
 - The existing PDF files and cover assets are preserved. No original book file or repository relationship was deleted or replaced.
 - No external author or religious scholar publication records were found in the existing repository database/static catalog; missing external metadata was not invented.
 
+## Reference-style visual identity update
+
+- Added premium glass-depth styling to the centralized MIHWAR icon component.
+- Applied the approved Midnight Navy, Ocean Blue, Forest Green, Muted Teal, Turquoise, and Subtle Gold palette across shared surfaces and internal suite workspaces.
+- Added cinematic Earth-horizon, orbital-light, glass-panel, and glow treatments to the landing experience.
+- Verified the landing, engineering, and academy workspaces with live Desktop and Mobile screenshots.
+
 ## Cinematic landing page update
 
 - Implemented an RTL cinematic MIHWAR landing hero based on the supplied Earth-horizon visual reference.
