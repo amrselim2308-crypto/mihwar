@@ -193,3 +193,12 @@ docker compose -f docker-compose.phase-a-test.yml down
 - GitHub Repository Secrets لا تصبح متغيرات بيئة لخادم الاستضافة تلقائيًا. يلزم ربطها بخادم Docker/Host أو secret manager، مع تمرير `PAYMOB_INTEGRATION_ID` كـ `PAYMOB_PAYMENT_METHODS` في بيئة التطبيق.
 - أضيف اختبار `server/paymob.test.ts` للتأكد من alias؛ نجح الفحص مع 65 اختبارًا إجماليًا.
 - فحص التهيئة الوهمي نجح، بدون أي طلب Paymob حي أو معاملة مالية.
+
+## نتيجة GitHub Actions
+
+- دُفع الفرع `feature/mihwar-master-development` إلى GitHub.
+- شُغّل workflow يدوياً بعد إصلاح تهيئة pnpm.
+- run `46632557197` نجح:
+  - job `paymob-config`: نجح.
+  - job `verify`: نجح، بما فيها checkout وpnpm check وtest وbuild وpreflight وgitleaks.
+- لم تُنفّذ أي معاملة Paymob ولا callback ولا نشر ولا migration إنتاجية.
