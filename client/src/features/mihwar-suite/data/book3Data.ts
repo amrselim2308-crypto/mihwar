@@ -11,7 +11,7 @@ export const BOOK3_COVER_META = {
   subtitle: 'في العقل والهندسة، وحدود الحساب حين يلتقي بفيزياء الواقع',
   author: 'عمرو سليم',
   edition: 'منصة مِحور — نسخة كاملة موسّعة',
-  nextBookTitle: 'الكتاب الرابع: «ثمن الذهب والورق»',
+  nextBookTitle: 'الكتاب الرابع: «خرائط القرار في زمن الضباب»',
 };
 
 export const BOOK3_PREFACE = {

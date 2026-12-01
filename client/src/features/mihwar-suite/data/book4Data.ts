@@ -12,7 +12,7 @@ export const BOOK4_COVER_META = {
   subtitle: 'كيف نصنع اختياراتنا حين تتشابك المعطيات وتتغير القواعد؟',
   author: 'عمرو سليم',
   edition: 'منصة مِحور — نسخة كاملة موسّعة',
-  nextBookTitle: 'الكتاب الخامس: ختام الخماسية',
+  nextBookTitle: 'الكتاب الخامس: «ما يتبقى حين تهدأ العاصفة»',
 };
 
 export const BOOK4_PREFACE = {

@@ -77,6 +77,15 @@ Verified in the current environment before this report:
 
 External verification remains pending for email, Caddy/HTTPS, object storage, Paymob, PWA install, and restored production-like database data.
 
+## Icon and library visual update
+
+- Added a centralized reusable `MihwarGlassIcon` component using Midnight Navy, Ocean Blue, Forest Green, Muted Teal, Turquoise, and Subtle Gold.
+- Replaced the old subject SVG icon set with one consistent glass-card language.
+- Audited the static MIHWAR book registry and cover metadata. The currently implemented publication set contains seven MIHWAR publications with actual titles and authors in repository data.
+- Library cards now show the individual title, author, subtitle or description, and subject-specific existing cover artwork instead of generic sequential labels.
+- The existing PDF files and cover assets are preserved. No original book file or repository relationship was deleted or replaced.
+- No external author or religious scholar publication records were found in the existing repository database/static catalog; missing external metadata was not invented.
+
 ## Visual and access update
 
 - The application received a practical dark engineering-and-agriculture visual identity using field-oriented navy, steel, cyan, green, and gold accents.
