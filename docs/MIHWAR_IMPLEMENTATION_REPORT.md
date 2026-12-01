@@ -24,6 +24,8 @@ See `MIHWAR_TECHNICAL_AUDIT.md`.
 - Completed: centralized MIHWAR dark visual tokens added to the primary CSS.
 - Completed: default application theme changed to dark.
 - Implemented: PWA PNG icons are generated for 192, 512, and 512 maskable variants.
+- Implemented: the shared desktop navigation now exposes Library, School, Engineering, Development, Marketplace, and Teachers as real application routes.
+- Implemented: shared footer messaging uses the permanent MIHWAR identity and does not claim prices or publication status not verified.
 - Partial: landing and suite pages still require page-by-page visual migration and responsive verification.
 - Blocked: supplied master screenshot remains an external visual reference; the repository has no original source file label proving a single exact asset.
 

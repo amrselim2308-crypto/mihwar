@@ -33,11 +33,12 @@ export function SiteShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = trpc.auth.logout.useMutation({ onSuccess: () => window.location.assign("/") });
   const navItems = [
-    ["/academy", t(lang, "Academy", "الأكاديمية")],
+    ["/library", t(lang, "Library", "المكتبة")],
+    ["/thanawiya", t(lang, "School", "التعليم المدرسي")],
+    ["/engineering-hub", t(lang, "Engineering", "الهندسة")],
+    ["/academy", t(lang, "Development", "التطوير والمهارات")],
+    ["/marketplace", t(lang, "Marketplace", "السوق")],
     ["/teachers", t(lang, "Teachers", "المعلمون")],
-    ["/library", t(lang, "Library", "المكتبة الرقمية")],
-    ["/study", t(lang, "AI Study", "مساعد الدراسة")],
-    ["/parent", t(lang, "Parents", "أولياء الأمور")],
   ] as const;
 
   return (
@@ -65,7 +66,7 @@ export function SiteShell({
       {children}
       <footer className="site-footer" id="contact">
         <div className="footer-main">
-          <div className="footer-brand-block"><Brand small /><p>{t(lang, "A thoughtful tutoring experience for families navigating different curricula across the UAE, Egypt and Saudi Arabia.", "تجربة تعليم خصوصي مدروسة للعائلات مع تنوّع المناهج في الإمارات ومصر والسعودية.")}</p></div>
+          <div className="footer-brand-block"><Brand small /><p>{t(lang, "From information to awareness. We learn to understand life.", "من المعلومة إلى الوعي. نتعلم لفهم الحياة.")}</p></div>
           <div className="footer-col"><h3>{t(lang, "Explore", "اكتشف")}</h3><Link href="/teachers">{t(lang, "Find a teacher", "ابحث عن معلّم")}</Link><Link href="/teacher/apply">{t(lang, "For teachers", "للمعلمين")}</Link><Link href="/study">{t(lang, "Study guide", "مساعد الدراسة")}</Link><Link href="/library">{t(lang, "Digital library", "المكتبة الرقمية")}</Link></div>
           <div className="footer-col"><h3>{t(lang, "The Mihwar promise", "وعد محور")}</h3><span>{t(lang, "Profiles reviewed before listing", "مراجعة الملفات قبل عرضها")}</span><span>{t(lang, "Clear lesson requests", "طلبات دروس واضحة")}</span><span>{t(lang, "Progress parents can follow", "تقدم يمكن لولي الأمر متابعته")}</span></div>
           <div className="footer-col"><h3>{t(lang, "Important", "معلومات")}</h3><a href="/#faq">{t(lang, "Frequently asked questions", "الأسئلة الشائعة")}</a><Link href="/contact">{t(lang, "Contact", "التواصل")}</Link><Link href="/privacy">{t(lang, "Privacy notice", "إشعار الخصوصية")}</Link><Link href="/terms">{t(lang, "Terms of use", "شروط الاستخدام")}</Link><span className="footer-note">{t(lang, "Privacy and terms are not published yet.", "لم تُنشر سياسة الخصوصية أو شروط الاستخدام بعد.")}</span></div>
