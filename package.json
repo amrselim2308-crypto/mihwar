@@ -18,6 +18,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:test:phase-a": "node scripts/test-phase-a-migrations.mjs",
     "storage:migrate-legacy:dry-run": "tsx scripts/migrate-legacy-teacher-documents.mjs",
+    "paymob:config": "node scripts/paymob-config-preflight.mjs",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
     "build:static": "vite build",
     "preflight": "node scripts/deployment-preflight.mjs"

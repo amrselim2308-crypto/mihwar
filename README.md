@@ -59,7 +59,7 @@ The first administrator registration requires both `BOOTSTRAP_ADMIN_EMAIL` and t
 
 1. Apply database migrations: `pnpm db:migrate`.
 2. In the Paymob dashboard, obtain the Secret Key, Public Key, HMAC Secret, and the numeric Integration ID(s) for the same region, currency, and Test/Live mode.
-3. Set the `PAYMOB_*` variables from `.env.example` on the server, including the merchant-confirmed regional `PAYMOB_CHECKOUT_BASE_URL`. Never put `PAYMOB_SECRET_KEY` or `PAYMOB_HMAC_SECRET` in frontend config.
+3. Set the `PAYMOB_*` variables from `.env.example` on the server, including the merchant-confirmed regional `PAYMOB_CHECKOUT_BASE_URL`. Repository secrets named `PAYMOB_SECRET_KEY`, `PAYMOB_PUBLIC_KEY`, `PAYMOB_HMAC_SECRET`, and `PAYMOB_INTEGRATION_ID` are available to GitHub Actions but do not become server environment variables automatically. Map or upload them to the server secret manager/deployment environment and translate `PAYMOB_INTEGRATION_ID` to `PAYMOB_PAYMENT_METHODS` for the application. Never put secret keys in frontend config.
 4. Set `PAYMOB_NOTIFICATION_URL` to the public HTTPS URL `https://<your-domain>/api/payments/paymob/webhook` and configure the same transaction callback URL in the Paymob integration if required by the dashboard.
 5. Confirm a booking in the admin/teacher workflow. The parent portal then offers a Paymob checkout action and asks for the payer's international phone number.
 6. Treat only the verified server callback as payment confirmation. The browser redirect is informational only.

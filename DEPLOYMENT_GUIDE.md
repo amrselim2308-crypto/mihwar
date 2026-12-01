@@ -46,6 +46,7 @@ EMAIL_FROM=MIHWAR <info@mihwar-edu.com>
 PAYMOB_SECRET_KEY=
 PAYMOB_PUBLIC_KEY=
 PAYMOB_HMAC_SECRET=
+PAYMOB_PAYMENT_METHODS=
 AI_API_KEY=
 ```
 ولّد الأسرار بالأمر: `openssl rand -base64 48`. لا تضع أي أسرار في ملفات التوثيق أو في الـ zip.

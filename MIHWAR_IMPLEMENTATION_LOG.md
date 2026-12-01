@@ -180,3 +180,16 @@ docker compose -f docker-compose.phase-a-test.yml down
   - `...files/mihwar-live-audit/landing-ar-mobile.png`
 - المسارات `/teachers`, `/library`, `/login`, `/academy/careers`, `/academy/methodology`, و`/admin` استجابت برمز HTTP 200 في الاختبار المباشر. هذا يثبت وصول الخادم؛ لا يثبت نجاح محتوى اللوحات المحمية أو المصادقة أو قواعد RBAC الحية بعد تسجيل الدخول.
 - بقيت البوابات الخارجية: البريد وCaddy/HTTPS وMinIO/S3 وPaymob Sandbox؛ لم تُختبر بعناصر حساب حقيقية أو إعدادات خارجية، لذلك تصنف معلقة وليست ناجحة.
+
+## ربط Paymob عبر GitHub Secrets
+
+- تم التحقق من وجود Secrets التالية في مستودع GitHub، دون قراءة أو طباعة قيمها:
+  - `PAYMOB_SECRET_KEY`
+  - `PAYMOB_PUBLIC_KEY`
+  - `PAYMOB_HMAC_SECRET`
+  - `PAYMOB_INTEGRATION_ID`
+- أضيفت فئة alias بحيث يقرأ الخادم `PAYMOB_INTEGRATION_ID` كقيمة لـ `PAYMOB_PAYMENT_METHODS` إذا لم يُعطَ الاسم الداخلي ثانٍ.
+- أضيفت وظيفة CI يدوية `paymob-config` تعمل عند `workflow_dispatch` فقط، وتفحص أسماء المفاتيح وأرقام Integration وأصول مصر دون إرسال طلب مالي أو callback.
+- GitHub Repository Secrets لا تصبح متغيرات بيئة لخادم الاستضافة تلقائيًا. يلزم ربطها بخادم Docker/Host أو secret manager، مع تمرير `PAYMOB_INTEGRATION_ID` كـ `PAYMOB_PAYMENT_METHODS` في بيئة التطبيق.
+- أضيف اختبار `server/paymob.test.ts` للتأكد من alias؛ نجح الفحص مع 65 اختبارًا إجماليًا.
+- فحص التهيئة الوهمي نجح، بدون أي طلب Paymob حي أو معاملة مالية.

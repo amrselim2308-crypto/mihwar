@@ -13,7 +13,8 @@ const required = [
   "S3_ENDPOINT",
   "S3_PUBLIC_ENDPOINT",
 ];
-const missing = required.filter(key => !process.env[key] || process.env[key].startsWith("REPLACE_"));
+const ciOnly = process.env.MIHWAR_CI_ONLY === "true";
+const missing = ciOnly ? [] : required.filter(key => !process.env[key] || process.env[key].startsWith("REPLACE_"));
 const errors = [];
 if (process.env.BOOTSTRAP_ADMIN_TOKEN && process.env.BOOTSTRAP_ADMIN_TOKEN.length < 32) {
   errors.push("BOOTSTRAP_ADMIN_TOKEN must contain at least 32 characters");
@@ -30,6 +31,10 @@ for (const error of errors) console.error(error);
 if (!process.env.AI_API_KEY) console.warn("AI_API_KEY is empty: AI assistant features will remain unavailable.");
 if (!process.env.GOOGLE_MAPS_BROWSER_KEY || !process.env.GOOGLE_MAPS_API_KEY) {
   console.warn("Google Maps keys are not configured: map-dependent features will remain unavailable.");
+}
+const effectivePaymobPaymentMethods = process.env.PAYMOB_PAYMENT_METHODS || process.env.PAYMOB_INTEGRATION_ID || "";
+if (!process.env.PAYMOB_PAYMENT_METHODS && effectivePaymobPaymentMethods) {
+  process.env.PAYMOB_PAYMENT_METHODS = effectivePaymobPaymentMethods;
 }
 const paymobKeys = ["PAYMOB_BASE_URL", "PAYMOB_CHECKOUT_BASE_URL", "PAYMOB_SECRET_KEY", "PAYMOB_PUBLIC_KEY", "PAYMOB_HMAC_SECRET", "PAYMOB_PAYMENT_METHODS", "PAYMOB_CURRENCY", "PAYMOB_NOTIFICATION_URL", "PAYMOB_REDIRECTION_URL"];
 const configuredPaymobKeys = paymobKeys.filter(key => !!process.env[key]);

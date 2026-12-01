@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it } from "vitest";
 import crypto from "node:crypto";
 import { classifyCapturedAttempt, splitPaymobAmount, verifyPaymobHmac } from "./_core/paymob";
+import { ENV } from "./_core/env";
 
 afterEach(() => {
   delete process.env.PAYMOB_HMAC_SECRET;
+  delete process.env.PAYMOB_PAYMENT_METHODS;
+  delete process.env.PAYMOB_INTEGRATION_ID;
 });
 
 describe("Paymob payment primitives", () => {
@@ -46,5 +49,13 @@ describe("Paymob captured-payment idempotency", () => {
 
   it("allows normal processing only before capture", () => {
     expect(classifyCapturedAttempt("pending_provider", null, "tx-100")).toBe("continue");
+  });
+});
+
+describe("Paymob server configuration", () => {
+  it("accepts the GitHub Integration ID secret name as an integration-method alias", () => {
+    process.env.PAYMOB_INTEGRATION_ID = "123456";
+    delete process.env.PAYMOB_PAYMENT_METHODS;
+    expect(ENV.paymobPaymentMethods).toBe("123456");
   });
 });

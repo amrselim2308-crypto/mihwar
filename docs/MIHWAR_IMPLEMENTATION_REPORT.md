@@ -46,6 +46,10 @@ See `MIHWAR_TECHNICAL_AUDIT.md`.
 - Paymob architecture is implemented for Egypt EGP.
 - Live Paymob Payment requires external credentials and a public HTTPS callback.
 - Sandbox verification, live callback verification, and entitlement verification remain blocked.
+- GitHub Repository Secrets exist under `PAYMOB_SECRET_KEY`, `PAYMOB_PUBLIC_KEY`, `PAYMOB_HMAC_SECRET`, and `PAYMOB_INTEGRATION_ID`.
+- The server accepts `PAYMOB_INTEGRATION_ID` as an alias for `PAYMOB_PAYMENT_METHODS`.
+- A manual `workflow_dispatch` Paymob configuration job was added; it validates names and Egypt origins only and never executes a live payment or callback.
+- Repository Secrets are not automatically injected into the deployment server. The deployment environment or secret manager must receive the values and expose `PAYMOB_PAYMENT_METHODS`.
 
 ## DXF
 
