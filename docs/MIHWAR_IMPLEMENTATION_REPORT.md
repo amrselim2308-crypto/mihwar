@@ -50,6 +50,8 @@ See `MIHWAR_TECHNICAL_AUDIT.md`.
 - The server accepts `PAYMOB_INTEGRATION_ID` as an alias for `PAYMOB_PAYMENT_METHODS`.
 - A manual `workflow_dispatch` Paymob configuration job was added; it validates names and Egypt origins only and never executes a live payment or callback.
 - Repository Secrets are not automatically injected into the deployment server. The deployment environment or secret manager must receive the values and expose `PAYMOB_PAYMENT_METHODS`.
+- GitHub branch `feature/mihwar-master-development` was pushed.
+- Pull request `amrselim2308-crypto/mihwar#2` is open against `main` and has not been merged.
 
 ## DXF
 

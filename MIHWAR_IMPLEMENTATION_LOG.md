@@ -202,3 +202,5 @@ docker compose -f docker-compose.phase-a-test.yml down
   - job `paymob-config`: نجح.
   - job `verify`: نجح، بما فيها checkout وpnpm check وtest وbuild وpreflight وgitleaks.
 - لم تُنفّذ أي معاملة Paymob ولا callback ولا نشر ولا migration إنتاجية.
+
+- أُنشئ Pull Request رقم 2 للمراجعة من فرع التطوير إلى main؛ لم يُدمج ولم يُنشَر Production.
