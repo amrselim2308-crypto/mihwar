@@ -12,11 +12,13 @@ import {
   Brain,
   Calculator,
   CalendarDays,
+  Leaf,
   ChevronDown,
   CircleCheck,
   Compass,
   Cpu,
   Dna,
+  Lightbulb,
   FlaskConical,
   Globe,
   Globe2,
@@ -29,11 +31,14 @@ import {
   ShieldCheck,
   Sparkles,
   UsersRound,
+  Search,
+  Wrench,
 } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import SiteShell, { SectionEyebrow } from "@/components/SiteShell";
 import TeacherCard from "@/components/TeacherCard";
 import { Subject3DIcon } from "@/components/Subject3DIcon";
+import { MihwarGlassIcon } from "@/components/MihwarGlassIcon";
 import { t, type Language } from "@/lib/i18n";
 import { curricula, curriculumLabel } from "@/lib/curricula";
 import type { CurrentUser } from "@/lib/types";
@@ -70,12 +75,14 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
   const [subject, setSubject] = React.useState("");
   const [grade, setGrade] = React.useState("");
   const [curriculum, setCurriculum] = React.useState("");
+  const [knowledgeQuery, setKnowledgeQuery] = React.useState("");
   const featured = trpc.teachers.search.useQuery({});
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
   const DownArrow = lang === "ar" ? ArrowDownLeft : ArrowDownRight;
 
   const search = () => {
     const params = new URLSearchParams();
+    if (knowledgeQuery.trim()) params.set("query", knowledgeQuery.trim());
     if (subject) params.set("subject", subject);
     if (grade) params.set("grade", grade);
     if (curriculum) params.set("curriculum", curriculum);
@@ -85,119 +92,73 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
   return (
     <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}>
       <main>
-        <section className="hero-section">
-          <div className="hero-texture" />
-          <div className="hero-library-decor" aria-hidden="true" />
-          <div className="hero-inner">
-            {/* Right Column in RTL: Title, Lead Text, Fixed Distinct Buttons, Three Stats Cards */}
-            <div className="hero-copy">
-              <div className="hero-kicker">
-                <span className="kicker-line" />
-                {t(lang, "PRIVATE TUTORING · UAE, EGYPTIAN & SAUDI CURRICULA", "دروس خصوصية · المناهج الإماراتية والمصرية والسعودية")}
-              </div>
-              <h1 className="hero-title">
-                {t(lang, "All Knowledge... in the Spirit of Understanding & Awareness", "كل المعارف.. بروح الفهم والوعي")}
-              </h1>
-              <p className="hero-lead">
-                {t(
-                  lang,
-                  "In Mihwar, we guide you from authentic understanding and absorption of meaning to deep awareness and real-world application — across diverse curricula and fields of study.",
-                  "في محور، نأخذك من الفهم الحقيقي واستيعاب المعنى، إلى مرحلة الوعي والإدراك العميق لما تتعلمه وتراه في الواقع — عبر مختلف التخصصات والمناهج."
-                )}
-              </p>
+        <section className="mihwar-landing-hero">
+          <div className="mihwar-hero-grid" aria-hidden="true" />
+          <div className="mihwar-orbital mihwar-orbital-one" aria-hidden="true" />
+          <div className="mihwar-orbital mihwar-orbital-two" aria-hidden="true" />
+          <div className="mihwar-earth-horizon" aria-hidden="true"><span className="mihwar-earth-shine" /></div>
 
-              {/* Distinct Action Buttons: "تصفح المعلمين" & "احجز حصة الآن" */}
-              <div className="hero-actions">
-                <Link href="/teachers" className="hero-action-btn hero-btn-browse">
-                  <span>{t(lang, "Browse Teachers", "تصفح المعلمين")}</span>
-                  <Arrow size={18} />
-                </Link>
-                <Link href="/teachers" className="hero-action-btn hero-btn-book">
-                  <CalendarDays size={18} />
-                  <span>{t(lang, "Find a teacher to request a lesson", "ابحث عن معلّم لطلب درس")}</span>
-                </Link>
-              </div>
-
-              {/* Use verifiable catalogue facts instead of untracked activity totals. */}
-              <div className="hero-stats-row">
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">{subjects.length}</strong>
-                  <span className="hero-stat-label">{t(lang, "Subject areas", "مجالات دراسية")}</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">{curricula.length}</strong>
-                  <span className="hero-stat-label">{t(lang, "Curricula", "مناهج")}</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong className="hero-stat-value">{t(lang, "Free", "مجانًا")}</strong>
-                  <span className="hero-stat-label">{t(lang, "to explore teachers", "لاستكشاف المعلمين")}</span>
-                </div>
-              </div>
+          <div className="mihwar-hero-content">
+            <div className="mihwar-hero-kicker">
+              <span />
+              {t(lang, "MIHWAR · Knowledge and Awareness", "مِحور · المعرفة والوعي")}
             </div>
+            <h1 className="mihwar-hero-title">
+              {t(lang, "All knowledge — through understanding and awareness", "كل المعارف.. بروح الفهم والوعي")}
+            </h1>
+            <p className="mihwar-hero-lead">
+              {t(lang, "Mihwar is your gateway to discovering knowledge and understanding the world.", "منصة مِحور.. بوابتك لاكتشاف المعرفة وفهم العالم.")}
+            </p>
 
-            {/* Left Column in RTL: 16 Subject Cards Grid (4x4) */}
-            <div className="hero-visual hero-subjects-visual">
-              <div className="hero-subjects-grid-16">
-                {subjects.map(({ en, ar, colorClass }) => (
-                  <Link
-                    key={en}
-                    href={`/teachers?subject=${encodeURIComponent(en)}`}
-                    className={`hero-subject-card ${colorClass}`}
-                    title={t(lang, en, ar)}
-                  >
-                    <span className="hero-subject-icon-box">
-                      <Subject3DIcon name={ar} size={36} />
-                    </span>
-                    <span className="hero-subject-name">{t(lang, en, ar)}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-search-wrap">
-            <div className="hero-search-label">
-              <span>{t(lang, "A good place to begin", "بداية موفقة")}</span>
-              <span className="search-label-mark">M / 01</span>
-            </div>
-            <div className="hero-search">
-              <label>
-                <span>{t(lang, "Subject", "المادة")}</span>
-                <select value={subject} onChange={event => setSubject(event.target.value)}>
-                  <option value="">{t(lang, "Choose a subject", "اختر المادة")}</option>
-                  {subjects.map(item => (
-                    <option key={item.en} value={item.en}>
-                      {t(lang, item.en, item.ar)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t(lang, "Grade", "الصف")}</span>
-                <select value={grade} onChange={event => setGrade(event.target.value)}>
-                  <option value="">{t(lang, "Any grade", "كل الصفوف")}</option>
-                  {Array.from({ length: 12 }, (_, index) => (
-                    <option key={index + 1} value={`Grade ${index + 1}`}>
-                      {t(lang, `Grade ${index + 1}`, `الصف ${index + 1}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t(lang, "Curriculum", "المنهج")}</span>
-                <select value={curriculum} onChange={event => setCurriculum(event.target.value)}>
-                  <option value="">{t(lang, "Choose a curriculum", "اختر المنهج")}</option>
-                  {curricula.map(item => (
-                    <option key={item.value} value={item.value}>
-                      {curriculumLabel(item.value, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button className="button button-dark search-submit" onClick={search}>
-                {t(lang, "Explore teachers", "استكشف المعلمين")}
-                <Arrow size={17} />
+            <div className="mihwar-knowledge-search">
+              <Search size={19} aria-hidden="true" />
+              <input
+                value={knowledgeQuery}
+                onChange={event => setKnowledgeQuery(event.target.value)}
+                onKeyDown={event => { if (event.key === "Enter") search(); }}
+                aria-label={t(lang, "Search Mihwar", "البحث في مِحور")}
+                placeholder={t(lang, "Search for a subject, knowledge, course or content...", "ابحث عن موضوع، معرفة، دورة أو محتوى...")}
+              />
+              <button type="button" onClick={search}>
+                {t(lang, "Search", "ابحث")}
+                <Arrow size={16} />
               </button>
+            </div>
+
+            <div className="mihwar-learning-strip" aria-label={t(lang, "Learning journey", "مسار التعلم")}>
+              {[
+                [BookOpen, t(lang, "Learn", "نتعلم")],
+                [Compass, t(lang, "Discover", "نكتشف")],
+                [FlaskConical, t(lang, "Experiment", "نجرب")],
+                [Lightbulb, t(lang, "Innovate", "نبتكر")],
+                [Leaf, t(lang, "Build a better future", "نبني مستقبلًا أفضل")],
+              ].map(([Icon, label], index) => (
+                <React.Fragment key={String(label)}>
+                  <div className="mihwar-learning-step">
+                    <MihwarGlassIcon icon={Icon as typeof BookOpen} size={18} tone={index === 4 ? "gold" : index % 2 ? "green" : "teal"} />
+                    <span>{label as string}</span>
+                  </div>
+                  {index < 4 && <span className="mihwar-learning-arrow" aria-hidden="true">‹</span>}
+                </React.Fragment>
+              ))}
+            </div>
+
+            <div className="mihwar-pillars" aria-label={t(lang, "MIHWAR pillars", "مفاهيم مِحور")}>
+              {[
+                [GraduationCap, t(lang, "Education", "التعليم"), t(lang, "Learning that builds understanding", "تعلم يبني الفهم")],
+                [Compass, t(lang, "Discovery", "الاكتشاف"), t(lang, "Exploration that opens horizons", "استكشاف يفتح الآفاق")],
+                [FlaskConical, t(lang, "Experiment", "التجربة"), t(lang, "Experience that turns knowledge into practice", "خبرة تحوّل المعرفة إلى ممارسة")],
+                [Lightbulb, t(lang, "Innovation", "الابتكار"), t(lang, "Ideas that create meaningful possibilities", "أفكار تصنع إمكانيات ذات معنى")],
+                [Leaf, t(lang, "Sustainability", "الاستدامة"), t(lang, "Knowledge for people and the world", "معرفة للإنسان والعالم")],
+              ].map(([Icon, title, description]) => (
+                <article className="mihwar-pillar-card" key={String(title)}>
+                  <MihwarGlassIcon icon={Icon as typeof GraduationCap} size={28} tone={String(title) === "الاكتشاف" || String(title) === "Discovery" ? "green" : "teal"} />
+                  <div>
+                    <h2>{title as string}</h2>
+                    <p>{description as string}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -208,6 +169,98 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
           <div><BookOpen size={19} /><span>{t(lang, "UAE · EG · KSA Curricula Matching", "مطابقة تامة للمناهج (إماراتية، مصرية، سعودية)")}</span></div>
           <div><UsersRound size={19} /><span>{t(lang, "Parent portal for lesson tracking", "بوابة ولي الأمر لمتابعة الدروس")}</span></div>
           <div><Sparkles size={19} /><span>{t(lang, "Integrated AI Study Guide", "مساعد دراسي مدعوم بالذكاء الاصطناعي")}</span></div>
+        </section>
+
+        <section className="mihwar-about-section">
+          <div className="mihwar-about-orbit" aria-hidden="true" />
+          <div className="mihwar-about-copy">
+            <SectionEyebrow>{t(lang, "ABOUT MIHWAR", "عن مِحور")}</SectionEyebrow>
+            <h2>{t(lang, "Knowledge that helps us understand life.", "مِحور.. المعرفة التي تساعدنا على فهم الحياة")}</h2>
+            <p>{t(lang, "Mihwar connects knowledge with understanding, exploration, experience, and the real world.", "يربط محور المعرفة بالفهم والاستكشاف والخبرة والحياة الواقعية.")}</p>
+          </div>
+          <div className="mihwar-about-visual" aria-hidden="true">
+            <MihwarGlassIcon icon={Globe} size={42} tone="blue" />
+            <MihwarGlassIcon icon={Leaf} size={42} tone="green" />
+            <MihwarGlassIcon icon={Cpu} size={42} tone="teal" />
+          </div>
+        </section>
+
+        <section className="mihwar-explore-section">
+          <div className="section-heading">
+            <div>
+              <SectionEyebrow>{t(lang, "EXPLORE KNOWLEDGE", "استكشف المعرفة")}</SectionEyebrow>
+              <h2>{t(lang, "Real areas of learning, organized clearly.", "مجالات معرفة حقيقية، مترابطة بوضوح.")}</h2>
+            </div>
+          </div>
+          <div className="mihwar-content-cards">
+            {[
+              ["/books-suite", BookOpen, t(lang, "Library", "المكتبة"), t(lang, "Books and knowledge resources", "كتب وموارد معرفية")],
+              ["/academy", GraduationCap, t(lang, "Courses & programs", "الدورات والبرامج"), t(lang, "Structured professional learning", "تعلم مهني منظم")],
+              ["/thanawiya", Globe2, t(lang, "Education", "التعليم"), t(lang, "Curricula and learning resources", "مناهج ومصادر تعليمية")],
+              ["/academy", Award, t(lang, "Professional development", "التطوير المهني"), t(lang, "Skills for work and practice", "مهارات للعمل والممارسة")],
+              ["/study", Brain, t(lang, "MIHWAR AI", "ذكاء مِحور"), t(lang, "Study assistance and explanations", "مساعدة دراسية وشروحات")],
+              ["/engineering-hub", Wrench, t(lang, "Tools", "الأدوات"), t(lang, "Useful learning and engineering tools", "أدوات تعلم وهندسة مفيدة")],
+            ].map(([href, Icon, title, description]) => (
+              <Link href={String(href)} className="mihwar-content-card" key={String(title)}>
+                <MihwarGlassIcon icon={Icon as typeof BookOpen} size={30} tone={String(title) === "المكتبة" || String(title) === "Library" ? "gold" : "teal"} />
+                <div>
+                  <h3>{title as string}</h3>
+                  <p>{description as string}</p>
+                </div>
+                <Arrow size={16} />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mihwar-philosophy-section">
+          <div className="section-heading">
+            <div>
+              <SectionEyebrow>{t(lang, "WHY MIHWAR?", "لماذا مِحور؟")}</SectionEyebrow>
+              <h2>{t(lang, "A way of learning for life.", "طريقة للتعلم من أجل الحياة.")}</h2>
+            </div>
+          </div>
+          <div className="mihwar-philosophy-grid">
+            {[
+              [CircleCheck, t(lang, "Understand before memorizing", "نفهم قبل أن نحفظ")],
+              [Compass, t(lang, "Ask and explore", "نسأل ونبحث")],
+              [Globe2, t(lang, "Connect knowledge to life", "نربط المعرفة بالحياة")],
+              [Brain, t(lang, "Think independently", "نفكر باستقلالية")],
+              [Lightbulb, t(lang, "Keep learning", "نتعلم باستمرار")],
+            ].map(([Icon, label]) => (
+              <div className="mihwar-philosophy-item" key={String(label)}>
+                <MihwarGlassIcon icon={Icon as typeof CircleCheck} size={24} tone="green" />
+                <span>{label as string}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mihwar-everyone-section">
+          <div>
+            <SectionEyebrow>{t(lang, "KNOWLEDGE FOR EVERYONE", "المعرفة للجميع")}</SectionEyebrow>
+            <h2>{t(lang, "A continuous journey for every stage of life.", "رحلة مستمرة في مراحل الحياة المختلفة.")}</h2>
+            <p>{t(lang, "MIHWAR brings learning, curiosity, practice, and understanding into one coherent experience.", "يجمع مِحور التعلم والفضول والممارسة والفهم في تجربة واحدة مترابطة.")}</p>
+          </div>
+          <div className="mihwar-everyone-visual" aria-hidden="true">
+            <span className="mihwar-everyone-ring ring-one" />
+            <span className="mihwar-everyone-ring ring-two" />
+            <MihwarGlassIcon icon={UsersRound} size={44} tone="teal" />
+            <MihwarGlassIcon icon={BookOpen} size={44} tone="gold" />
+            <MihwarGlassIcon icon={Leaf} size={44} tone="green" />
+          </div>
+        </section>
+
+        <section className="mihwar-final-cta">
+          <div>
+            <SectionEyebrow>{t(lang, "BEGIN YOUR JOURNEY", "ابدأ رحلتك")}</SectionEyebrow>
+            <h2>{t(lang, "Begin your journey toward deeper understanding of the world.", "ابدأ رحلتك نحو فهم أعمق للعالم.")}</h2>
+            <p>{t(lang, "Discover knowledge, expand your horizons, and make learning part of life.", "اكتشف المعرفة، وسّع آفاقك، واجعل التعلم جزءًا من حياتك.")}</p>
+          </div>
+          <div className="mihwar-final-actions">
+            <Link href="/books-suite" className="mihwar-final-primary">{t(lang, "Start now", "ابدأ الآن")}<Arrow size={17} /></Link>
+            <Link href="/contact" className="mihwar-final-secondary">{t(lang, "Discover Mihwar", "اكتشف مِحور")}</Link>
+          </div>
         </section>
 
         {/* Product preview remains separate from the learning and enrollment flows. */}

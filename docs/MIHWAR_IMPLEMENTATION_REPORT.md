@@ -86,6 +86,16 @@ External verification remains pending for email, Caddy/HTTPS, object storage, Pa
 - The existing PDF files and cover assets are preserved. No original book file or repository relationship was deleted or replaced.
 - No external author or religious scholar publication records were found in the existing repository database/static catalog; missing external metadata was not invented.
 
+## Cinematic landing page update
+
+- Implemented an RTL cinematic MIHWAR landing hero based on the supplied Earth-horizon visual reference.
+- Preserved the five supplied conceptual pillars: Education, Discovery, Experiment, Innovation, and Sustainability.
+- Added the learning journey strip and the knowledge search interface.
+- Added real navigation for Home, About, Library, Courses, Education, Professional Development, AI, and Tools.
+- Added About MIHWAR, Knowledge Areas, Why MIHWAR, Knowledge for Everyone, and closing CTA sections.
+- Used real routes and existing platform content. No fake courses, prices, statistics, partnerships, certifications, or testimonials were added.
+- Verified desktop and mobile rendering with live screenshots.
+
 ## Visual and access update
 
 - The application received a practical dark engineering-and-agriculture visual identity using field-oriented navy, steel, cyan, green, and gold accents.
