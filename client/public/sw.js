@@ -1,4 +1,4 @@
-const CACHE_NAME = "mihwar-shell-v1";
+const CACHE_NAME = "mihwar-shell-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/mihwar-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));

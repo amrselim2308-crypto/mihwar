@@ -26,6 +26,9 @@ const MarketplaceSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSu
 const EngineeringSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.EngineeringSuitePage })));
 const AcademySuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.AcademySuitePage })));
 const B2BEnterprisePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.B2BEnterprisePage })));
+const CareerPathsPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.CareerPathsPage })));
+const MethodologyPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.MethodologyPage })));
+const PublicInfoPage = lazy(() => import("./pages/PublicInfoPage"));
 
 function AppRouter() {
   const [lang, setLangState] = useState<Language>(() => {
@@ -48,13 +51,19 @@ function AppRouter() {
 
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
+      <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
           <Suspense fallback={<div className="route-loading" role="status">{lang === "ar" ? "جارٍ التحميل…" : "Loading page…"}</div>}>
             <Switch>
-              <Route path="/login">{() => <LoginPage />}</Route>
-              <Route path="/">{() => { useEffect(() => { window.location.replace("/previews/mihwar_command_hub.html"); }, []); return <div className="route-loading">جاري الانتقال لمركز القيادة...</div>; }}</Route>
+              <Route path="/login">{() => <LoginPage lang={lang} setLang={setLang} />}</Route>
+              <Route path="/reset-password">{() => <LoginPage lang={lang} setLang={setLang} />}</Route>
+              <Route path="/verify-email">{() => <LoginPage lang={lang} setLang={setLang} />}</Route>
+              <Route path="/contact">{() => <PublicInfoPage {...shared} kind="contact" />}</Route>
+              <Route path="/privacy">{() => <PublicInfoPage {...shared} kind="privacy" />}</Route>
+              <Route path="/privacy-policy">{() => <PublicInfoPage {...shared} kind="privacy" />}</Route>
+              <Route path="/terms">{() => <PublicInfoPage {...shared} kind="terms" />}</Route>
+              <Route path="/">{() => <HomePage {...shared} />}</Route>
               <Route path="/teachers">{() => <TeachersPage {...shared} />}</Route>
               <Route path="/teachers/:id">{params => <TeacherProfilePage {...shared} teacherId={Number(params.id)} />}</Route>
               <Route path="/parent">{() => <ParentDashboard {...shared} />}</Route>
@@ -70,6 +79,8 @@ function AppRouter() {
               <Route path="/engineering-hub">{() => <EngineeringSuitePage />}</Route>
               <Route path="/academy">{() => <AcademySuitePage />}</Route>
               <Route path="/academy/b2b">{() => <B2BEnterprisePage />}</Route>
+              <Route path="/academy/careers">{() => <CareerPathsPage />}</Route>
+              <Route path="/academy/methodology">{() => <MethodologyPage />}</Route>
               <Route path="/404">{() => <NotFound />}</Route>
               <Route>{() => <NotFound />}</Route>
             </Switch>

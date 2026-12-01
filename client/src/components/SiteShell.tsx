@@ -33,18 +33,16 @@ export function SiteShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = trpc.auth.logout.useMutation({ onSuccess: () => window.location.assign("/") });
   const navItems = [
-    ["/previews/mihwar_command_hub.html", t(lang, "Command Hub", "مركز القيادة")],
+    ["/academy", t(lang, "Academy", "الأكاديمية")],
     ["/teachers", t(lang, "Teachers", "المعلمون")],
-    ["/previews/library_preview.html", t(lang, "Library", "المكتبة الرقمية")],
-    ["/previews/curricula_guide_preview.html", t(lang, "Curricula", "دليل المناهج")],
-    ["/previews/competitions_arena.html", t(lang, "Competitions", "ساحات التحدي")],
+    ["/library", t(lang, "Library", "المكتبة الرقمية")],
     ["/study", t(lang, "AI Study", "مساعد الدراسة")],
     ["/parent", t(lang, "Parents", "أولياء الأمور")],
   ] as const;
 
   return (
     <div className="site-frame" dir={lang === "ar" ? "rtl" : "ltr"}>
-      <div className="announcement-bar"><span className="announcement-dot" />{t(lang, "MIHWAR Command Hub: من الفهم إلى الإدراك والوعي", "مِحــور: منظومة القيادة المعرفية والتعليمية المتكاملة — من الفهم إلى الإدراك والوعي")}<ArrowUpRight size={14} /></div>
+      <div className="announcement-bar"><span className="announcement-dot" />{t(lang, "MIHWAR · A thoughtful path from understanding to awareness", "مِحور · مسار هادف من الفهم إلى الوعي")}<ArrowUpRight size={14} /></div>
       <header className="site-header">
         <div className="header-inner">
           <Brand />
@@ -53,7 +51,7 @@ export function SiteShell({
           </nav>
           <div className="header-actions">
             <Link href="/teachers" className="nav-book-btn">
-              {t(lang, "Book a Lesson", "احجز حصة")}
+              {t(lang, "Find a Teacher", "ابحث عن معلّم")}
             </Link>
             <button className="language-button" onClick={() => setLang(lang === "ar" ? "en" : "ar")} aria-label={t(lang, "Switch language", "تغيير اللغة")}><Globe2 size={17} /><span>{lang === "ar" ? "EN" : "عربي"}</span></button>
             {user ? <>
@@ -70,7 +68,7 @@ export function SiteShell({
           <div className="footer-brand-block"><Brand small /><p>{t(lang, "A thoughtful tutoring experience for families navigating different curricula across the UAE, Egypt and Saudi Arabia.", "تجربة تعليم خصوصي مدروسة للعائلات مع تنوّع المناهج في الإمارات ومصر والسعودية.")}</p></div>
           <div className="footer-col"><h3>{t(lang, "Explore", "اكتشف")}</h3><Link href="/teachers">{t(lang, "Find a teacher", "ابحث عن معلّم")}</Link><Link href="/teacher/apply">{t(lang, "For teachers", "للمعلمين")}</Link><Link href="/study">{t(lang, "Study guide", "مساعد الدراسة")}</Link><Link href="/library">{t(lang, "Digital library", "المكتبة الرقمية")}</Link></div>
           <div className="footer-col"><h3>{t(lang, "The Mihwar promise", "وعد محور")}</h3><span>{t(lang, "Profiles reviewed before listing", "مراجعة الملفات قبل عرضها")}</span><span>{t(lang, "Clear lesson requests", "طلبات دروس واضحة")}</span><span>{t(lang, "Progress parents can follow", "تقدم يمكن لولي الأمر متابعته")}</span></div>
-          <div className="footer-col"><h3>{t(lang, "Important", "معلومات")}</h3><a href="/#faq">{t(lang, "Frequently asked questions", "الأسئلة الشائعة")}</a><span>{t(lang, "Support contact will be published before launch", "ستُنشر قناة الدعم قبل الإطلاق")}</span><span className="footer-note">{t(lang, "Policies and local licensing review are required before commercial launch.", "تُستكمل السياسات ومراجعة التراخيص المحلية قبل الإطلاق التجاري.")}</span></div>
+          <div className="footer-col"><h3>{t(lang, "Important", "معلومات")}</h3><a href="/#faq">{t(lang, "Frequently asked questions", "الأسئلة الشائعة")}</a><Link href="/contact">{t(lang, "Contact", "التواصل")}</Link><Link href="/privacy">{t(lang, "Privacy notice", "إشعار الخصوصية")}</Link><Link href="/terms">{t(lang, "Terms of use", "شروط الاستخدام")}</Link><span className="footer-note">{t(lang, "Privacy and terms are not published yet.", "لم تُنشر سياسة الخصوصية أو شروط الاستخدام بعد.")}</span></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Mihwar</span><span>{t(lang, "A clear path to progress.", "طريق أوضح نحو التقدم.")}</span><span><BookOpenCheck size={14} />{t(lang, "Learning, with intention", "تعلّم بقصد")}</span></div>
       </footer>

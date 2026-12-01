@@ -114,23 +114,23 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                 </Link>
                 <Link href="/teachers" className="hero-action-btn hero-btn-book">
                   <CalendarDays size={18} />
-                  <span>{t(lang, "Book a Lesson Now", "احجز حصة الآن")}</span>
+                  <span>{t(lang, "Find a teacher to request a lesson", "ابحث عن معلّم لطلب درس")}</span>
                 </Link>
               </div>
 
-              {/* Three Stat Cards aligned with grid base */}
+              {/* Use verifiable catalogue facts instead of untracked activity totals. */}
               <div className="hero-stats-row">
                 <div className="hero-stat-card">
-                  <strong className="hero-stat-value">10,000+</strong>
-                  <span className="hero-stat-label">{t(lang, "Students", "الطلاب")}</span>
+                  <strong className="hero-stat-value">{subjects.length}</strong>
+                  <span className="hero-stat-label">{t(lang, "Subject areas", "مجالات دراسية")}</span>
                 </div>
                 <div className="hero-stat-card">
-                  <strong className="hero-stat-value">500+</strong>
-                  <span className="hero-stat-label">{t(lang, "Teachers", "المعلمون")}</span>
+                  <strong className="hero-stat-value">{curricula.length}</strong>
+                  <span className="hero-stat-label">{t(lang, "Curricula", "مناهج")}</span>
                 </div>
                 <div className="hero-stat-card">
-                  <strong className="hero-stat-value">1,200+</strong>
-                  <span className="hero-stat-label">{t(lang, "Purchases & Lessons", "المشتريات")}</span>
+                  <strong className="hero-stat-value">{t(lang, "Free", "مجانًا")}</strong>
+                  <span className="hero-stat-label">{t(lang, "to explore teachers", "لاستكشاف المعلمين")}</span>
                 </div>
               </div>
             </div>
@@ -204,37 +204,37 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
         {/* Trust Ribbon */}
         <section className="trust-ribbon">
-          <div><BadgeCheck size={19} /><span>{t(lang, "100% Vetted Teacher Profiles", "ملفات معلّمين مراجعة ومعتمدة")}</span></div>
+          <div><BadgeCheck size={19} /><span>{t(lang, "Profiles reviewed before public listing", "تُراجع الملفات قبل عرضها للعامة")}</span></div>
           <div><BookOpen size={19} /><span>{t(lang, "UAE · EG · KSA Curricula Matching", "مطابقة تامة للمناهج (إماراتية، مصرية، سعودية)")}</span></div>
-          <div><UsersRound size={19} /><span>{t(lang, "Parent Progress Dashboard & Reports", "لوحة متابعة وتقارير فورية لولي الأمر")}</span></div>
+          <div><UsersRound size={19} /><span>{t(lang, "Parent portal for lesson tracking", "بوابة ولي الأمر لمتابعة الدروس")}</span></div>
           <div><Sparkles size={19} /><span>{t(lang, "Integrated AI Study Guide", "مساعد دراسي مدعوم بالذكاء الاصطناعي")}</span></div>
         </section>
 
-        {/* Flagship Course Banner: AI for Engineers */}
+        {/* Product preview remains separate from the learning and enrollment flows. */}
         <section className="section py-8 pt-0">
           <div className="bg-gradient-to-r from-[#072420] via-[#041412] to-[#0a3832] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border-2 border-[#f59e0b]/40">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="bg-[#f59e0b] text-[#041210] text-[11px] font-black px-3 py-0.5 rounded-full uppercase tracking-wider">
-                    {t(lang, "🔥 TRENDING ON LINKEDIN", "🔥 الكورس الأكثر طلباً على LinkedIn")}
+                    {t(lang, "SOFTWARE PRODUCT PREVIEW", "معاينة منتج برمجي")}
                   </span>
                   <span className="bg-[#10b981]/20 text-[#6ee7b7] text-xs font-bold px-3 py-0.5 rounded-full border border-[#10b981]/30">
-                    {t(lang, "100% Practical · 11+ Yrs UAE & Egypt", "عملي 100% · خبرة 11+ عاماً بمشاريع الإمارات ومصر")}
+                    {t(lang, "Engineering · AI", "الهندسة · الذكاء الاصطناعي")}
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-3xl font-black text-white">
                   {t(
                     lang,
-                    "Connecting AI with Engineering Drawings & Plans - From Scratch to Pro",
-                    "ربط أدوات الذكاء الاصطناعي بالمخططات والخطط الهندسية - من الصفر للاحتراف"
+                    "AI Engineering Office",
+                    "مكتب الذكاء الاصطناعي الهندسي"
                   )}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed max-w-2xl">
                   {t(
                     lang,
-                    "Automate drawings, BOQs, schedules, and clash coordination with AI prompts and scripts. By Eng. Amr Selim.",
-                    "كورس عملي للمهندسين: أتمتة المخططات، الجداول، حصر الكميات، والـ Clash Coordination بضغطة زر. إشراف وتدريب م. عمرو سليم."
+                    "An independent software product concept for preparing engineering and shop drawings, BOQs, specifications, calculations and technical memos, coordination and clash reports, and project files in multiple formats. All outputs require qualified engineering review.",
+                    "تصور لمنتج برمجي مستقل لإعداد المخططات والرسومات التنفيذية، وجداول الكميات والمواصفات والحسابات والمذكرات الفنية، وتقارير التنسيق واكتشاف التعارضات، وتجهيز ملفات المشروع بصيغ متعددة. تتطلب جميع المخرجات مراجعة مهندس مختص."
                   )}
                 </p>
                 <div className="flex items-center gap-3 pt-1">
@@ -243,33 +243,30 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                   </div>
                   <div className="text-xs text-[#a7f3d0]">
                     <strong className="text-white block font-bold">{t(lang, "Eng. Amr Selim", "م. عمرو سليم")}</strong>
-                    <span className="text-[10px] text-[#cbd5e1]">{t(lang, "Senior Landscape & Infrastructure Engineer", "استشاري وخبير هندسة البنية التحتية واللاندسكيب")}</span>
+                    <span className="text-[10px] text-[#cbd5e1]">{t(lang, "Product concept", "تصور المنتج")}</span>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="/previews/ai_engineering_masterclass.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="button button-light font-bold text-xs sm:text-sm"
                   >
-                    <span>{t(lang, "Explore Course & Register", "استكشف تفاصيل الكورس وسجّل الآن")}</span>
+                    <span>{t(lang, "View software product preview", "استعرض معاينة المنتج البرمجي")}</span>
                     <Arrow size={16} />
                   </a>
-                  <a
-                    href="/previews/breakthroughs_and_courses.html"
-                    className="text-xs text-[#a7f3d0] hover:text-[#fef08a] transition underline underline-offset-4"
-                  >
-                    {t(lang, "View all STEM masterclasses", "استعراض كافة الانفرادات والكورسات")}
-                  </a>
+                  <Link href="/contact" className="text-xs text-[#a7f3d0] hover:text-[#fef08a] transition underline underline-offset-4">
+                    {t(lang, "Contact Mihwar", "تواصل مع مِحور")}
+                  </Link>
                 </div>
               </div>
               <div className="lg:col-span-4 bg-black/40 backdrop-blur-md rounded-xl p-4 border border-[#2dd4bf]/25 text-center space-y-2">
                 <span className="text-xs font-bold text-[#fef08a] block">
-                  {t(lang, "First Batch Early Bird", "عرض إطلاق الدفعة الأولى")}
+                  {t(lang, "Preview only", "معاينة فقط")}
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-[#fef08a] font-mono">490 AED</div>
-                <span className="text-[10px] text-gray-400 line-through block">1,200 AED</span>
-                <span className="text-[11px] text-[#34d399] block font-semibold">
-                  {t(lang, "18 Accredited Practical Hours", "18 ساعة عملية + شهادة معتمدة")}
+                <span className="text-sm text-[#e2ece6] block leading-relaxed">
+                  {t(lang, "Preview only. No pricing, licensing, accreditation or registration is offered or claimed.", "معاينة فقط. لا تُعرض أسعار أو تراخيص أو اعتمادات أو تسجيلات، ولا تُدّعى جاهزيتها.")}
                 </span>
               </div>
             </div>
@@ -277,7 +274,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
         </section>
 
         {/* Founder's Mission & Philosophy */}
-        <section className="section py-6 pt-0">
+        <section className="section py-6 pt-0" id="founder">
           <div className="bg-[#031411]/90 rounded-2xl p-6 sm:p-8 text-white border border-[#2dd4bf]/30 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-3 text-center flex flex-col items-center">
@@ -307,10 +304,10 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                 </p>
                 <div className="pt-2">
                   <a
-                    href="/previews/founder_vision.html"
+                    href="/#founder"
                     className="text-xs text-[#fef08a] hover:underline font-bold inline-flex items-center gap-1.5"
                   >
-                    <span>{t(lang, "Read the Founder's Full Declaration", "اقرأ ميثاق ورؤية المؤسس م. عمرو سليم كاملة ↗")}</span>
+                    <span>{t(lang, "Read the founder's message", "اقرأ رسالة المؤسس")}</span>
                   </a>
                 </div>
               </div>
@@ -453,7 +450,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
         <section className="teacher-invite"><div className="invite-orbit" /><div className="invite-copy"><SectionEyebrow>{t(lang, "FOR GREAT EDUCATORS", "للمعلمين المتميزين")}</SectionEyebrow><h2>{t(lang, "Your teaching deserves a thoughtful home.", "خبرتك التعليمية تستحق مساحة تليق بها.")}</h2><p>{t(lang, "Create a profile, share your approach and meet families looking for your subject and curriculum expertise.", "أنشئ ملفًا، وشارك أسلوبك، وتعرّف إلى أسر تبحث عن خبرتك في المادة والمنهج.")}</p><Link href="/teacher/apply" className="button button-light">{t(lang, "Become a Mihwar teacher", "انضم إلى معلمي محور")}<Arrow size={17} /></Link></div><div className="invite-aside"><span className="invite-number">01</span><span>{t(lang, "Applications are reviewed before a profile goes public.", "تُراجع الطلبات قبل إظهار أي ملف للعامة.")}</span></div></section>
 
-        <section className="section faq-section" id="faq"><div className="faq-heading"><SectionEyebrow>{t(lang, "GOOD TO KNOW", "معلومات مهمة")}</SectionEyebrow><h2>{t(lang, "A few helpful answers.", "إجابات مفيدة قبل البدء.")}</h2></div><div className="faq-list"><details><summary>{t(lang, "Which curricula can I search?", "ما المناهج التي يمكنني البحث عنها؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Search Egyptian, UAE and Saudi Ministry curricula, alongside British (including IGCSE, GCSE and A-Level), American, IB and CBSE curricula.", "يمكن البحث عن مناهج وزارات التعليم في مصر والإمارات والسعودية، إلى جانب المناهج البريطاني (ومنها IGCSE وGCSE وA-Level) والأمريكي وIB وCBSE.")}</p></details><details><summary>{t(lang, "Are teacher credentials verified?", "هل يتم التحقق من مؤهلات المعلم؟")}<ChevronDown size={17} /></summary><p>{t(lang, "A profile is kept out of public search until an administrator marks its credentials reviewed and approves it. Document upload is not enabled in this first release; verification must be completed through the operator's review process.", "لا يظهر الملف في البحث حتى تؤكد الإدارة مراجعة المؤهلات واعتماده. رفع الوثائق غير مفعّل في هذه النسخة الأولى، لذا يلزم إتمام التحقق عبر إجراءات المشغّل.")}</p></details><details><summary>{t(lang, "How does a lesson request work?", "كيف يعمل طلب الدرس؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Choose an approved teacher and propose a time. The request remains pending until the teacher confirms it. Once confirmed, the parent can proceed to the secure payment step; the booking is not paid until the payment provider confirms capture.", "اختر معلّمًا معتمدًا واقترح موعدًا. يبقى الطلب معلّقًا إلى أن يؤكده المعلم. بعد التأكيد يمكن لولي الأمر الانتقال إلى الدفع الآمن؛ ولا يُعد الحجز مدفوعًا إلا بعد تأكيد تحصيل المبلغ من بوابة الدفع.")}</p></details><details><summary>{t(lang, "Can I install Mihwar on my phone?", "هل يمكن تثبيت محور على الهاتف؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Mihwar is built as an installable web app. Native Android and iOS store apps are a later delivery phase.", "صُمم محور كتطبيق ويب قابل للتثبيت. تطبيقات متاجر Android وiOS مرحلة لاحقة.")}</p></details></div></section>
+        <section className="section faq-section" id="faq"><div className="faq-heading"><SectionEyebrow>{t(lang, "GOOD TO KNOW", "معلومات مهمة")}</SectionEyebrow><h2>{t(lang, "A few helpful answers.", "إجابات مفيدة قبل البدء.")}</h2></div><div className="faq-list"><details><summary>{t(lang, "Which curricula can I search?", "ما المناهج التي يمكنني البحث عنها؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Search Egyptian, UAE and Saudi Ministry curricula, alongside British (including IGCSE, GCSE and A-Level), American, IB and CBSE curricula.", "يمكن البحث عن مناهج وزارات التعليم في مصر والإمارات والسعودية، إلى جانب المناهج البريطاني (ومنها IGCSE وGCSE وA-Level) والأمريكي وIB وCBSE.")}</p></details><details><summary>{t(lang, "Are teacher credentials verified?", "هل يتم التحقق من مؤهلات المعلم؟")}<ChevronDown size={17} /></summary><p>{t(lang, "A profile is kept out of public search until an administrator reviews and approves it. Document uploads are temporarily paused while malware screening and a verified deletion process are prepared; applications can still be submitted without attachments.", "لا يظهر الملف في البحث حتى تراجعه الإدارة وتعتمده. رفع المستندات متوقف مؤقتًا لحين تجهيز فحص للبرمجيات الضارة وآلية حذف موثوقة؛ ويمكن إرسال الطلب دون مرفقات.")}</p></details><details><summary>{t(lang, "How does a lesson request work?", "كيف يعمل طلب الدرس؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Choose an approved teacher and propose a time. The request remains pending until the teacher confirms it. Once confirmed, the parent can proceed to the secure payment step; the booking is not paid until the payment provider confirms capture.", "اختر معلّمًا معتمدًا واقترح موعدًا. يبقى الطلب معلّقًا إلى أن يؤكده المعلم. بعد التأكيد يمكن لولي الأمر الانتقال إلى الدفع الآمن؛ ولا يُعد الحجز مدفوعًا إلا بعد تأكيد تحصيل المبلغ من بوابة الدفع.")}</p></details><details><summary>{t(lang, "Can I install Mihwar on my phone?", "هل يمكن تثبيت محور على الهاتف؟")}<ChevronDown size={17} /></summary><p>{t(lang, "Mihwar is built as an installable web app. Native Android and iOS store apps are a later delivery phase.", "صُمم محور كتطبيق ويب قابل للتثبيت. تطبيقات متاجر Android وiOS مرحلة لاحقة.")}</p></details></div></section>
       </main>
     </SiteShell>
   );

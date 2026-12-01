@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تقرير التدقيق البصري والوظيفي — مِحور</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#58677b;--line:#dce4ec;--paper:#f4f7fa;--card:#fff;--navy:#14243b;--green:#18846f;--gold:#d8aa54}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+    header{background:linear-gradient(120deg,#14243b,#203c55);color:#fff;padding:42px max(24px,calc((100vw - 1200px)/2)) 36px}
+    header h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px)}header p{max-width:900px;margin:0;color:#e3edf3}
+    main{max-width:1200px;margin:auto;padding:28px 20px 60px}.notice{border-right:5px solid var(--gold);background:#fff8e9;padding:16px 20px;border-radius:10px;margin-bottom:24px}
+    section{margin:32px 0}.section-title{font-size:25px;margin:0 0 14px;color:var(--navy)}.muted{color:var(--muted)}
+    .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}.score strong{display:block;color:var(--green);font-size:24px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gallery img{display:block;width:100%;height:auto;background:#e8edf2}.gallery figcaption{padding:10px 14px;font-weight:650}
+    .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:800px}th,td{text-align:right;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#eaf0f4;color:var(--navy);position:sticky;top:0}tr:last-child td{border-bottom:0}
+    .priority{border-right:4px solid var(--green);background:var(--card);border-radius:8px;padding:12px 16px;margin:10px 0}.critical{border-color:#b42318}.high{border-color:#d97706}.medium{border-color:#d8aa54}.low{border-color:#98a6b5}
+    a{color:#087b70}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+    @media(max-width:600px){header{padding:28px 20px}main{padding:18px 12px 40px}.section-title{font-size:21px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>تقرير التدقيق البصري والوظيفي لمنصة مِحور</h1>
+    <p>مراجعة فعلية للنسخة المحلية عبر المتصفح، بالعربية والإنجليزية، على Desktop وTablet وMobile. اللقطات والنتائج توثق الحالة قبل متابعة الإصلاحات، بما فيها إعادة تعريف AI Engineering Office كمنتج برمجي مستقل وإضافة صفحات التواصل والسياسات المؤقتة. فُتحت معاينة المنتج HTML مباشرة واختُبر تفاعلها، لكن لم يُشغّل تطبيق Vite ولم تُلتقط مجموعة جديدة للتدقيق الشامل؛ راجع سجل التنفيذ للحالة الأحدث.</p>
+  </header>
+  <main>
+    <div class="notice"><strong>ملاحظة زمنية:</strong> هذا الملخص يعرض النتائج كما كانت وقت المراجعة؛ أُصلحت بعض الملاحظات لاحقًا، ومنها تحويل AI Engineering Office إلى معاينة منتج برمجي مستقل، لكن لقطات الشاشة لم تُحدّث. راجع `MIHWAR_IMPLEMENTATION_LOG.md` للتغييرات اللاحقة والقيود التي لم تُحسم بعد.</div>
+    <div class="notice"><strong>الخلاصة وقت الفحص:</strong> الصفحة الرئيسية مصقولة، لكن النسخة لا تثبت جاهزية الرحلة الوظيفية كاملة. مسارات الحجز والدفع والدرس التي اختُبرت تُظهر 404، ولا توجد بيانات معلمين معتمدة في بيئة المراجعة، مع ذلك تعرض الصفحة أرقامًا كبيرة للطلاب والمعلمين لم يمكن التحقق من مصدرها. صفحة طلب المعلم تصرح بأن المستندات لا تُفحص ضد البرمجيات الخبيثة ولا تُحذف تلقائيًا. لا أوصي باعتمادها للإطلاق قبل معالجة هذه العوائق والتحقق منها.</div>
+    <section>
+      <h2 class="section-title">نطاق المراجعة وما أمكن التحقق منه</h2>
+      <p>شُغّل التطبيق محليًا على <code>http://localhost:3000</code>، وفُحصت المسارات الـ22 المسجلة في الراوتر، و24 صفحة معاينة HTML منشورة في <code>/previews/</code>. اختُبرت الصفحة الرئيسية على 1440×1000 و768×1024 و390×844، بالعربية والإنجليزية. فُتحت قائمة الهاتف، واختُبر تبديل اللغة وFAQ ومرشح الرياضيات. البحث أعاد صفر معلم في بيانات هذه البيئة، وملف المعلم غير متاح. لم تتوفر حسابات صالحة أو بيانات حقيقية، ولم تُرسل نماذج أو معاملات أو مطالبات للمساعد.</p>
+      <p class="muted">لم تُرصد أخطاء JavaScript ظاهرة في المسارات المفتوحة، ولا صور مكسورة في صفحات المعاينة. هذا ليس اختبار أداء أو وصول شاملًا. اختلاف الإنجليزية عن العربية واضح، وبعض صفحات اللوحات تتطلب تسجيل الدخول.</p>
+    </section>
+    <section>
+      <h2 class="section-title">استكمال التحقق المباشر</h2>
+      <ul>
+        <li>زر البحث في الرئيسية فتح <code>/teachers</code>، ومرشح الرياضيات ظاهر ويعمل، لكن النتائج تعرض <code>00 profiles</code>. رابط «Apply to teach» في الدليل يفتح بوابة <code>/teacher</code> ثم رابط التقديم إلى <code>/teacher/apply</code>.</li>
+        <li>في وضع الإنجليزية، شريط الإعلان أعلى الرئيسية بقي عربيًا. عند فتح <code>/login</code> مع تفضيل الإنجليزية بقيت الواجهة عربية.</li>
+        <li>تُظهر الرئيسية أرقام <code>10,000+</code> طالب و<code>500+</code> معلم و<code>1,200+</code> عملية/درس، بينما تؤكد أن دليل المعلمين لا يحتوي ملفات معتمدة. شوهدت الأرقام فعليًا، لكن لم يمكن التحقق من مصدرها.</li>
+        <li>نموذج تقديم المعلم يصرح بأن الملفات لا تُفحص ضد البرمجيات الخبيثة ولا تُحذف تلقائيًا حتى الآن. لم يُرسل ملف أو طلب صالح؛ يلزم حسم الفحص والاحتفاظ قبل استقبال مستندات حقيقية.</li>
+        <li>دعوات التسجيل في بعض صفحات الدورات ورؤية المؤسس تفتح ملفات ثابتة داخل <code>/previews/</code> بدل صفحات إنتاجية موصولة.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="section-title">الصفحة الرئيسية: مقارنة فعلية</h2>
+      <div class="gallery">
+        <figure><img src="MIHWAR_VISUAL_AUDIT/landing-ar-desktop.png" alt="الصفحة الرئيسية بالعربية على Desktop" loading="lazy"><figcaption>العربية — Desktop</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/landing-en-desktop.png" alt="الصفحة الرئيسية بالإنجليزية على Desktop" loading="lazy"><figcaption>الإنجليزية — Desktop، مع بقاء نصوص عربية</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/landing-ar-tablet.png" alt="الصفحة الرئيسية بالعربية على Tablet" loading="lazy"><figcaption>العربية — Tablet</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/landing-ar-mobile.png" alt="الصفحة الرئيسية بالعربية على Mobile" loading="lazy"><figcaption>العربية — Mobile</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/landing-en-mobile.png" alt="الصفحة الرئيسية بالإنجليزية على Mobile" loading="lazy"><figcaption>الإنجليزية — Mobile</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">صفحات التطبيق</h2>
+      <div class="gallery">
+        <figure><img src="MIHWAR_VISUAL_AUDIT/teachers.png" alt="البحث عن المعلمين" loading="lazy"><figcaption>البحث — مرشح يعمل، ولا نتائج في بيانات الاختبار</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/teacher-profile.png" alt="حالة ملف المعلم غير المتاح" loading="lazy"><figcaption>ملف المعلم — لا يوجد ملف معتمد في بيانات المراجعة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/login.png" alt="تسجيل الدخول" loading="lazy"><figcaption>تسجيل الدخول</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/registration.png" alt="التسجيل" loading="lazy"><figcaption>التسجيل</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/reset-password.png" alt="استعادة كلمة المرور" loading="lazy"><figcaption>استعادة كلمة المرور — لم يُختبر رمز صالح</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/parent.png" alt="بوابة ولي الأمر" loading="lazy"><figcaption>بوابة ولي الأمر — تتطلب جلسة مصادقة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/teacher.png" alt="بوابة المعلم" loading="lazy"><figcaption>بوابة المعلم — تتطلب جلسة مصادقة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/admin.png" alt="بوابة الإدارة" loading="lazy"><figcaption>بوابة الإدارة — تتطلب جلسة مصادقة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/study.png" alt="مساعد الدراسة" loading="lazy"><figcaption>مساعد الدراسة — لم تُرسل مطالبة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/library.png" alt="المكتبة" loading="lazy"><figcaption>المكتبة — لم تتوفر موارد فعلية للتنزيل</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">معاينات ثابتة وليست إثباتًا على التشغيل الإنتاجي</h2>
+      <div class="gallery">
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-parent-dashboard.png" alt="معاينة لوحة ولي الأمر" loading="lazy"><figcaption>لوحة ولي الأمر — معاينة ببيانات ظاهرة تجريبية</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-admin-dashboard.png" alt="معاينة لوحة الإدارة" loading="lazy"><figcaption>لوحة الإدارة — معاينة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-teachers-directory.png" alt="معاينة دليل المعلمين" loading="lazy"><figcaption>دليل المعلمين — معاينة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-library.png" alt="معاينة المكتبة" loading="lazy"><figcaption>المكتبة — معاينة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-classroom.png" alt="معاينة الفصل" loading="lazy"><figcaption>الفصل — معاينة، لا تثبت جلسة مباشرة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-course-player.png" alt="معاينة مشغل الدورة" loading="lazy"><figcaption>مشغل الدورة — معاينة</figcaption></figure>
+        <figure><img src="MIHWAR_VISUAL_AUDIT/preview-privacy-policy.png" alt="معاينة سياسة الخصوصية" loading="lazy"><figcaption>سياسة الخصوصية — صفحة معاينة؛ المسار الرسمي المختبر 404</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">التقييم من 10</h2>
+      <div class="scores">
+        <div class="score">الصفحة الرئيسية<strong>8/10</strong></div><div class="score">الهوية البصرية<strong>7/10</strong></div>
+        <div class="score">تجربة المستخدم<strong>6/10</strong></div><div class="score">تجربة الهاتف<strong>6/10</strong></div>
+        <div class="score">العربية<strong>7/10</strong></div><div class="score">الإنجليزية<strong>5/10</strong></div>
+        <div class="score">التنقل<strong>5/10</strong></div><div class="score">اكتمال الوظائف<strong>4/10</strong></div>
+        <div class="score">اتساق التصميم<strong>5/10</strong></div><div class="score">الانطباع الاحترافي<strong>6/10</strong></div>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">الملاحظات حسب الأولوية</h2>
+      <div class="priority critical"><strong>🔴 Critical — مسار الاستخدام الأساسي:</strong> المسارات المختبرة <code>/booking</code> و<code>/payment</code> و<code>/lesson/1</code> و<code>/classroom</code> أعادت 404، ولم يتوفر ملف معلم معتمد للبدء منه. لا يمكن إثبات تجربة الحجز والدفع والدرس في النسخة المفحوصة.</div>
+      <div class="priority high"><strong>🟠 High — معاينات في التنقل:</strong> بعض وجهات التنقل تصل إلى صفحات HTML ثابتة؛ افصل المعاينات عن رحلة المنتج أو علّمها بوضوح.</div>
+      <div class="priority high"><strong>🟠 High — الترجمة:</strong> الإنجليزية غير مكتملة، وصفحة الدخول بقيت عربية مع تفضيل الإنجليزية.</div>
+      <div class="priority high"><strong>🟠 High — لوحات الأدوار:</strong> يلزم حسابات اختبار لكل دور للتحقق من اللوحات والموارد المحمية.</div>
+      <div class="priority high"><strong>🟠 High — التباين والسياسات:</strong> راجع نصوصًا فاتحة على خلفيات فاتحة، وأتح صفحات التواصل والسياسات؛ المسارات المختبرة لها أعادت 404.</div>
+      <div class="priority high"><strong>🟠 High — موثوقية الأرقام وملفات الطلبات:</strong> تحقق من أرقام الطلاب والمعلمين والمشتريات الظاهرة مقابل الدليل الخالي، وحدد فحص الملفات وفترة الاحتفاظ قبل استقبال مستندات المعلمين.</div>
+      <div class="priority medium"><strong>🟡 Medium — البيانات والتصميم:</strong> وفّر بيانات اختبار للبحث والمكتبة، وعالج ازدحام الهاتف ووحّد أنماط الأكاديمية والهندسة والكتب.</div>
+      <div class="priority low"><strong>⚪ Low — الصقل:</strong> اختصر محتوى الهاتف، ووحّد المصطلحات والتسميات والمسافات بعد إغلاق الوظائف الأساسية.</div>
+    </section>
+    <section>
+      <h2 class="section-title">خريطة المسارات المسجلة</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>المسار</th><th>النتيجة/الملاحظة</th><th>التوصية</th><th>التصنيف</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>فتح؛ مظهر قوي؛ القائمة واللغة وFAQ تعمل؛ أرقام غير موثقة مع دليل خالٍ</td><td>أكمل الإنجليزية وتحقق من الأرقام وراجع الهاتف</td><td>تحتاج تحسينًا بصريًا</td></tr>
+          <tr><td><code>/login</code></td><td>فتح؛ بقي عربيًا مع تفضيل الإنجليزية</td><td>ترجمة كاملة واختبار مصادقة صالحة</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/reset-password</code>, <code>/verify-email</code></td><td>فتح؛ لا توجد رموز صالحة لاختبار الإتمام</td><td>اختبار الرابط الكامل ببيئة تجريبية</td><td>لم يمكن اختبارها</td></tr>
+          <tr><td><code>/teachers</code></td><td>البحث والفلاتر ظاهرة؛ النتائج صفر</td><td>بيانات اصطناعية معتمدة؛ تحقق من أرقام الرئيسية</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/teachers/:id</code></td><td>حالة عدم توفر الملف</td><td>ملف معلم اختباري لفحص التفاصيل والأسعار والحجز</td><td>غير متاحة</td></tr>
+          <tr><td><code>/parent</code>, <code>/teacher</code>, <code>/admin</code></td><td>بوابات دخول؛ اللوحات الحقيقية لم تختبر</td><td>حسابات أدوار اختبارية</td><td>لم يمكن اختبارها</td></tr>
+          <tr><td><code>/teacher/apply</code></td><td>نموذج ظاهر؛ التصريح يقول لا فحص برمجيات خبيثة ولا حذف تلقائي</td><td>اختبار الحفظ وتحديد الفحص والاحتفاظ</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/study</code></td><td>الواجهة ظهرت؛ لم يُرسل prompt</td><td>اختبار تكامل مستقل</td><td>لم يمكن اختبارها</td></tr>
+          <tr><td><code>/library</code></td><td>المصادر الثابتة ظاهرة؛ لا موارد فعلية</td><td>اختبار البحث والتنزيل والصلاحية</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/books-suite</code>, <code>/books-suite/agriculture</code>, <code>/thanawiya</code></td><td>فتح بصريًا؛ التفاعل الحي غير مثبت</td><td>اختبار المحتوى وتوحيد الهوية</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/marketplace</code>, <code>/engineering-hub</code></td><td>فتح بصريًا؛ وظائف السوق غير مختبرة</td><td>اختبار البرامج/الشراء وتوحيد الأسلوب</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/academy</code>, <code>/academy/b2b</code>, <code>/academy/careers</code>, <code>/academy/methodology</code></td><td>فتح بصريًا؛ لا إثبات لوظائف إرسال أو تسجيل</td><td>اختبار الأزرار والروابط الفعلية</td><td>مكتملة جزئيًا</td></tr>
+          <tr><td><code>/student</code>, <code>/booking</code>, <code>/payment</code>, <code>/lesson/1</code>, <code>/classroom</code></td><td>404 عند الفتح المباشر</td><td>إتاحة الرحلة الأساسية قبل الاعتماد</td><td>غير متاحة</td></tr>
+          <tr><td><code>/about</code>, <code>/contact</code>, <code>/privacy</code>, <code>/privacy-policy</code>, <code>/terms</code></td><td>404؛ سياسة خصوصية معاينة منفصلة فقط</td><td>إضافة صفحات رسمية قابلة للوصول</td><td>غير متاحة</td></tr>
+          <tr><td><code>/404</code> والمسارات غير المعروفة</td><td>تظهر صفحة 404</td><td>الحفاظ على الحالة وإضافة روابط رجوع نافعة</td><td>مكتملة جزئيًا</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">صفحات المعاينة الـ24 فُتحت: لوحة الإدارة، درس الذكاء الاصطناعي، ملف الأعمال، الدورات، الفصل، المسابقات، مشغل الدورات، دليل المناهج، رؤية المؤسس، نموذج Hero، دليل التصفح، المكتبة، Master Hub، Command Hub، لوحة ولي الأمر، سياسة الخصوصية، Sky Planets، أصول التواصل الاجتماعي، كتالوج الملخصات، طلب المعلم، بوابة المعلم، ملف المعلم، الملصق الترويجي، ودليل المعلمين. كلها معاينات لا تثبت اتصالًا إنتاجيًا.</p>
+    </section>
+    <section>
+      <h2 class="section-title">خطة التحسين المقترحة</h2>
+      <ol>
+        <li>إغلاق رحلة الاستخدام الأساسية: حسابات وبيانات اختبار، ملف معلم، حجز، جدولة، دفع Sandbox، وفصل. تحقق من أرقام الرئيسية وحدد فحص/احتفاظ ملفات طلب المعلم.</li>
+        <li>تنظيف التنقل وإضافة صفحات التواصل والسياسات الرسمية وربط الوجهات الإنتاجية.</li>
+        <li>اختبار لوحات الأدوار والملفات والحجوزات بحسابات اصطناعية لكل دور.</li>
+        <li>إكمال العربية والإنجليزية واختبار RTL/LTR على كل المقاسات.</li>
+        <li>توحيد نظام التصميم وتحسين التباين وتداخل عناصر الهاتف، ثم تدقيق الوصول.</li>
+        <li>اختبارات تكامل للبريد والملفات والدفع والفصل باستخدام إعدادات اختبار فقط.</li>
+      </ol>
+    </section>
+    <footer>
+      <p><strong>حدود المراجعة:</strong> لا تسجيل دخول صالح، ولا حجز أو دفع أو فصل مباشر، ولا إرسال نموذج أو مطالبة للمساعد. لم تُجرَ مراجعة شاملة للأداء أو الوصول. لم تُنفذ تغييرات على التطبيق أو قاعدة البيانات أو نشر.</p>
+      <p>النسخة المكتوبة الكاملة: <a href="MIHWAR_VISUAL_AUDIT.md">MIHWAR_VISUAL_AUDIT.md</a>. الصور الأصلية في مجلد <code>MIHWAR_VISUAL_AUDIT/</code>. الحكم: <strong>غير جاهزة للاعتماد الوظيفي للإطلاق</strong> إلى أن تُغلق العوائق الحرجة والعالية ويعاد التحقق.</p>
+    </footer>
+  </main>
+</body>
+</html>

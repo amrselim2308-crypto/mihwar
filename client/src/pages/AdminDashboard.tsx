@@ -5,8 +5,10 @@ import { t } from "@/lib/i18n";
 import type { SharedPageProps } from "@/pages/Home";
 import { trpc } from "@/lib/trpc";
 import AdminResourceReview from "@/components/library/AdminResourceReview";
+import AdminMfaSetup from "@/components/admin/AdminMfaSetup";
 
 export default function AdminDashboard({ lang, setLang, user, onLogin }: SharedPageProps) {
+  const paymentReadiness = trpc.system.paymentReadiness.useQuery();
   const overview = trpc.admin.overview.useQuery(undefined, { enabled: !!user && user.role === "admin" });
   const applications = trpc.admin.applications.useQuery(undefined, { enabled: !!user && user.role === "admin" });
   const publicApplications = trpc.admin.publicTeacherApplications.useQuery(undefined, { enabled: !!user && user.role === "admin" });
@@ -24,16 +26,14 @@ export default function AdminDashboard({ lang, setLang, user, onLogin }: SharedP
     setFailedDocumentDownloads(current => current.filter(id => id !== documentId));
     try {
       const file = await utils.admin.publicTeacherApplicationDocument.fetch({ id: documentId });
-      const binary = window.atob(file.base64);
-      const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
-      const url = window.URL.createObjectURL(new Blob([bytes.buffer], { type: file.mimeType }));
       const anchor = window.document.createElement("a");
-      anchor.href = url;
+      anchor.href = file.url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
       anchor.download = file.originalName;
       window.document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
-      window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
     } catch {
       setFailedDocumentDownloads(current => current.includes(documentId) ? current : [...current, documentId]);
     } finally {
@@ -45,9 +45,10 @@ export default function AdminDashboard({ lang, setLang, user, onLogin }: SharedP
   if (!user) return <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}><main className="portal-page"><div className="directory-empty admin-access-card"><ShieldAlert size={25} /><h1>{t(lang, "Administration requires sign-in.", "تتطلب الإدارة تسجيل الدخول.")}</h1><button className="button button-primary" onClick={onLogin}>{t(lang, "Sign in", "تسجيل الدخول")}<Arrow size={16} /></button></div></main></SiteShell>;
   if (!canAdmin) return <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}><main className="portal-page"><div className="directory-empty admin-access-card"><ShieldAlert size={25} /><h1>{t(lang, "This account does not have administrator access.", "لا يملك هذا الحساب صلاحية الإدارة.")}</h1><p>{t(lang, "Access is enforced on the server; hiding the link does not grant privileges.", "يُفرض الوصول على الخادم، ولا تمنح الواجهة صلاحيات الإدارة.")}</p></div></main></SiteShell>;
   return <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}><main className="portal-page admin-page"><div className="portal-welcome portal-welcome-compact"><div><span className="section-eyebrow">{t(lang, "MIHWAR CONTROL ROOM", "لوحة تحكم محور")}</span><h1>{t(lang, "Operations, in clear view.", "أعمال المنصة، برؤية واضحة.")}</h1><p>{t(lang, "Counts below are read from application records, not sample metrics.", "الأرقام أدناه مستمدة من سجلات المنصة وليست بيانات تجريبية.")}</p></div><div className="portal-side-mark"><ClipboardCheck size={24} />ADMIN / 01</div></div>
+    <AdminMfaSetup lang={lang} enabled={user.mfaEnabled} />
     {overview.error && <div className="upload-warning"><ShieldAlert size={17} />{t(lang, "Could not load dashboard data. Check database availability.", "تعذر تحميل بيانات اللوحة. تحقق من اتصال قاعدة البيانات.")}</div>}
     <div className="dashboard-stats"><div className="metric-card"><span><UsersRound size={17} />{t(lang, "Registered accounts", "الحسابات المسجلة")}</span><strong>{overview.data?.users ?? "—"}</strong><small>{t(lang, "Actual application users", "حسابات مستخدمين فعلية")}</small></div><div className="metric-card"><span><BadgeCheck size={17} />{t(lang, "Approved teachers", "المعلمون المعتمدون")}</span><strong>{overview.data?.teachers ?? "—"}</strong><small>{t(lang, "Credential-reviewed profiles", "ملفات مؤهلاتها مراجعة")}</small></div><div className="metric-card"><span><UsersRound size={17} />{t(lang, "Pending applications", "طلبات معلقة")}</span><strong>{overview.data?.pendingTeachers ?? "—"}</strong><small>{t(lang, "Awaiting administrator review", "بانتظار مراجعة الإدارة")}</small></div><div className="metric-card"><span><CalendarDays size={17} />{t(lang, "Lesson requests", "طلبات الدروس")}</span><strong>{overview.data?.bookings.total ?? "—"}</strong><small>{t(lang, `${overview.data?.bookings.completed ?? 0} completed`, `${overview.data?.bookings.completed ?? 0} مكتمل`)}</small></div></div>
-    <section className="dashboard-panel admin-payments"><div className="admin-payment-copy"><span className="section-eyebrow">{t(lang, "FINANCIAL OPERATIONS", "العمليات المالية")}</span><h2><Banknote size={21} />{t(lang, "Paymob payment operations", "عمليات الدفع عبر Paymob")}</h2><p>{t(lang, "The server-side Paymob flow and ledger are implemented. Merchant credentials, Sandbox verification and settlement reconciliation are still required before production use.", "تم تنفيذ دورة Paymob ودفتر القيود على الخادم. ما زال يلزم إعداد بيانات التاجر واختبار Sandbox ومطابقة التسويات قبل الاستخدام الفعلي.")}</p></div><span className="integration-status">{t(lang, "Awaiting Sandbox verification", "بانتظار اختبار Sandbox")}</span></section>
+    <section className="dashboard-panel admin-payments"><div className="admin-payment-copy"><span className="section-eyebrow">{t(lang, "FINANCIAL OPERATIONS", "العمليات المالية")}</span><h2><Banknote size={21} />{t(lang, "Paymob payment operations", "عمليات الدفع عبر Paymob")}</h2><p>{t(lang, "The server-side Paymob flow and ledger are implemented. Merchant credentials, Sandbox verification and settlement reconciliation are still required before production use.", "تم تنفيذ دورة Paymob ودفتر القيود على الخادم. ما زال يلزم إعداد بيانات التاجر واختبار Sandbox ومطابقة التسويات قبل الاستخدام الفعلي.")}</p></div><span className="integration-status">{paymentReadiness.data?.status === "not_configured" ? t(lang, "Not configured", "غير مهيأة") : paymentReadiness.data?.status === "awaiting_sandbox_verification" ? t(lang, "Awaiting Sandbox verification", "بانتظار اختبار Sandbox") : t(lang, "Checking", "جارٍ التحقق")}</span></section>
     <section className="dashboard-panel"><div className="panel-heading"><div><span className="section-eyebrow">{t(lang, "PAYMENT MONITOR", "متابعة المدفوعات")}</span><h2>{t(lang, "Latest payment attempts", "أحدث محاولات الدفع")}</h2></div><span className="panel-count">{paymentOperations.data?.length ?? 0}</span></div>
       {paymentOperations.error && <div className="upload-warning"><ShieldAlert size={17} />{t(lang, "Payment records could not be loaded.", "تعذر تحميل سجلات الدفع.")}</div>}
       {paymentOperations.data?.some(item => item.status === "requires_review") && <div className="upload-warning admin-review-warning"><ShieldAlert size={18} /><span>{t(lang, "One or more payments require manual reconciliation. Compare the Paymob order/transaction IDs with the merchant dashboard before taking action.", "توجد مدفوعات تحتاج إلى مطابقة يدوية. قارن أرقام الطلبات والمعاملات مع لوحة التاجر في Paymob قبل اتخاذ أي إجراء.")}</span></div>}

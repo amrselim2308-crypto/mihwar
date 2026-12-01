@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { gradeForCode } from "../shared/library-catalog";
-import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { adminProcedure, protectedProcedure, publicProcedure, rateLimitedProtectedProcedure, router } from "./_core/trpc";
 import { getTeacherProfileForUser } from "./db";
 import { storageGetSignedUrl, storagePut } from "./storage";
 import {
@@ -16,9 +16,20 @@ import {
   saveLibraryBookmark,
 } from "./library-db";
 import { libraryContributionSchema, libraryReviewSchema, librarySearchSchema } from "./library-schemas";
+import { requirePermission } from "./_core/rbac";
+import { writeAuditEvent } from "./_core/audit";
+import type { User } from "../drizzle/schema";
 
 const idInput = z.object({ resourceId: z.number().int().positive() });
 const bookmarkInput = idInput.extend({ pageNumber: z.number().int().min(1).max(100_000) });
+
+export function canDownloadLibraryResource(
+  user: Pick<User, "id" | "role"> | null,
+  resource: { status: string; uploaderUserId: number | null },
+) {
+  if (resource.status === "approved") return true;
+  return Boolean(user && (user.role === "admin" || user.id === resource.uploaderUserId));
+}
 
 export const libraryRouter = router({
   list: publicProcedure.input(librarySearchSchema).query(({ input }) => listLibraryResources(input)),
@@ -37,18 +48,68 @@ export const libraryRouter = router({
   }),
   downloadUrl: publicProcedure.input(idInput).query(async ({ ctx, input }) => {
     const resource = await getLibraryResourceById(input.resourceId);
-    if (!resource?.storageKey) throw new TRPCError({ code: "NOT_FOUND", message: "Resource file not found" });
-    const isPublic = resource.status === "approved";
-    const isUploader = ctx.user?.id === resource.uploaderUserId;
-    const isAdmin = ctx.user?.role === "admin";
-    if (!isPublic && !isUploader && !isAdmin) throw new TRPCError({ code: "NOT_FOUND", message: "Resource not found" });
+    const privateResource = resource?.status !== "approved";
+    if (!resource?.storageKey) {
+      if (privateResource) {
+        await writeAuditEvent({
+          actorUserId: ctx.user?.id ?? null,
+          action: "library.private_download",
+          entityType: "library_resource",
+          entityId: input.resourceId,
+          outcome: "failure",
+          requestId: ctx.req.get("X-Request-Id"),
+          ipAddress: ctx.req.ip,
+          metadata: { reason: "file_unavailable" },
+        });
+      }
+      throw new TRPCError({ code: "NOT_FOUND", message: "Resource file not found" });
+    }
+    if (!canDownloadLibraryResource(ctx.user, resource)) {
+      await writeAuditEvent({
+        actorUserId: ctx.user?.id ?? null,
+        action: "library.private_download",
+        entityType: "library_resource",
+        entityId: input.resourceId,
+        outcome: "failure",
+        requestId: ctx.req.get("X-Request-Id"),
+        ipAddress: ctx.req.ip,
+        metadata: { reason: "not_owner_or_admin" },
+      });
+      throw new TRPCError({ code: "NOT_FOUND", message: "Resource not found" });
+    }
+    let url: string;
     try {
-      return { url: await storageGetSignedUrl(resource.storageKey) };
+      url = await storageGetSignedUrl(resource.storageKey);
     } catch {
+      if (privateResource) {
+        await writeAuditEvent({
+          actorUserId: ctx.user?.id ?? null,
+          action: "library.private_download",
+          entityType: "library_resource",
+          entityId: input.resourceId,
+          outcome: "failure",
+          requestId: ctx.req.get("X-Request-Id"),
+          ipAddress: ctx.req.ip,
+          metadata: { reason: "storage_unavailable" },
+        });
+      }
       throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "The resource file is temporarily unavailable" });
     }
+    if (privateResource) {
+      await writeAuditEvent({
+        actorUserId: ctx.user?.id ?? null,
+        action: "library.private_download",
+        entityType: "library_resource",
+        entityId: input.resourceId,
+        outcome: "success",
+        requestId: ctx.req.get("X-Request-Id"),
+        ipAddress: ctx.req.ip,
+      });
+    }
+    return { url };
   }),
-  submitContribution: protectedProcedure.input(libraryContributionSchema).mutation(async ({ ctx, input }) => {
+  submitContribution: rateLimitedProtectedProcedure(5).input(libraryContributionSchema).mutation(async ({ ctx, input }) => {
+    requirePermission(ctx.user, "library:contribute");
     const profile = await getTeacherProfileForUser(ctx.user.id);
     if (!profile || profile.status !== "approved" || !profile.credentialsVerified) {
       throw new TRPCError({ code: "FORBIDDEN", message: "Only credential-reviewed teachers may contribute" });
@@ -85,21 +146,57 @@ export const libraryRouter = router({
   }),
   reviewQueue: adminProcedure.query(() => listPendingLibraryResources()),
   review: adminProcedure.input(libraryReviewSchema).mutation(async ({ ctx, input }) => {
+    requirePermission(ctx.user, "library:review");
+    const auditReviewFailure = (reason: string) => writeAuditEvent({
+      actorUserId: ctx.user.id,
+      action: "library.resource_reviewed",
+      entityType: "library_resource",
+      entityId: input.resourceId,
+      outcome: "failure",
+      requestId: ctx.req.get("X-Request-Id"),
+      ipAddress: ctx.req.ip,
+      metadata: { decision: input.decision, reason },
+    });
     const resource = await getLibraryResourceById(input.resourceId);
-    if (!resource || resource.status !== "pending") throw new TRPCError({ code: "NOT_FOUND", message: "Pending resource not found" });
+    if (!resource || resource.status !== "pending") {
+      await auditReviewFailure("not_found_or_not_pending");
+      throw new TRPCError({ code: "NOT_FOUND", message: "Pending resource not found" });
+    }
     if (input.decision === "approve") {
       if (!resource.rightsNote.trim() || (!resource.storageKey && !resource.externalUrl) || input.rightsVerified !== true) {
+        await auditReviewFailure("rights_not_verified");
         throw new TRPCError({ code: "BAD_REQUEST", message: "Confirm the rights review and verify the resource source before approval" });
       }
       if (resource.rightsType === "teacher_original" && !["study_notes", "question_bank"].includes(resource.category)) {
+        await auditReviewFailure("unsupported_original_category");
         throw new TRPCError({ code: "BAD_REQUEST", message: "Teacher-original files are only publishable as original study notes or question banks" });
       }
       if (resource.rightsType !== "teacher_original" && (resource.storageKey || !resource.sourceUrl || !resource.externalUrl)) {
+        await auditReviewFailure("licensed_material_must_link_to_source");
         throw new TRPCError({ code: "BAD_REQUEST", message: "Licensed and past-exam materials must point to a verified authorized source, not an uploaded copy" });
       }
     }
-    const reviewed = await reviewLibraryResource(input.resourceId, ctx.user.id, input.decision, input.reviewNote ?? "");
-    if (!reviewed) throw new TRPCError({ code: "CONFLICT", message: "This resource was already reviewed. Refresh the review queue." });
+    let reviewed: Awaited<ReturnType<typeof reviewLibraryResource>>;
+    try {
+      reviewed = await reviewLibraryResource(input.resourceId, ctx.user.id, input.decision, input.reviewNote ?? "");
+    } catch (error) {
+      await auditReviewFailure(error instanceof Error ? error.name : "unknown_error");
+      throw error;
+    }
+    if (!reviewed) {
+      await auditReviewFailure("already_reviewed");
+      throw new TRPCError({ code: "CONFLICT", message: "This resource was already reviewed. Refresh the review queue." });
+    }
+    await writeAuditEvent({
+      actorUserId: ctx.user.id,
+      action: "library.resource_reviewed",
+      entityType: "library_resource",
+      entityId: input.resourceId,
+      outcome: "success",
+      requestId: ctx.req.get("X-Request-Id"),
+      ipAddress: ctx.req.ip,
+      metadata: { decision: input.decision },
+    });
     return reviewed;
   }),
 });

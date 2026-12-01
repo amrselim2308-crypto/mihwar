@@ -4,7 +4,15 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import {
+  adminProcedure,
+  protectedProcedure,
+  publicProcedure,
+  rateLimitedAdminProcedure,
+  rateLimitedProcedure,
+  rateLimitedProtectedProcedure,
+  router,
+} from "./_core/trpc";
 import {
   addChildProfile,
   changeBookingStatus,
@@ -30,13 +38,16 @@ import {
   setTeacherReviewState,
   updatePublicTeacherApplicationStatus,
 } from "./db";
-import { bookingRequests, teacherReviews, paymentAttempts } from "../drizzle/schema";
-import { and, desc, eq } from "drizzle-orm";
+import { auditLog, bookingRequests, teacherReviews, paymentAttempts, teacherBlockedSlots, teacherAvailability } from "../drizzle/schema";
+import { and, desc, eq, gte, inArray, lte } from "drizzle-orm";
 import { getDb } from "./db";
 import { canTransitionBookingStatus } from "./booking-state";
 import { libraryRouter } from "./library-router";
-import { preparePublicApplicationDocuments, publicApplicationDocumentsSchema } from "./teacher-application-documents";
+import { publicApplicationDocumentsSchema } from "./teacher-application-documents";
 import { cancelUnpaidBooking, completePaidBooking, createPaymobCheckout } from "./_core/paymob";
+import { storageGetSignedUrl } from "./storage";
+import { requirePermission } from "./_core/rbac";
+import { writeAuditEvent } from "./_core/audit";
 
 const supportedSubjects = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Arabic", "Islamic Education", "General Science", "Computer Science"] as const;
 const supportedCurricula = ["UAE Ministry", "Egyptian Ministry", "Saudi Ministry", "British (IGCSE/GCSE/A-Level)", "American", "IB", "CBSE", "Other"] as const;
@@ -96,26 +107,33 @@ export const publicTeacherApplicationSchema = z.object({
   qualificationSummary: z.string().trim().max(255).optional().or(z.literal("")),
   professionalSummary: z.string().trim().max(1500).optional().or(z.literal("")),
   contactConsent: z.literal(true),
-  documents: publicApplicationDocumentsSchema.optional().default([]),
+  documents: publicApplicationDocumentsSchema.optional().default([]).refine(
+    documents => documents.length === 0,
+    "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
+  ),
   website: z.string().max(180).optional(),
 });
 
-const publicApplicationAttempts = new Map<string, number[]>();
-function allowPublicApplication(key: string) {
-  const now = Date.now();
-  const windowStart = now - 10 * 60 * 1000;
-  const recent = (publicApplicationAttempts.get(key) ?? []).filter(timestamp => timestamp > windowStart);
-  if (recent.length >= 3) return false;
-  if (!publicApplicationAttempts.has(key) && publicApplicationAttempts.size >= 5000) {
-    for (const [key, timestamps] of publicApplicationAttempts) {
-      if (timestamps.every(timestamp => timestamp <= windowStart)) publicApplicationAttempts.delete(key);
-      if (publicApplicationAttempts.size < 4500) break;
-    }
-    if (publicApplicationAttempts.size >= 5000) return false;
-  }
-  recent.push(now);
-  publicApplicationAttempts.set(key, recent);
-  return true;
+async function recordAction(
+  actorUserId: number,
+  ipAddress: string | undefined,
+  requestId: string | undefined,
+  action: string,
+  entityType: string,
+  entityId: number | string | null,
+  outcome: "success" | "failure",
+  metadata?: Record<string, string | number | boolean | null>,
+) {
+  await writeAuditEvent({
+    actorUserId,
+    requestId,
+    ipAddress,
+    action,
+    entityType,
+    entityId,
+    outcome,
+    metadata,
+  });
 }
 
 export const appRouter = router({
@@ -135,18 +153,15 @@ export const appRouter = router({
   }),
   teachers: router({
     search: publicProcedure.input(teacherFilter).query(({ input }) => searchApprovedTeachers(input ?? {})),
-    submitPublicApplication: publicProcedure.input(publicTeacherApplicationSchema).mutation(async ({ input }) => {
+    submitPublicApplication: rateLimitedProcedure(3).input(publicTeacherApplicationSchema).mutation(async ({ input }) => {
       if (input.website?.trim()) return { success: true };
+      if (input.documents.length) {
+        throw new TRPCError({
+          code: "SERVICE_UNAVAILABLE",
+          message: "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
+        });
+      }
       const normalizedPhone = normalizeTeacherPhone(input.phone);
-      if (!allowPublicApplication(normalizedPhone)) {
-        throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Please wait before trying again." });
-      }
-      let documents;
-      try {
-        documents = preparePublicApplicationDocuments(input.documents);
-      } catch {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "One or more uploaded documents are invalid." });
-      }
       const result = await savePublicTeacherApplication({
         fullName: input.fullName,
         phone: input.phone.trim().replace(/\s+/g, " "),
@@ -162,7 +177,7 @@ export const appRouter = router({
         qualificationSummary: input.qualificationSummary || null,
         professionalSummary: input.professionalSummary || null,
         contactConsent: input.contactConsent,
-      }, documents);
+      }, []);
       if (!result.saved) {
         throw new TRPCError({ code: "CONFLICT", message: "An application from this phone was already submitted today." });
       }
@@ -174,10 +189,16 @@ export const appRouter = router({
       return result;
     }),
     myProfile: protectedProcedure.query(({ ctx }) => getTeacherProfileForUser(ctx.user.id)),
-    submitApplication: protectedProcedure.input(teacherApplication).mutation(({ ctx, input }) => saveTeacherApplication(ctx.user.id, {
-      ...input,
-      introVideoUrl: input.introVideoUrl || null,
-    })),
+    submitApplication: rateLimitedProtectedProcedure(5).input(teacherApplication).mutation(({ ctx, input }) => {
+      requirePermission(ctx.user, "teacher:apply");
+      return saveTeacherApplication(ctx.user.id, {
+        ...input,
+        introVideoUrl: input.introVideoUrl || null,
+      }).then(async profile => {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.application_submitted", "teacher_profile", profile?.id ?? null, "success");
+        return profile;
+      });
+    }),
     myBookings: protectedProcedure.query(({ ctx }) => getBookingsForUser(ctx.user.id)),
     updateBooking: protectedProcedure.input(z.object({
       id: z.number().int().positive(),
@@ -192,15 +213,40 @@ export const appRouter = router({
         throw new TRPCError({ code: "CONFLICT", message: "This booking status transition is not allowed" });
       }
       if (input.status === "cancelled") {
-        try { return await cancelUnpaidBooking(input.id, booking.status as "requested" | "confirmed"); }
-        catch (error) { throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" }); }
+        let result: Awaited<ReturnType<typeof cancelUnpaidBooking>>;
+        try {
+          result = await cancelUnpaidBooking(input.id, booking.status as "requested" | "confirmed");
+        }
+        catch (error) {
+          await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.booking_status_changed", "booking_request", input.id, "failure", {
+            previousStatus: booking.status,
+            status: input.status,
+            errorType: error instanceof Error ? error.name : "UnknownError",
+          });
+          throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" });
+        }
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
+        return result;
       }
       if (input.status === "completed") {
-        try { return await completePaidBooking(input.id); }
-        catch (error) { throw new TRPCError({ code: "FORBIDDEN", message: error instanceof Error ? error.message : "Lesson completion failed" }); }
+        let result: Awaited<ReturnType<typeof completePaidBooking>>;
+        try {
+          result = await completePaidBooking(input.id);
+        }
+        catch (error) {
+          await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.booking_status_changed", "booking_request", input.id, "failure", {
+            previousStatus: booking.status,
+            status: input.status,
+            errorType: error instanceof Error ? error.name : "UnknownError",
+          });
+          throw new TRPCError({ code: "FORBIDDEN", message: error instanceof Error ? error.message : "Lesson completion failed" });
+        }
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
+        return result;
       }
       const updated = await changeBookingStatus(input.id, input.status, booking.status);
       if (!updated) throw new TRPCError({ code: "CONFLICT", message: "Booking changed; refresh and try again" });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
       return updated;
     }),
     writeReport: protectedProcedure.input(z.object({
@@ -215,40 +261,53 @@ export const appRouter = router({
       if (!booking || !profile || booking.teacherProfileId !== profile.id || booking.status !== "completed") {
         throw new TRPCError({ code: "FORBIDDEN", message: "Only the assigned teacher can report a completed lesson" });
       }
-      return saveLessonReport({ ...input, strengths: input.strengths || null, areasToImprove: input.areasToImprove || null, homework: input.homework || null, studentProfileId: booking.studentProfileId, teacherUserId: ctx.user.id });
+      const report = await saveLessonReport({ ...input, strengths: input.strengths || null, areasToImprove: input.areasToImprove || null, homework: input.homework || null, studentProfileId: booking.studentProfileId, teacherUserId: ctx.user.id });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher.lesson_report_submitted", "lesson_report", report?.id ?? input.bookingRequestId, "success", { bookingRequestId: input.bookingRequestId });
+      return report;
     }),
   }),
   students: router({
     mine: protectedProcedure.query(({ ctx }) => getChildrenForGuardian(ctx.user.id)),
-    create: protectedProcedure.input(z.object({
+    create: rateLimitedProtectedProcedure(15).input(z.object({
       fullName: z.string().trim().min(2).max(160),
       grade: z.string().min(1).max(40),
       curriculum: z.string().min(1).max(120),
-    })).mutation(({ ctx, input }) => addChildProfile(ctx.user.id, input.fullName, input.grade, input.curriculum)),
+    })).mutation(async ({ ctx, input }) => {
+      const result = await addChildProfile(ctx.user.id, input.fullName, input.grade, input.curriculum);
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "student.profile_created", "student_profile", result.createdProfileId, "success");
+      return result.profiles;
+    }),
     reports: protectedProcedure.query(({ ctx }) => getReportsForGuardian(ctx.user.id)),
   }),
   payments: router({
-    startCheckout: protectedProcedure.input(z.object({
+    startCheckout: rateLimitedProtectedProcedure(8).input(z.object({
       bookingId: z.number().int().positive(),
       phoneNumber: z.string().trim().min(8).max(20),
       city: z.string().trim().max(64).optional(),
     })).mutation(async ({ ctx, input }) => {
+      requirePermission(ctx.user, "payment:start");
+      let checkout: Awaited<ReturnType<typeof createPaymobCheckout>>;
       try {
-        return await createPaymobCheckout({
+        checkout = await createPaymobCheckout({
           bookingId: input.bookingId,
           parentUserId: ctx.user.id,
           phoneNumber: input.phoneNumber,
           city: input.city,
         });
       } catch (error) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "payment.checkout_started", "booking_request", input.bookingId, "failure", {
+          errorType: error instanceof Error ? error.name : "UnknownError",
+        });
         const message = error instanceof Error ? error.message : "Payment checkout could not be started";
         const code = /Database|Paymob.*required|PAYMOB_|not configured|unavailable/i.test(message) ? "SERVICE_UNAVAILABLE" : "BAD_REQUEST";
         throw new TRPCError({ code, message });
       }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "payment.checkout_started", "booking_request", input.bookingId, "success");
+      return checkout;
     }),
   }),
   bookings: router({
-    create: protectedProcedure.input(z.object({
+    create: rateLimitedProtectedProcedure(8).input(z.object({
       teacherProfileId: z.number().int().positive(),
       studentProfileId: z.number().int().positive().nullable().optional(),
       subject: z.string().trim().min(1).max(100),
@@ -258,6 +317,7 @@ export const appRouter = router({
       durationMinutes: z.union([z.literal(30), z.literal(45), z.literal(60), z.literal(90)]),
       notes: z.string().max(1000).optional(),
     })).mutation(async ({ ctx, input }) => {
+      requirePermission(ctx.user, "booking:create");
       const teacher = await getApprovedTeacherById(input.teacherProfileId);
       if (!teacher) throw new TRPCError({ code: "NOT_FOUND", message: "Teacher is not available" });
       if (!decodeList(teacher.subjects).includes(input.subject)) {
@@ -278,7 +338,35 @@ export const appRouter = router({
       if (!decodeList(teacher.curricula).includes(curriculum) || !decodeList(teacher.grades).includes(grade)) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "The selected student curriculum or grade is not listed for this teacher" });
       }
-      return insertBooking({
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Database is unavailable" });
+      const lessonEnd = new Date(scheduledAt.getTime() + input.durationMinutes * 60_000);
+      for (const booking of await db.select({ scheduledAt: bookingRequests.scheduledAt, durationMinutes: bookingRequests.durationMinutes }).from(bookingRequests).where(and(
+        eq(bookingRequests.teacherProfileId, input.teacherProfileId),
+        inArray(bookingRequests.status, ["requested", "confirmed"]),
+      ))) {
+        const existingStart = booking.scheduledAt.getTime();
+        const existingEnd = existingStart + booking.durationMinutes * 60_000;
+        if (scheduledAt.getTime() < existingEnd && lessonEnd.getTime() > existingStart) {
+          throw new TRPCError({ code: "CONFLICT", message: "This time overlaps another booking" });
+        }
+      }
+      const blocked = await db.select({ id: teacherBlockedSlots.id }).from(teacherBlockedSlots).where(and(
+        eq(teacherBlockedSlots.teacherProfileId, input.teacherProfileId),
+        lte(teacherBlockedSlots.startsAt, lessonEnd),
+        gte(teacherBlockedSlots.endsAt, scheduledAt),
+      ));
+      if (blocked.length) throw new TRPCError({ code: "CONFLICT", message: "The teacher is unavailable at this time" });
+      const availability = await db.select({ weekday: teacherAvailability.weekday, startMinute: teacherAvailability.startMinute, endMinute: teacherAvailability.endMinute })
+        .from(teacherAvailability).where(and(eq(teacherAvailability.teacherProfileId, input.teacherProfileId), eq(teacherAvailability.active, true)));
+      if (availability.length) {
+        const startMinute = scheduledAt.getUTCHours() * 60 + scheduledAt.getUTCMinutes();
+        const endMinute = startMinute + input.durationMinutes;
+        const weekday = scheduledAt.getUTCDay();
+        const fits = availability.some(slot => slot.weekday === weekday && slot.startMinute <= startMinute && slot.endMinute >= endMinute);
+        if (!fits) throw new TRPCError({ code: "CONFLICT", message: "The teacher has no availability for this time" });
+      }
+      const created = await insertBooking({
         parentUserId: ctx.user.id,
         studentProfileId: input.studentProfileId ?? null,
         teacherProfileId: input.teacherProfileId,
@@ -290,17 +378,29 @@ export const appRouter = router({
         notes: input.notes || null,
         status: "requested",
       });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "booking.created", "booking_request", created.id, "success", { teacherProfileId: input.teacherProfileId });
+      return created;
     }),
     mine: protectedProcedure.query(({ ctx }) => getBookingsForUser(ctx.user.id)),
-    cancel: protectedProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ ctx, input }) => {
+    cancel: rateLimitedProtectedProcedure(8).input(z.object({ id: z.number().int().positive() })).mutation(async ({ ctx, input }) => {
+      requirePermission(ctx.user, "booking:cancel-own");
       const booking = await getBookingById(input.id);
       if (!booking || booking.parentUserId !== ctx.user.id || booking.status !== "requested") {
         throw new TRPCError({ code: "FORBIDDEN", message: "This request cannot be cancelled" });
       }
-      try { return await cancelUnpaidBooking(input.id, "requested"); }
-      catch (error) { throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" }); }
+      let result: Awaited<ReturnType<typeof cancelUnpaidBooking>>;
+      try {
+        result = await cancelUnpaidBooking(input.id, "requested");
+      } catch (error) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "booking.cancelled", "booking_request", input.id, "failure", {
+          errorType: error instanceof Error ? error.name : "UnknownError",
+        });
+        throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" });
+      }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "booking.cancelled", "booking_request", input.id, "success");
+      return result;
     }),
-    review: protectedProcedure.input(z.object({ bookingRequestId: z.number().int().positive(), rating: z.number().int().min(1).max(5), comment: z.string().max(1200).optional() })).mutation(async ({ ctx, input }) => {
+    review: rateLimitedProtectedProcedure(8).input(z.object({ bookingRequestId: z.number().int().positive(), rating: z.number().int().min(1).max(5), comment: z.string().max(1200).optional() })).mutation(async ({ ctx, input }) => {
       const booking = await getBookingById(input.bookingRequestId);
       if (!booking || booking.parentUserId !== ctx.user.id || booking.status !== "completed") {
         throw new TRPCError({ code: "FORBIDDEN", message: "Only a parent from a completed lesson can review" });
@@ -312,12 +412,16 @@ export const appRouter = router({
       try {
         await createTeacherReview(input.bookingRequestId, booking.teacherProfileId, ctx.user.id, input.rating, input.comment || null);
       } catch (error) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "booking.review_submitted", "booking_request", input.bookingRequestId, "failure", {
+          errorType: error instanceof Error ? error.name : "UnknownError",
+        });
         const dbError = error as { code?: string; errno?: number };
         if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) {
           throw new TRPCError({ code: "CONFLICT", message: "This lesson was already reviewed" });
         }
         throw error;
       }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "booking.review_submitted", "booking_request", input.bookingRequestId, "success", { rating: input.rating });
       return { success: true };
     }),
   }),
@@ -326,12 +430,30 @@ export const appRouter = router({
     applications: adminProcedure.query(() => listPendingTeacherApplications()),
     publicTeacherApplications: adminProcedure.query(({ ctx }) => {
       ctx.res.setHeader("Cache-Control", "private, no-store");
-      return listPublicTeacherApplications();
+      return listPublicTeacherApplications().then(async applications => {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_applications_viewed", "teacher_public_application", null, "success", { resultCount: applications.length });
+        return applications;
+      });
     }),
     publicTeacherApplicationDocument: adminProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ input, ctx }) => {
       ctx.res.setHeader("Cache-Control", "private, no-store");
       const document = await getPublicTeacherApplicationDocument(input.id);
-      if (!document) throw new TRPCError({ code: "NOT_FOUND", message: "Application document not found" });
+      if (!document) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_found" });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Application document not found" });
+      }
+      if (!document.storageKey) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_in_object_storage" });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Document is not available in object storage" });
+      }
+      let url: string;
+      try {
+        url = await storageGetSignedUrl(document.storageKey);
+      } catch {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "storage_unavailable" });
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Document storage is temporarily unavailable" });
+      }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "success");
       return {
         id: document.id,
         applicationId: document.applicationId,
@@ -339,15 +461,28 @@ export const appRouter = router({
         originalName: document.originalName,
         mimeType: document.mimeType,
         fileSize: document.fileSize,
-        base64: document.fileContent.toString("base64"),
+        url,
       };
     }),
-    updatePublicTeacherApplication: adminProcedure.input(z.object({
+    updatePublicTeacherApplication: rateLimitedAdminProcedure(120).input(z.object({
       id: z.number().int().positive(),
       status: z.enum(["contacted", "closed"]),
-    })).mutation(async ({ input }) => {
-      const result = await updatePublicTeacherApplicationStatus(input.id, input.status);
-      if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "Teacher application not found" });
+    })).mutation(async ({ input, ctx }) => {
+      let result: Awaited<ReturnType<typeof updatePublicTeacherApplicationStatus>>;
+      try {
+        result = await updatePublicTeacherApplicationStatus(input.id, input.status);
+      } catch (error) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_application_status_changed", "teacher_public_application", input.id, "failure", {
+          status: input.status,
+          errorType: error instanceof Error ? error.name : "UnknownError",
+        });
+        throw error;
+      }
+      if (!result) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_application_status_changed", "teacher_public_application", input.id, "failure", { status: input.status, reason: "not_found" });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Teacher application not found" });
+      }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_application_status_changed", "teacher_public_application", input.id, "success", { status: input.status });
       return result;
     }),
     bookings: adminProcedure.query(({ ctx }) => getBookingsForUser(ctx.user.id, true)),
@@ -356,7 +491,7 @@ export const appRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Database is unavailable" });
       // Deliberately omit clientSecret, checkoutUrl, billing details and raw provider payloads.
-      return db.select({
+      const operations = await db.select({
         id: paymentAttempts.id,
         bookingRequestId: paymentAttempts.bookingRequestId,
         status: paymentAttempts.status,
@@ -374,34 +509,74 @@ export const appRouter = router({
         .leftJoin(bookingRequests, eq(paymentAttempts.bookingRequestId, bookingRequests.id))
         .orderBy(desc(paymentAttempts.createdAt))
         .limit(50);
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.payment_operations_viewed", "payment_attempt", null, "success", { resultCount: operations.length });
+      return operations;
     }),
-    reviewTeacher: adminProcedure.input(z.object({ id: z.number().int().positive(), decision: z.enum(["approve", "reject"]), credentialsVerified: z.boolean(), isElite: z.boolean().optional() })).mutation(({ input }) => {
+    reviewTeacher: rateLimitedAdminProcedure(120).input(z.object({ id: z.number().int().positive(), decision: z.enum(["approve", "reject"]), credentialsVerified: z.boolean(), isElite: z.boolean().optional() })).mutation(async ({ input, ctx }) => {
       if (input.decision === "approve" && !input.credentialsVerified) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Verify credentials before public approval" });
       }
-      return setTeacherReviewState(input.id, input.decision === "approve", input.credentialsVerified, input.isElite);
+      let result: Awaited<ReturnType<typeof setTeacherReviewState>>;
+      try {
+        result = await setTeacherReviewState(input.id, input.decision === "approve", input.credentialsVerified, input.isElite);
+      } catch (error) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_reviewed", "teacher_profile", input.id, "failure", {
+          decision: input.decision,
+          errorType: error instanceof Error ? error.name : "UnknownError",
+        });
+        throw error;
+      }
+      if (!result) {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_reviewed", "teacher_profile", input.id, "failure", { decision: input.decision, reason: "not_found" });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Teacher profile not found" });
+      }
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_reviewed", "teacher_profile", input.id, "success", { decision: input.decision, credentialsVerified: input.credentialsVerified });
+      return result;
     }),
-    updateBooking: adminProcedure.input(z.object({ id: z.number().int().positive(), status: z.enum(["confirmed", "cancelled", "completed"]) })).mutation(async ({ input }) => {
+    updateBooking: rateLimitedAdminProcedure(120).input(z.object({ id: z.number().int().positive(), status: z.enum(["confirmed", "cancelled", "completed"]) })).mutation(async ({ input, ctx }) => {
       const booking = await getBookingById(input.id);
       if (!booking) throw new TRPCError({ code: "NOT_FOUND", message: "Booking not found" });
       if (!canTransitionBookingStatus(booking.status, input.status)) {
         throw new TRPCError({ code: "CONFLICT", message: "This booking status transition is not allowed" });
       }
       if (input.status === "cancelled") {
-        try { return await cancelUnpaidBooking(input.id, booking.status as "requested" | "confirmed"); }
-        catch (error) { throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" }); }
+        let result: Awaited<ReturnType<typeof cancelUnpaidBooking>>;
+        try {
+          result = await cancelUnpaidBooking(input.id, booking.status as "requested" | "confirmed");
+        } catch (error) {
+          await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.booking_status_changed", "booking_request", input.id, "failure", {
+            previousStatus: booking.status,
+            status: input.status,
+            errorType: error instanceof Error ? error.name : "UnknownError",
+          });
+          throw new TRPCError({ code: "CONFLICT", message: error instanceof Error ? error.message : "Booking cancellation failed" });
+        }
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
+        return result;
       }
       if (input.status === "completed") {
-        try { return await completePaidBooking(input.id); }
-        catch (error) { throw new TRPCError({ code: "FORBIDDEN", message: error instanceof Error ? error.message : "Lesson completion failed" }); }
+        let result: Awaited<ReturnType<typeof completePaidBooking>>;
+        try {
+          result = await completePaidBooking(input.id);
+        } catch (error) {
+          await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.booking_status_changed", "booking_request", input.id, "failure", {
+            previousStatus: booking.status,
+            status: input.status,
+            errorType: error instanceof Error ? error.name : "UnknownError",
+          });
+          throw new TRPCError({ code: "FORBIDDEN", message: error instanceof Error ? error.message : "Lesson completion failed" });
+        }
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
+        return result;
       }
       const updated = await changeBookingStatus(input.id, input.status, booking.status);
       if (!updated) throw new TRPCError({ code: "CONFLICT", message: "Booking changed; refresh and try again" });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.booking_status_changed", "booking_request", input.id, "success", { previousStatus: booking.status, status: input.status });
       return updated;
     }),
   }),
   ai: router({
-    tutor: publicProcedure.input(z.object({
+    tutor: rateLimitedProcedure(30, 60 * 60_000).input(z.object({
       language: z.enum(["ar", "en"]).default("ar"),
       curriculum: z.string().optional(),
       grade: z.string().optional(),

@@ -1,5 +1,12 @@
 # Mihwar self-hosting work status
 
+## تحديث تأهيل الأمان والإطلاق
+
+- تمت إزالة proxy العام للملفات الخاصة وإعادة توجيه الطلبات إلى مسارات خدمة محمية بإصدار URLs موقعة قصيرة العمر.
+- أضيفت حماية Origin/Host لمسارات POST الحساسة، وسجلات RBAC مركزية، وسياسة كلمة مرور أقوى وقفل مؤقت للحسابات.
+- صارت الجلسات صلاحيتها افتراضياً يوماً واحداً مع epoch لإبطال الجلسات من جميع الأجهزة، وأضيفت مسارات أساس لـMFA TOTP وإعادة تعيين كلمة المرور وتأكيد البريد.
+- أضيفت migration تأمينية وفهارس وforeign keys، وجداول جدولة المعلم، ومكونات مالية إضافية للمبالغ المستردة والنزاعات والتحويلات والتدقيق.
+
 ## Implemented in this source package
 
 - Replaced the active Manus OAuth route with local email/password registration and login.
@@ -15,7 +22,7 @@
 
 ## Not yet completed / requires owner accounts or provider access
 
-- Hardened the in-memory auth throttle against unbounded key growth; it remains single-process and is not a substitute for distributed rate limiting.
+- Added database-backed, shared rate-limit buckets in migration `0010_phase_a_auth_hardening.sql` for authentication, account recovery, sensitive tRPC operations, AI requests, bookings, payments, applications, and library contributions. These limits are unavailable until migration `0010` is applied.
 - Added the payment architecture specification and the Paymob server-side checkout adapter described below.
 - No production database export was included in `code (3).zip`; existing users, bookings, and other live records have not been migrated.
 - No previous managed-storage object export was included. The existing homepage hero image still points to a legacy object and must be migrated or replaced.
@@ -23,7 +30,7 @@
 - Paymob Unified Checkout server adapter is implemented in source: server-side pricing, Intention API, hosted checkout URL, SHA-512 transaction callback verification, atomic MySQL payment/booking/ledger writes, escrow-to-payable release on lesson completion, and idempotency constraints. It is not connected to a merchant account or tested against live/Sandbox callbacks.
 - Refund/chargeback workflows, automated teacher payouts, payout KYC, and an admin reconciliation screen for `requires_review` payments are not implemented. Cancellation is blocked for captured or unresolved payments to avoid losing track of collected funds.
 - Live classroom/video provider integration and attendance verification are not complete.
-- Email verification, password reset, production email delivery, and stronger distributed rate limiting are not complete.
+- Email verification and password reset now have one-time, hashed tokens and UI routes; outbound delivery still requires a Resend-compatible provider and has not been tested end-to-end. Existing users are not yet required to verify email.
 - Optional legacy helper modules for scheduled tasks, image generation, voice transcription, notifications, and generic data APIs still use the old provider contract or are not wired into the core standalone runtime.
 
 ## Paymob implementation details and remaining gates
@@ -35,12 +42,13 @@
 - Apply migration 0008 before deploying. Configure all PAYMOB_* values only as server environment secrets. The webhook must be reachable over public HTTPS.
 - No credentials were supplied, so no Paymob API call, Sandbox payment, callback, refund, or settlement was executed.
 
-## Validation performed in this workspace
+## Current workspace validation
 
-- 136 TypeScript/TSX source files transpiled with zero syntax diagnostics after Paymob integration.
-- `docker-compose.yml` parsed successfully as YAML.
-- Targeted TypeScript syntax transpilation, migration metadata JSON parsing, `node --check` for deployment preflight, and `bash -n` for bootstrap completed. Full TypeScript typecheck, Vitest suite, Docker image build, MySQL migration execution, and live/Sandbox Paymob callbacks were not run because project dependencies/database/provider credentials are not available in this environment.
-- `bash -n scripts/bootstrap.sh`, a temporary bootstrap run, and the deployment preflight with dummy valid settings completed successfully.
+- Runtime: Node.js `24.15.0` (satisfies `>=22`); pnpm `10.18.0`. `pnpm install --frozen-lockfile` completed successfully.
+- Latest checked state: `pnpm check` passed; `pnpm test` passed with 50 tests across 14 files; `pnpm build` passed.
+- Build still warns about an unbundled config script and JavaScript chunks larger than 500 kB.
+- No `DATABASE_URL` or `.env` was present in the execution environment. No migration, Docker deployment, staging deployment, or Paymob Sandbox transaction was run.
+- A production-readiness implementation log records the Phase A baseline, changes, test results, and remaining gates in `MIHWAR_IMPLEMENTATION_LOG.md`.
 
 ## Paymob hardening update — 23 November 2026
 

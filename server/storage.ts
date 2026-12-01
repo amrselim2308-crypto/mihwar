@@ -55,12 +55,12 @@ export async function storagePut(
     ContentType: contentType,
     ServerSideEncryption: ENV.s3ServerSideEncryption ? "AES256" : undefined,
   }));
-  return { key, url: `/storage/${key}` };
+  return { key, url: await storageGetSignedUrl(key) };
 }
 
 export async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
   const key = normalizeKey(relKey);
-  return { key, url: `/storage/${key}` };
+  return { key, url: await storageGetSignedUrl(key) };
 }
 
 export async function storageGetSignedUrl(relKey: string): Promise<string> {
