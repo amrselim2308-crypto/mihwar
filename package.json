@@ -3,10 +3,6 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
-  "engines": {
-    "node": ">=22.0.0",
-    "pnpm": ">=10.18.0"
-  },
   "scripts": {
     "dev": "NODE_ENV=development tsx watch server/_core/index.ts",
     "build": "vite build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
@@ -16,9 +12,6 @@
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "db:migrate": "drizzle-kit migrate",
-    "db:test:phase-a": "node scripts/test-phase-a-migrations.mjs",
-    "storage:migrate-legacy:dry-run": "tsx scripts/migrate-legacy-teacher-documents.mjs",
-    "paymob:config": "node scripts/paymob-config-preflight.mjs",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
     "build:static": "vite build",
     "preflight": "node scripts/deployment-preflight.mjs"
