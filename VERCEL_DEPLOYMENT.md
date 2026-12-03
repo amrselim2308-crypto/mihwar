@@ -59,6 +59,19 @@ After health is green, test registration, login, logout, password reset/email de
 - Configure `MALWARE_SCAN_URL` as an HTTPS endpoint and `MALWARE_SCAN_TOKEN` as a Vercel Secret. The scanner contract is an authenticated POST of the raw file bytes, with the file MIME in Content-Type; it must return JSON `{"status":"clean"}` or `{"status":"infected"}`. The service must support up to 100 MB and respond within 45 seconds (the Vercel function is capped at 60 seconds). It must not retain uploaded content after scanning.
 - If scanner configuration or scanning fails, the attachment remains quarantined and the admin download route denies access. An administrator can retry scanning from the teacher application review panel after the scanner is configured.
 - Configure the S3 bucket CORS policy to allow PUT from the exact Mihwar production origin and the active Vercel Preview origin(s), with Content-Type and (when server-side encryption is enabled) x-amz-server-side-encryption as allowed request headers. Do not enable public ACLs or public bucket access.
+- Example S3 CORS rule (replace the Preview origin with the exact current Vercel URL):
+```json
+[
+  {
+    "AllowedOrigins": ["https://mihwar-edu.com", "https://www.mihwar-edu.com", "https://YOUR-PREVIEW-DEPLOYMENT.vercel.app"],
+    "AllowedMethods": ["PUT", "GET", "HEAD"],
+    "AllowedHeaders": ["content-type", "x-amz-server-side-encryption"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3000
+  }
+]
+```
+
 - `retentionExpiresAt` is set to 365 days after upload. A daily Vercel Cron job deletes expired private objects and marks their metadata as deleted. Configure `CRON_SECRET` (at least 32 characters); the job fails closed without it. The job processes up to 50 expired objects per run and retries remaining objects on the next daily run.
 
 ## File storage and upload limits
