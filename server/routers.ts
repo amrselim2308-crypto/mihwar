@@ -37,6 +37,8 @@ import {
   savePublicTeacherApplication,
   setTeacherReviewState,
   updatePublicTeacherApplicationStatus,
+  updatePublicTeacherApplicationDocumentScanStatus,
+  deletePublicTeacherApplicationDocument,
   createMarketplaceInquiry,
   listMarketplaceInquiries,
   updateMarketplaceInquiry,
@@ -46,9 +48,9 @@ import { and, desc, eq, gte, inArray, lte } from "drizzle-orm";
 import { getDb } from "./db";
 import { canTransitionBookingStatus } from "./booking-state";
 import { libraryRouter } from "./library-router";
-import { publicApplicationDocumentsSchema } from "./teacher-application-documents";
+import { teacherUploadMetadataSchema, createTeacherUploadTickets, finalizeTeacherUpload } from "./teacher-application-uploads";
 import { cancelUnpaidBooking, completePaidBooking, createPaymobCheckout } from "./_core/paymob";
-import { storageGetSignedUrl } from "./storage";
+import { storageGetSignedUrl, storageScanObject } from "./storage";
 import { requirePermission } from "./_core/rbac";
 import { writeAuditEvent } from "./_core/audit";
 
@@ -110,10 +112,7 @@ export const publicTeacherApplicationSchema = z.object({
   qualificationSummary: z.string().trim().max(255).optional().or(z.literal("")),
   professionalSummary: z.string().trim().max(1500).optional().or(z.literal("")),
   contactConsent: z.literal(true),
-  documents: publicApplicationDocumentsSchema.optional().default([]).refine(
-    documents => documents.length === 0,
-    "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
-  ),
+  uploads: z.array(teacherUploadMetadataSchema).max(6).optional().default([]),
   website: z.string().max(180).optional(),
 });
 
@@ -180,13 +179,7 @@ export const appRouter = router({
   teachers: router({
     search: publicProcedure.input(teacherFilter).query(({ input }) => searchApprovedTeachers(input ?? {})),
     submitPublicApplication: rateLimitedProcedure(3).input(publicTeacherApplicationSchema).mutation(async ({ input }) => {
-      if (input.website?.trim()) return { success: true };
-      if (input.documents.length) {
-        throw new TRPCError({
-          code: "SERVICE_UNAVAILABLE",
-          message: "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
-        });
-      }
+      if (input.website?.trim()) return { success: true, uploads: [] };
       const normalizedPhone = normalizeTeacherPhone(input.phone);
       const result = await savePublicTeacherApplication({
         fullName: input.fullName,
@@ -204,10 +197,20 @@ export const appRouter = router({
         professionalSummary: input.professionalSummary || null,
         contactConsent: input.contactConsent,
       }, []);
-      if (!result.saved) {
+      if (!result.saved || !result.applicationId) {
         throw new TRPCError({ code: "CONFLICT", message: "An application from this phone was already submitted today." });
       }
-      return { success: true };
+      const uploads = await createTeacherUploadTickets(result.applicationId, input.uploads);
+      return { success: true, applicationId: result.applicationId, uploads };
+    }),
+    finalizePublicApplicationUpload: rateLimitedProcedure(10).input(z.object({
+      token: z.string().min(40).max(4096),
+    })).mutation(async ({ input }) => {
+      try {
+        return await finalizeTeacherUpload(input.token);
+      } catch (error) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: error instanceof Error ? error.message : "Could not verify uploaded file" });
+      }
     }),
     getById: publicProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ input }) => {
       const result = await getApprovedTeacherById(input.id);
@@ -478,12 +481,34 @@ export const appRouter = router({
         return applications;
       });
     }),
+    deletePublicTeacherApplicationDocument: rateLimitedAdminProcedure(30).input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      const deleted = await deletePublicTeacherApplicationDocument(input.id);
+      if (!deleted) throw new TRPCError({ code: "NOT_FOUND", message: "Attachment not found" });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.deleted", "teacher_application_document", input.id, "success");
+      return { success: true };
+    }),
+    scanPublicTeacherApplicationDocument: rateLimitedAdminProcedure(30).input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      const document = await getPublicTeacherApplicationDocument(input.id);
+      if (!document?.storageKey) throw new TRPCError({ code: "NOT_FOUND", message: "Attachment not found" });
+      let scanStatus: "clean" | "infected";
+      try {
+        scanStatus = await storageScanObject(document.storageKey, document.mimeType);
+      } catch {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Malware scanner is unavailable; the file remains quarantined" });
+      }
+      await updatePublicTeacherApplicationDocumentScanStatus(input.id, scanStatus);
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.scanned", "teacher_application_document", input.id, "success", { scanStatus });
+      return { scanStatus };
+    }),
     publicTeacherApplicationDocument: adminProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ input, ctx }) => {
       ctx.res.setHeader("Cache-Control", "private, no-store");
       const document = await getPublicTeacherApplicationDocument(input.id);
       if (!document) {
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_found" });
         throw new TRPCError({ code: "NOT_FOUND", message: "Application document not found" });
+      }
+      if (document.scanStatus !== "clean") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This attachment is quarantined until a clean malware scan is recorded" });
       }
       if (!document.storageKey) {
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_in_object_storage" });
@@ -677,16 +702,59 @@ Pedagogical Rules:
         let fallbackReply = "";
         if (isArabic) {
           if (input.mode === "step_by_step") {
-            fallbackReply = `أهلاً بك يا بطل في **مساعد مِحور الذكي** 💡\n\nبخصوص سؤالك حول: **"${lastUserMsg}"** في مادة **${subjectText}** (${curriculumText}):\n\n📌 **الخطوة الأولى في التفكير:**\n1. لنحدد أولاً المعطيات الأساسية والمطلوب إيجاده.\n2. ما هي القاعدة أو القانون الرياضي/العلمي الذي يربط بين هذه المعطيات؟\n\n✨ **فكر معي:** ما هي أول خطوة تراها مناسبة للبدء في حل هذه المسألة؟ شاركني محاولتك وسنكمل معاً خطوة بخطوة!`;
+            fallbackReply = `أهلاً بك يا بطل في **مساعد مِحور الذكي** 💡
+
+بخصوص سؤالك حول: **"${lastUserMsg}"** في مادة **${subjectText}** (${curriculumText}):
+
+📌 **الخطوة الأولى في التفكير:**
+1. لنحدد أولاً المعطيات الأساسية والمطلوب إيجاده.
+2. ما هي القاعدة أو القانون الرياضي/العلمي الذي يربط بين هذه المعطيات؟
+
+✨ **فكر معي:** ما هي أول خطوة تراها مناسبة للبدء في حل هذه المسألة؟ شاركني محاولتك وسنكمل معاً خطوة بخطوة!`;
           } else if (input.mode === "quiz") {
-            fallbackReply = `🎯 **تدريب سريع لاختبار فهمك في ${subjectText}:**\n\nبناءً على فكرة **"${lastUserMsg}"**:\n\n**السؤال:** أي من الخيارات التالية يمثل التطبيق الأدق لهذا المفهوم؟\n- **أ)** التطبيق المباشر بالاعتماد على الملاحظة.\n- **ب)** التحليل المنطقي ومطابقة الشروط الرياضية.\n- **ج)** الاستنتاج بناءً على التجارب السابقة.\n\nاختر الإجابة التي تراها صحيحة وسنشرح سبب صحتها معاً!`;
+            fallbackReply = `🎯 **تدريب سريع لاختبار فهمك في ${subjectText}:**
+
+بناءً على فكرة **"${lastUserMsg}"**:
+
+**السؤال:** أي من الخيارات التالية يمثل التطبيق الأدق لهذا المفهوم؟
+- **أ)** التطبيق المباشر بالاعتماد على الملاحظة.
+- **ب)** التحليل المنطقي ومطابقة الشروط الرياضية.
+- **ج)** الاستنتاج بناءً على التجارب السابقة.
+
+اختر الإجابة التي تراها صحيحة وسنشرح سبب صحتها معاً!`;
           } else if (input.mode === "summary") {
-            fallbackReply = `📝 **ملخص الفكرة الأساسية في ${subjectText}:**\n\nحول موضوع: **${lastUserMsg}**\n\n• **المفهوم الجوهري:** هو حجر الأساس لفهم كيفية ترابط القوانين في هذا الباب.\n• **أهم النقاط:**\n  1. فهم التعريف النظري بدقة.\n  2. حفظ الوحدات والقوانين المستعملة.\n  3. الانتباه للتحويلات الرياضية.\n• **نصيحة مِحور:** راجع الأمثلة المحلولة في كتابك المدرسي وتأكد من حل مسألتين بيدك لترسيخ الفهم!`;
+            fallbackReply = `📝 **ملخص الفكرة الأساسية في ${subjectText}:**
+
+حول موضوع: **${lastUserMsg}**
+
+• **المفهوم الجوهري:** هو حجر الأساس لفهم كيفية ترابط القوانين في هذا الباب.
+• **أهم النقاط:**
+  1. فهم التعريف النظري بدقة.
+  2. حفظ الوحدات والقوانين المستعملة.
+  3. الانتباه للتحويلات الرياضية.
+• **نصيحة مِحور:** راجع الأمثلة المحلولة في كتابك المدرسي وتأكد من حل مسألتين بيدك لترسيخ الفهم!`;
           } else {
-            fallbackReply = `مرحباً بك! أنا **مساعد مِحور التعليمي الذكي** 🌟\n\nبخصوص استفسارك عن: **"${lastUserMsg}"** في مادة **${subjectText}** لمرحلة **${gradeText}** (${curriculumText}):\n\n💡 **الشرح والتوضيح:**\nهذا المفهوم يعتمد على فكرة بسيطة: عندما ننظر إلى كيفية عمل الأشياء من حولنا، نجد أن كل جزء يكمل الآخر وفق قواعد ثابتة ومحددة.\n\n🔍 **مثال تطبيقي:**\nتخيل أنك تبني بناءً متماسكاً؛ كل معلومة تمثل لبنة أساسية تمهد للخطوة التالية.\n\nهل تود أن نتعمق أكثر في خطوة معينة أو نجرب مسألة تطبيقية معاً؟`;
+            fallbackReply = `مرحباً بك! أنا **مساعد مِحور التعليمي الذكي** 🌟
+
+بخصوص استفسارك عن: **"${lastUserMsg}"** في مادة **${subjectText}** لمرحلة **${gradeText}** (${curriculumText}):
+
+💡 **الشرح والتوضيح:**
+هذا المفهوم يعتمد على فكرة بسيطة: عندما ننظر إلى كيفية عمل الأشياء من حولنا، نجد أن كل جزء يكمل الآخر وفق قواعد ثابتة ومحددة.
+
+🔍 **مثال تطبيقي:**
+تخيل أنك تبني بناءً متماسكاً؛ كل معلومة تمثل لبنة أساسية تمهد للخطوة التالية.
+
+هل تود أن نتعمق أكثر في خطوة معينة أو نجرب مسألة تطبيقية معاً؟`;
           }
         } else {
-          fallbackReply = `Hello! I'm **Mihwar AI Study Guide** 🌟\n\nRegarding your question: **"${lastUserMsg}"** in **${subjectText}** (${curriculumText} - ${gradeText}):\n\n💡 **Core Explanation:**\nThis concept builds foundational reasoning. Let's break it down into manageable parts so you understand the "why" behind it, not just the formula.\n\n✨ **Next Step:** What is your current understanding of the first step? Let's work through it together!`;
+          fallbackReply = `Hello! I'm **Mihwar AI Study Guide** 🌟
+
+Regarding your question: **"${lastUserMsg}"** in **${subjectText}** (${curriculumText} - ${gradeText}):
+
+💡 **Core Explanation:**
+This concept builds foundational reasoning. Let's break it down into manageable parts so you understand the "why" behind it, not just the formula.
+
+✨ **Next Step:** What is your current understanding of the first step? Let's work through it together!`;
         }
         return { content: fallbackReply };
       }

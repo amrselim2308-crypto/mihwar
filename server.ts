@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import path from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { appRouter } from "./server/routers";
 import { createContext } from "./server/_core/context";
@@ -12,7 +12,7 @@ import { registerPaymobWebhook } from "./server/_core/paymob";
 import { requireCsrf } from "./server/_core/security";
 import { ENV } from "./server/_core/env";
 import { sql } from "drizzle-orm";
-import { getDb } from "./server/db";
+import { deleteExpiredTeacherApplicationDocuments, getDb } from "./server/db";
 import { checkStorageConnection } from "./server/storage";
 
 /**
@@ -44,6 +44,23 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "4.4mb" }));
 app.use(express.urlencoded({ limit: "1mb", extended: true }));
 app.use(requireCsrf);
+
+app.get("/api/cron/teacher-application-retention", async (req, res) => {
+  const secret = process.env.CRON_SECRET ?? "";
+  const supplied = req.get("authorization") ?? "";
+  const expected = secret ? `Bearer ${secret}` : "";
+  if (secret.length < 32 || supplied.length !== expected.length
+    || !timingSafeEqual(Buffer.from(supplied), Buffer.from(expected))) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+  try {
+    const result = await deleteExpiredTeacherApplicationDocuments();
+    res.status(result.failed ? 503 : 200).json({ status: result.failed ? "partial" : "ok", ...result });
+  } catch {
+    res.status(503).json({ error: "Retention cleanup is temporarily unavailable" });
+  }
+});
 
 app.get("/api/health", async (_req, res) => {
   const sessionConfigured = ENV.cookieSecret.length >= 64;
