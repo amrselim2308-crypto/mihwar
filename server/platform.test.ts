@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { publicPlatformConfig, publicPlatformScript } from "./_core/publicConfig";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { sdk } from "./_core/sdk";
-import { listLLMModels } from "./_core/llm";
+import { invokeLLM, listLLMModels } from "./_core/llm";
 
 const fakeRequest = (secure = false) => ({
   secure,
@@ -23,6 +23,23 @@ describe("self-hosted platform configuration", () => {
     const request = vi.fn(); vi.stubGlobal("fetch", request);
     await expect(listLLMModels()).rejects.toThrow("AI_API_KEY");
     expect(request).not.toHaveBeenCalled();
+  });
+  it.each([
+    ["https://api.openai.com/v1", "https://api.openai.com/v1/chat/completions"],
+    ["https://generativelanguage.googleapis.com/v1beta/openai/", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"],
+    ["https://example.ai", "https://example.ai/v1/chat/completions"],
+  ])("builds the compatible chat endpoint for %s", async (baseUrl, expectedUrl) => {
+    vi.stubEnv("AI_API_BASE_URL", baseUrl);
+    vi.stubEnv("AI_API_KEY", "test-only-key");
+    vi.stubEnv("AI_MODEL", "test-model");
+    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      id: "test", created: 1, model: "test-model",
+      choices: [{ index: 0, message: { role: "assistant", content: "ok" }, finish_reason: "stop" }],
+    }), { status: 200, headers: { "content-type": "application/json" } }));
+    vi.stubGlobal("fetch", request);
+    await invokeLLM({ messages: [{ role: "user", content: "hello" }] });
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.calls[0][0]).toBe(expectedUrl);
   });
   it("uses a same-site cookie and enables Secure only behind HTTPS", () => {
     expect(getSessionCookieOptions(fakeRequest(false))).toMatchObject({ secure: false, httpOnly: true, sameSite: "lax" });
