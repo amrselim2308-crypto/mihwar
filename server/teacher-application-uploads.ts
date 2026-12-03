@@ -32,7 +32,8 @@ function signature(value: string) {
   return createHmac("sha256", ENV.cookieSecret).update(value).digest();
 }
 
-function signClaims(claims: UploadClaims) {\n  if (!ENV.cookieSecret || ENV.cookieSecret.length < 32) throw new Error("Upload signing is not configured");
+function signClaims(claims: UploadClaims) {
+  if (!ENV.cookieSecret || ENV.cookieSecret.length < 32) throw new Error("Upload signing is not configured");
   const payload = Buffer.from(JSON.stringify(claims)).toString("base64url");
   return payload + "." + signature(payload).toString("base64url");
 }
