@@ -2,17 +2,73 @@
    5-path picker + bottom features bar. Scoped to .mihwar-landing-v2 so it
    only affects the home page hero. Loaded from pages/Home.tsx. */
 
+@font-face {
+  font-family: "MihwarHero";
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MihwarHero";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-500.woff2") format("woff2");
+}
+
+/* Hero background: glowing Earth photo + dark gradient overlay for legibility */
 .mihwar-landing-hero.mihwar-landing-v2 {
   min-height: 0;
+  background-color: #020B16;
+  background-image:
+    linear-gradient(180deg, rgba(2,11,22,0.55) 0%, rgba(2,11,22,0.34) 38%, rgba(2,11,22,0.66) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 28%, rgba(2,11,22,0.42), rgba(2,11,22,0) 100%),
+    url("/images/mihwar-hero-earth.jpg");
+  background-image:
+    linear-gradient(180deg, rgba(2,11,22,0.55) 0%, rgba(2,11,22,0.34) 38%, rgba(2,11,22,0.66) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 28%, rgba(2,11,22,0.42), rgba(2,11,22,0) 100%),
+    image-set(url("/images/mihwar-hero-earth.webp") type("image/webp"), url("/images/mihwar-hero-earth.jpg") type("image/jpeg"));
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* the old CSS-drawn earth/orbits are replaced by the photo */
+.mihwar-landing-v2 .mihwar-hero-grid,
+.mihwar-landing-v2 .mihwar-orbital,
+.mihwar-landing-v2 .mihwar-earth-horizon {
+  display: none;
+}
+
+.mihwar-landing-v2.mihwar-landing-hero::before {
+  display: none;
 }
 
 .mihwar-landing-v2 .mihwar-hero-content {
   min-height: 0;
-  padding: 72px 32px 112px; /* bottom space keeps the earth rim clear of the features bar */
+  padding: 80px 32px 72px;
 }
 
-.mihwar-landing-v2 .mihwar-orbital {
-  opacity: 0.45;
+.mihwar-landing-v2 .mihwar-hero-title {
+  max-width: 1100px;
+  margin: 22px 0 10px;
+  font-family: "MihwarHero", "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  font-size: clamp(44px, 7.4vw, 112px);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0; /* negative tracking breaks Arabic letter joins */
+  color: #FBFDFF;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 10px 34px rgba(0,8,20,0.7), 0 0 60px rgba(24,200,232,0.18);
+}
+
+.mihwar-landing-v2 .mihwar-hero-lead {
+  max-width: 920px;
+  font-family: "MihwarHero", "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  font-weight: 500;
+  font-size: clamp(15px, 2.1vw, 26px);
+  line-height: 1.8;
+  color: rgba(240,247,252,0.93);
+  text-shadow: 0 3px 18px rgba(0,8,20,0.8);
 }
 
 /* ---------- Path picker ---------- */
@@ -54,7 +110,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 24px 14px 16px;
+  padding: 14px 14px 16px;
   overflow: hidden;
   border: 1px solid rgba(24,200,232,0.28);
   border-radius: 18px;
@@ -106,6 +162,39 @@
   border-radius: 17px;
 }
 
+.mihwar-path-status {
+  min-height: 22px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.mihwar-path-status:empty {
+  visibility: hidden;
+}
+
+.mihwar-path-status[data-state="ok"] {
+  color: #A7F3D0;
+  border-color: rgba(52,211,153,0.4);
+  background: rgba(16,185,129,0.14);
+}
+
+.mihwar-path-status[data-state="soon"],
+.mihwar-path-status[data-state="growing"] {
+  color: #F2DFA6;
+  border-color: rgba(230,195,106,0.4);
+  background: rgba(230,195,106,0.1);
+}
+
+.mihwar-path-status[data-state="preview"] {
+  color: #8FECF6;
+  border-color: rgba(24,200,232,0.4);
+  background: rgba(24,200,232,0.1);
+}
+
 .mihwar-path-title {
   margin: 4px 0 0;
   font-size: 16px;
@@ -137,7 +226,7 @@
   width: min(1120px, 100%);
   margin-top: 40px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px;                       /* the gap shows the divider colour */
   overflow: hidden;
   border: 1px solid rgba(24,200,232,0.22);
@@ -151,7 +240,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 18px;
+  padding: 14px 14px;
   background: rgba(6,26,51,0.92);
   text-align: start;
 }
@@ -182,7 +271,7 @@
 /* ---------- Tablet ---------- */
 @media (max-width: 1000px) {
   .mihwar-landing-v2 .mihwar-hero-content {
-    padding: 56px 24px 104px;
+    padding: 56px 24px 64px;
   }
 
   .mihwar-paths-grid {
@@ -198,18 +287,14 @@
   .mihwar-path:nth-child(5) { grid-column: 4 / span 2; }
 
   .mihwar-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mihwar-feature:last-child {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* ---------- Phone ---------- */
 @media (max-width: 600px) {
   .mihwar-landing-v2 .mihwar-hero-content {
-    padding: 40px 14px 96px;
+    padding: 40px 14px 56px;
   }
 
   .mihwar-paths {
@@ -245,10 +330,6 @@
   .mihwar-features {
     grid-template-columns: 1fr;
     margin-top: 28px;
-  }
-
-  .mihwar-feature:last-child {
-    grid-column: auto;
   }
 }
 
@@ -398,4 +479,65 @@
   .ai-office-hero,
   .ai-office-section { padding: 48px 16px 28px; }
   .ai-office-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- Learning cycle ("رحلة الفهم") ---------- */
+.mihwar-cycle-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mihwar-cycle-step {
+  position: relative;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border: 1px solid rgba(24,200,232,0.2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(9,40,73,0.82), rgba(7,27,45,0.72));
+  color: #F5F8FC;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(2,12,22,0.24);
+}
+
+.mihwar-cycle-step strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mihwar-cycle-num {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12px;
+  color: rgba(197,165,106,0.8);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.mihwar-cycle-note {
+  margin: 16px 0 0;
+  color: #AEC3CC;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .mihwar-cycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mihwar-cycle-step {
+    min-height: 104px;
+  }
 }
