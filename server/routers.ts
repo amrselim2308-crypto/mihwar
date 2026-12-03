@@ -36,7 +36,7 @@ import {
   searchApprovedTeachers,
   savePublicTeacherApplication,
   setTeacherReviewState,
-  updatePublicTeacherApplicationStatus,
+  updatePublicTeacherApplicationStatus,\n  updatePublicTeacherApplicationDocumentScanStatus,
   createMarketplaceInquiry,
   listMarketplaceInquiries,
   updateMarketplaceInquiry,
@@ -46,9 +46,9 @@ import { and, desc, eq, gte, inArray, lte } from "drizzle-orm";
 import { getDb } from "./db";
 import { canTransitionBookingStatus } from "./booking-state";
 import { libraryRouter } from "./library-router";
-import { publicApplicationDocumentsSchema } from "./teacher-application-documents";
+import { teacherUploadMetadataSchema, createTeacherUploadTickets, finalizeTeacherUpload } from "./teacher-application-uploads";
 import { cancelUnpaidBooking, completePaidBooking, createPaymobCheckout } from "./_core/paymob";
-import { storageGetSignedUrl } from "./storage";
+import { storageGetSignedUrl, storageScanObject } from "./storage";
 import { requirePermission } from "./_core/rbac";
 import { writeAuditEvent } from "./_core/audit";
 
@@ -110,11 +110,7 @@ export const publicTeacherApplicationSchema = z.object({
   qualificationSummary: z.string().trim().max(255).optional().or(z.literal("")),
   professionalSummary: z.string().trim().max(1500).optional().or(z.literal("")),
   contactConsent: z.literal(true),
-  documents: publicApplicationDocumentsSchema.optional().default([]).refine(
-    documents => documents.length === 0,
-    "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
-  ),
-  website: z.string().max(180).optional(),
+  uploads: z.array(teacherUploadMetadataSchema).max(6).optional().default([]),\n  website: z.string().max(180).optional(),
 });
 
 async function recordAction(
@@ -180,17 +176,11 @@ export const appRouter = router({
   teachers: router({
     search: publicProcedure.input(teacherFilter).query(({ input }) => searchApprovedTeachers(input ?? {})),
     submitPublicApplication: rateLimitedProcedure(3).input(publicTeacherApplicationSchema).mutation(async ({ input }) => {
-      if (input.website?.trim()) return { success: true };
-      if (input.documents.length) {
-        throw new TRPCError({
-          code: "SERVICE_UNAVAILABLE",
-          message: "Document uploads are temporarily disabled while malware screening and a verified deletion process are prepared.",
-        });
-      }
+      if (input.website?.trim()) return { success: true, uploads: [] };
       const normalizedPhone = normalizeTeacherPhone(input.phone);
       const result = await savePublicTeacherApplication({
         fullName: input.fullName,
-        phone: input.phone.trim().replace(/\s+/g, " "),
+        phone: input.phone.trim().replace(/\\s+/g, " "),
         phoneNormalized: normalizedPhone,
         email: input.email || null,
         countryCode: input.countryCode,
@@ -204,10 +194,20 @@ export const appRouter = router({
         professionalSummary: input.professionalSummary || null,
         contactConsent: input.contactConsent,
       }, []);
-      if (!result.saved) {
+      if (!result.saved || !result.applicationId) {
         throw new TRPCError({ code: "CONFLICT", message: "An application from this phone was already submitted today." });
       }
-      return { success: true };
+      const uploads = await createTeacherUploadTickets(result.applicationId, input.uploads);
+      return { success: true, applicationId: result.applicationId, uploads };
+    }),
+    finalizePublicApplicationUpload: rateLimitedProcedure(10).input(z.object({
+      token: z.string().min(40).max(4096),
+    })).mutation(async ({ input }) => {
+      try {
+        return await finalizeTeacherUpload(input.token);
+      } catch (error) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: error instanceof Error ? error.message : "Could not verify uploaded file" });
+      }
     }),
     getById: publicProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ input }) => {
       const result = await getApprovedTeacherById(input.id);
@@ -478,6 +478,19 @@ export const appRouter = router({
         return applications;
       });
     }),
+    scanPublicTeacherApplicationDocument: rateLimitedAdminProcedure(30).input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      const document = await getPublicTeacherApplicationDocument(input.id);
+      if (!document?.storageKey) throw new TRPCError({ code: "NOT_FOUND", message: "Attachment not found" });
+      let scanStatus: "clean" | "infected";
+      try {
+        scanStatus = await storageScanObject(document.storageKey, document.mimeType);
+      } catch {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Malware scanner is unavailable; the file remains quarantined" });
+      }
+      await updatePublicTeacherApplicationDocumentScanStatus(input.id, scanStatus);
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.scanned", "teacher_application_document", input.id, "success", { scanStatus });
+      return { scanStatus };
+    }),
     publicTeacherApplicationDocument: adminProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ input, ctx }) => {
       ctx.res.setHeader("Cache-Control", "private, no-store");
       const document = await getPublicTeacherApplicationDocument(input.id);
@@ -485,7 +498,7 @@ export const appRouter = router({
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_found" });
         throw new TRPCError({ code: "NOT_FOUND", message: "Application document not found" });
       }
-      if (!document.storageKey) {
+      if (document.scanStatus !== "clean") {\n        throw new TRPCError({ code: "FORBIDDEN", message: "This attachment is quarantined until a clean malware scan is recorded" });\n      }\n      if (!document.storageKey) {
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_in_object_storage" });
         throw new TRPCError({ code: "NOT_FOUND", message: "Document is not available in object storage" });
       }
