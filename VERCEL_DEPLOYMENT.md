@@ -68,7 +68,7 @@ After health is green, test registration, login, logout, password reset/email de
 - The library's browser upload is sent as Base64 JSON through the API. Its PDF limit is therefore capped at 3 MB to stay below Vercel's standard 4.5 MB request-body limit.
 - Express request parsers are capped at 4.4 MB for JSON and 1 MB for URL-encoded bodies, so the application does not advertise or buffer 50 MB request bodies that Vercel cannot accept.
 - The teacher application form now supports private document and video uploads through signed object-storage URLs. Keep the malware scanner configured and verify its health before accepting live applications; without it, uploads remain quarantined and inaccessible to reviewers.
-- Larger uploads need a separately implemented and tested direct-to-object-storage signed-upload flow with authenticated initiation, strict object-key/content-type/size validation, and a server-side finalize step. Increasing Express's JSON limit does not override Vercel's platform request-body limit.
+- Teacher documents and introduction videos use the signed direct-to-object-storage flow described above. Other upload features must implement their own authenticated initiation, strict object-key/content-type/size validation, and server-side finalize step; increasing Express's JSON limit does not override Vercel's platform request-body limit.
 
 ## Database migrations
 
