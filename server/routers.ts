@@ -36,7 +36,8 @@ import {
   searchApprovedTeachers,
   savePublicTeacherApplication,
   setTeacherReviewState,
-  updatePublicTeacherApplicationStatus,\n  updatePublicTeacherApplicationDocumentScanStatus,
+  updatePublicTeacherApplicationStatus,
+  updatePublicTeacherApplicationDocumentScanStatus,
   createMarketplaceInquiry,
   listMarketplaceInquiries,
   updateMarketplaceInquiry,
@@ -110,7 +111,8 @@ export const publicTeacherApplicationSchema = z.object({
   qualificationSummary: z.string().trim().max(255).optional().or(z.literal("")),
   professionalSummary: z.string().trim().max(1500).optional().or(z.literal("")),
   contactConsent: z.literal(true),
-  uploads: z.array(teacherUploadMetadataSchema).max(6).optional().default([]),\n  website: z.string().max(180).optional(),
+  uploads: z.array(teacherUploadMetadataSchema).max(6).optional().default([]),
+  website: z.string().max(180).optional(),
 });
 
 async function recordAction(
@@ -180,7 +182,7 @@ export const appRouter = router({
       const normalizedPhone = normalizeTeacherPhone(input.phone);
       const result = await savePublicTeacherApplication({
         fullName: input.fullName,
-        phone: input.phone.trim().replace(/\\s+/g, " "),
+        phone: input.phone.trim().replace(/\s+/g, " "),
         phoneNormalized: normalizedPhone,
         email: input.email || null,
         countryCode: input.countryCode,
@@ -498,7 +500,10 @@ export const appRouter = router({
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_found" });
         throw new TRPCError({ code: "NOT_FOUND", message: "Application document not found" });
       }
-      if (document.scanStatus !== "clean") {\n        throw new TRPCError({ code: "FORBIDDEN", message: "This attachment is quarantined until a clean malware scan is recorded" });\n      }\n      if (!document.storageKey) {
+      if (document.scanStatus !== "clean") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This attachment is quarantined until a clean malware scan is recorded" });
+      }
+      if (!document.storageKey) {
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.download", "teacher_application_document", input.id, "failure", { reason: "not_in_object_storage" });
         throw new TRPCError({ code: "NOT_FOUND", message: "Document is not available in object storage" });
       }
@@ -690,16 +695,59 @@ Pedagogical Rules:
         let fallbackReply = "";
         if (isArabic) {
           if (input.mode === "step_by_step") {
-            fallbackReply = `أهلاً بك يا بطل في **مساعد مِحور الذكي** 💡\n\nبخصوص سؤالك حول: **"${lastUserMsg}"** في مادة **${subjectText}** (${curriculumText}):\n\n📌 **الخطوة الأولى في التفكير:**\n1. لنحدد أولاً المعطيات الأساسية والمطلوب إيجاده.\n2. ما هي القاعدة أو القانون الرياضي/العلمي الذي يربط بين هذه المعطيات؟\n\n✨ **فكر معي:** ما هي أول خطوة تراها مناسبة للبدء في حل هذه المسألة؟ شاركني محاولتك وسنكمل معاً خطوة بخطوة!`;
+            fallbackReply = `أهلاً بك يا بطل في **مساعد مِحور الذكي** 💡
+
+بخصوص سؤالك حول: **"${lastUserMsg}"** في مادة **${subjectText}** (${curriculumText}):
+
+📌 **الخطوة الأولى في التفكير:**
+1. لنحدد أولاً المعطيات الأساسية والمطلوب إيجاده.
+2. ما هي القاعدة أو القانون الرياضي/العلمي الذي يربط بين هذه المعطيات؟
+
+✨ **فكر معي:** ما هي أول خطوة تراها مناسبة للبدء في حل هذه المسألة؟ شاركني محاولتك وسنكمل معاً خطوة بخطوة!`;
           } else if (input.mode === "quiz") {
-            fallbackReply = `🎯 **تدريب سريع لاختبار فهمك في ${subjectText}:**\n\nبناءً على فكرة **"${lastUserMsg}"**:\n\n**السؤال:** أي من الخيارات التالية يمثل التطبيق الأدق لهذا المفهوم؟\n- **أ)** التطبيق المباشر بالاعتماد على الملاحظة.\n- **ب)** التحليل المنطقي ومطابقة الشروط الرياضية.\n- **ج)** الاستنتاج بناءً على التجارب السابقة.\n\nاختر الإجابة التي تراها صحيحة وسنشرح سبب صحتها معاً!`;
+            fallbackReply = `🎯 **تدريب سريع لاختبار فهمك في ${subjectText}:**
+
+بناءً على فكرة **"${lastUserMsg}"**:
+
+**السؤال:** أي من الخيارات التالية يمثل التطبيق الأدق لهذا المفهوم؟
+- **أ)** التطبيق المباشر بالاعتماد على الملاحظة.
+- **ب)** التحليل المنطقي ومطابقة الشروط الرياضية.
+- **ج)** الاستنتاج بناءً على التجارب السابقة.
+
+اختر الإجابة التي تراها صحيحة وسنشرح سبب صحتها معاً!`;
           } else if (input.mode === "summary") {
-            fallbackReply = `📝 **ملخص الفكرة الأساسية في ${subjectText}:**\n\nحول موضوع: **${lastUserMsg}**\n\n• **المفهوم الجوهري:** هو حجر الأساس لفهم كيفية ترابط القوانين في هذا الباب.\n• **أهم النقاط:**\n  1. فهم التعريف النظري بدقة.\n  2. حفظ الوحدات والقوانين المستعملة.\n  3. الانتباه للتحويلات الرياضية.\n• **نصيحة مِحور:** راجع الأمثلة المحلولة في كتابك المدرسي وتأكد من حل مسألتين بيدك لترسيخ الفهم!`;
+            fallbackReply = `📝 **ملخص الفكرة الأساسية في ${subjectText}:**
+
+حول موضوع: **${lastUserMsg}**
+
+• **المفهوم الجوهري:** هو حجر الأساس لفهم كيفية ترابط القوانين في هذا الباب.
+• **أهم النقاط:**
+  1. فهم التعريف النظري بدقة.
+  2. حفظ الوحدات والقوانين المستعملة.
+  3. الانتباه للتحويلات الرياضية.
+• **نصيحة مِحور:** راجع الأمثلة المحلولة في كتابك المدرسي وتأكد من حل مسألتين بيدك لترسيخ الفهم!`;
           } else {
-            fallbackReply = `مرحباً بك! أنا **مساعد مِحور التعليمي الذكي** 🌟\n\nبخصوص استفسارك عن: **"${lastUserMsg}"** في مادة **${subjectText}** لمرحلة **${gradeText}** (${curriculumText}):\n\n💡 **الشرح والتوضيح:**\nهذا المفهوم يعتمد على فكرة بسيطة: عندما ننظر إلى كيفية عمل الأشياء من حولنا، نجد أن كل جزء يكمل الآخر وفق قواعد ثابتة ومحددة.\n\n🔍 **مثال تطبيقي:**\nتخيل أنك تبني بناءً متماسكاً؛ كل معلومة تمثل لبنة أساسية تمهد للخطوة التالية.\n\nهل تود أن نتعمق أكثر في خطوة معينة أو نجرب مسألة تطبيقية معاً؟`;
+            fallbackReply = `مرحباً بك! أنا **مساعد مِحور التعليمي الذكي** 🌟
+
+بخصوص استفسارك عن: **"${lastUserMsg}"** في مادة **${subjectText}** لمرحلة **${gradeText}** (${curriculumText}):
+
+💡 **الشرح والتوضيح:**
+هذا المفهوم يعتمد على فكرة بسيطة: عندما ننظر إلى كيفية عمل الأشياء من حولنا، نجد أن كل جزء يكمل الآخر وفق قواعد ثابتة ومحددة.
+
+🔍 **مثال تطبيقي:**
+تخيل أنك تبني بناءً متماسكاً؛ كل معلومة تمثل لبنة أساسية تمهد للخطوة التالية.
+
+هل تود أن نتعمق أكثر في خطوة معينة أو نجرب مسألة تطبيقية معاً؟`;
           }
         } else {
-          fallbackReply = `Hello! I'm **Mihwar AI Study Guide** 🌟\n\nRegarding your question: **"${lastUserMsg}"** in **${subjectText}** (${curriculumText} - ${gradeText}):\n\n💡 **Core Explanation:**\nThis concept builds foundational reasoning. Let's break it down into manageable parts so you understand the "why" behind it, not just the formula.\n\n✨ **Next Step:** What is your current understanding of the first step? Let's work through it together!`;
+          fallbackReply = `Hello! I'm **Mihwar AI Study Guide** 🌟
+
+Regarding your question: **"${lastUserMsg}"** in **${subjectText}** (${curriculumText} - ${gradeText}):
+
+💡 **Core Explanation:**
+This concept builds foundational reasoning. Let's break it down into manageable parts so you understand the "why" behind it, not just the formula.
+
+✨ **Next Step:** What is your current understanding of the first step? Let's work through it together!`;
         }
         return { content: fallbackReply };
       }
