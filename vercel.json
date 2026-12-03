@@ -5,7 +5,8 @@
   "buildCommand": "pnpm exec vite build && node scripts/prepare-vercel-assets.mjs",
   "functions": {
     "server.ts": {
-      "includeFiles": "public/vercel-runtime/**"
+      "includeFiles": "public/vercel-runtime/**",
+      "maxDuration": 60
     }
   },
   "crons": [
