@@ -695,75 +695,20 @@ Pedagogical Rules:
         if (typeof content === "string" && content.trim()) {
           return { content: content.trim() };
         }
-      } catch (err) {
-        // Graceful pedagogical fallback when external LLM API is unavailable
-        const lastUserMsg = [...input.messages].reverse().find(m => m.role === "user")?.content || "";
-        
-        let fallbackReply = "";
-        if (isArabic) {
-          if (input.mode === "step_by_step") {
-            fallbackReply = `أهلاً بك يا بطل في **مساعد مِحور الذكي** 💡
-
-بخصوص سؤالك حول: **"${lastUserMsg}"** في مادة **${subjectText}** (${curriculumText}):
-
-📌 **الخطوة الأولى في التفكير:**
-1. لنحدد أولاً المعطيات الأساسية والمطلوب إيجاده.
-2. ما هي القاعدة أو القانون الرياضي/العلمي الذي يربط بين هذه المعطيات؟
-
-✨ **فكر معي:** ما هي أول خطوة تراها مناسبة للبدء في حل هذه المسألة؟ شاركني محاولتك وسنكمل معاً خطوة بخطوة!`;
-          } else if (input.mode === "quiz") {
-            fallbackReply = `🎯 **تدريب سريع لاختبار فهمك في ${subjectText}:**
-
-بناءً على فكرة **"${lastUserMsg}"**:
-
-**السؤال:** أي من الخيارات التالية يمثل التطبيق الأدق لهذا المفهوم؟
-- **أ)** التطبيق المباشر بالاعتماد على الملاحظة.
-- **ب)** التحليل المنطقي ومطابقة الشروط الرياضية.
-- **ج)** الاستنتاج بناءً على التجارب السابقة.
-
-اختر الإجابة التي تراها صحيحة وسنشرح سبب صحتها معاً!`;
-          } else if (input.mode === "summary") {
-            fallbackReply = `📝 **ملخص الفكرة الأساسية في ${subjectText}:**
-
-حول موضوع: **${lastUserMsg}**
-
-• **المفهوم الجوهري:** هو حجر الأساس لفهم كيفية ترابط القوانين في هذا الباب.
-• **أهم النقاط:**
-  1. فهم التعريف النظري بدقة.
-  2. حفظ الوحدات والقوانين المستعملة.
-  3. الانتباه للتحويلات الرياضية.
-• **نصيحة مِحور:** راجع الأمثلة المحلولة في كتابك المدرسي وتأكد من حل مسألتين بيدك لترسيخ الفهم!`;
-          } else {
-            fallbackReply = `مرحباً بك! أنا **مساعد مِحور التعليمي الذكي** 🌟
-
-بخصوص استفسارك عن: **"${lastUserMsg}"** في مادة **${subjectText}** لمرحلة **${gradeText}** (${curriculumText}):
-
-💡 **الشرح والتوضيح:**
-هذا المفهوم يعتمد على فكرة بسيطة: عندما ننظر إلى كيفية عمل الأشياء من حولنا، نجد أن كل جزء يكمل الآخر وفق قواعد ثابتة ومحددة.
-
-🔍 **مثال تطبيقي:**
-تخيل أنك تبني بناءً متماسكاً؛ كل معلومة تمثل لبنة أساسية تمهد للخطوة التالية.
-
-هل تود أن نتعمق أكثر في خطوة معينة أو نجرب مسألة تطبيقية معاً؟`;
-          }
-        } else {
-          fallbackReply = `Hello! I'm **Mihwar AI Study Guide** 🌟
-
-Regarding your question: **"${lastUserMsg}"** in **${subjectText}** (${curriculumText} - ${gradeText}):
-
-💡 **Core Explanation:**
-This concept builds foundational reasoning. Let's break it down into manageable parts so you understand the "why" behind it, not just the formula.
-
-✨ **Next Step:** What is your current understanding of the first step? Let's work through it together!`;
-        }
-        return { content: fallbackReply };
+      } catch (error) {
+        // Do not present a fabricated answer as if it came from the AI provider.
+        console.error(
+          "AI tutor request failed",
+          error instanceof Error ? error.name : "UnknownError"
+        );
       }
 
-      return {
-        content: isArabic
-          ? "أهلاً بك! كيف يمكنني مساعدتك في دراستك اليوم؟ اختر موضوعاً أو مادة وسنبدأ معاً."
-          : "Hello! How can I help you with your studies today? Feel free to ask any question."
-      };
+      throw new TRPCError({
+        code: "SERVICE_UNAVAILABLE",
+        message: isArabic
+          ? "المساعد الذكي غير متاح حالياً. يرجى المحاولة لاحقاً."
+          : "The AI assistant is currently unavailable. Please try again later.",
+      });
     }),
   }),
 });
