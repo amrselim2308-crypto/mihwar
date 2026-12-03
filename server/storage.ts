@@ -82,7 +82,27 @@ export async function storageCreateSignedUploadUrl(
 }
 
 /** Read object metadata after upload; never treats a client-side claim as proof. */
-export async function storageScanObject(relKey: string, contentType: string): Promise<"clean" | "infected"> {\n  if (!ENV.malwareScanUrl || !ENV.malwareScanToken) throw new Error("Malware scanning is not configured");\n  const key = normalizeKey(relKey);\n  const object = await getS3().send(new GetObjectCommand({ Bucket: ENV.s3Bucket, Key: key }));\n  if (!object.Body) throw new Error("Uploaded object is empty");\n  const bytes = await object.Body.transformToByteArray();\n  if (bytes.byteLength > 100 * 1024 * 1024) throw new Error("Uploaded object exceeds scanner limit");\n  const response = await fetch(ENV.malwareScanUrl, {\n    method: "POST",\n    headers: { Authorization: `Bearer ${ENV.malwareScanToken}`, "Content-Type": contentType, "X-File-Name": key.split("/").at(-1) ?? "upload" },\n    body: bytes,\n    signal: AbortSignal.timeout(90_000),\n  });\n  if (!response.ok) throw new Error(`Malware scanner returned HTTP ${response.status}`);\n  const result = await response.json() as { status?: string; clean?: boolean };\n  if (result.status === "clean" || result.clean === true) return "clean";\n  if (result.status === "infected" || result.clean === false) return "infected";\n  throw new Error("Malware scanner returned an invalid result");\n}\n\nexport async function storageHeadObject(relKey: string): Promise<{
+export async function storageScanObject(relKey: string, contentType: string): Promise<"clean" | "infected"> {
+  if (!ENV.malwareScanUrl || !ENV.malwareScanToken) throw new Error("Malware scanning is not configured");
+  const key = normalizeKey(relKey);
+  const object = await getS3().send(new GetObjectCommand({ Bucket: ENV.s3Bucket, Key: key }));
+  if (!object.Body) throw new Error("Uploaded object is empty");
+  const bytes = await object.Body.transformToByteArray();
+  if (bytes.byteLength > 100 * 1024 * 1024) throw new Error("Uploaded object exceeds scanner limit");
+  const response = await fetch(ENV.malwareScanUrl, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${ENV.malwareScanToken}`, "Content-Type": contentType, "X-File-Name": key.split("/").at(-1) ?? "upload" },
+    body: bytes,
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (!response.ok) throw new Error(`Malware scanner returned HTTP ${response.status}`);
+  const result = await response.json() as { status?: string; clean?: boolean };
+  if (result.status === "clean" || result.clean === true) return "clean";
+  if (result.status === "infected" || result.clean === false) return "infected";
+  throw new Error("Malware scanner returned an invalid result");
+}
+
+export async function storageHeadObject(relKey: string): Promise<{
   contentLength: number;
   contentType: string | undefined;
   etag: string | undefined;
