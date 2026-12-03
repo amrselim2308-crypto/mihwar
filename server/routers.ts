@@ -159,7 +159,7 @@ export const appRouter = router({
       inquiryType: z.enum(["seller", "buyer"]),
       category: z.string().trim().min(2).max(80),
       fullName: z.string().trim().min(2).max(160),
-      phone: z.string().trim().min(8).max(32).regex(/^\\+?[0-9][0-9 ()-]{7,25}$/),
+      phone: z.string().trim().min(8).max(32).regex(/^[0-9+][0-9 ()-]{7,31}$/),
       email: z.string().trim().email().max(320).optional().or(z.literal("")),
       country: z.string().trim().min(2).max(80),
       city: z.string().trim().min(2).max(120),
