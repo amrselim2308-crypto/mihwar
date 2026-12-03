@@ -99,6 +99,13 @@
       "when": 1796330356694,
       "tag": "0013_teacher_application_storage_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1796428800000,
+      "tag": "0014_teacher_application_video_and_scan_status",
+      "breakpoints": true
     }
   ]
 }
