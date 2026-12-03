@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { ENV } from "./_core/env";
 
@@ -56,6 +56,45 @@ export async function storagePut(
     ServerSideEncryption: ENV.s3ServerSideEncryption ? "AES256" : undefined,
   }));
   return { key, url: await storageGetSignedUrl(key) };
+}
+
+/**
+ * Create a short-lived, content-type-bound upload URL for a server-generated
+ * private object key. Callers must never accept an object key from the browser.
+ */
+export async function storageCreateSignedUploadUrl(
+  relKey: string,
+  contentType: string,
+  expiresIn = 300,
+): Promise<{ key: string; url: string }> {
+  const key = normalizeKey(relKey);
+  if (!contentType || contentType.length > 120) throw new Error("Invalid upload content type");
+  if (!Number.isInteger(expiresIn) || expiresIn < 60 || expiresIn > 600) {
+    throw new Error("Invalid upload URL expiration");
+  }
+  const url = await getSignedUrl(getS3(), new PutObjectCommand({
+    Bucket: ENV.s3Bucket,
+    Key: key,
+    ContentType: contentType,
+    ServerSideEncryption: ENV.s3ServerSideEncryption ? "AES256" : undefined,
+  }), { expiresIn });
+  return { key, url };
+}
+
+/** Read object metadata after upload; never treats a client-side claim as proof. */
+export async function storageHeadObject(relKey: string): Promise<{
+  contentLength: number;
+  contentType: string | undefined;
+  etag: string | undefined;
+}> {
+  const key = normalizeKey(relKey);
+  const result = await getS3().send(new HeadObjectCommand({ Bucket: ENV.s3Bucket, Key: key }));
+  if (typeof result.ContentLength !== "number") throw new Error("Uploaded object has no verified size");
+  return {
+    contentLength: result.ContentLength,
+    contentType: result.ContentType,
+    etag: result.ETag,
+  };
 }
 
 export async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
