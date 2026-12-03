@@ -17,6 +17,7 @@ const countries = [
 type Subject = (typeof subjects)[number];
 type Curriculum = (typeof curricula)[number]["value"];
 type Country = (typeof countries)[number]["value"];
+type TeacherUploadTicket = { url: string; method: "PUT"; headers: Record<string, string>; token: string; originalName: string };
 
 const emptyForm = {
   fullName: "",
@@ -42,24 +43,31 @@ export default function TeacherApplyPage(props: SharedPageProps) {
   const [selectedUploads, setSelectedUploads] = useState<Array<{ file: File; documentType: "qualification" | "experience" | "intro_video" }>>([]);
   const [uploadError, setUploadError] = useState("");
   const [pendingScan, setPendingScan] = useState(false);
+  const [uploadTickets, setUploadTickets] = useState<TeacherUploadTicket[]>([]);
   const finalizeUpload = trpc.teachers.finalizePublicApplicationUpload.useMutation();
+  const transferUploads = async (tickets: TeacherUploadTicket[]) => {
+    const scanResults: string[] = [];
+    for (let index = 0; index < tickets.length; index++) {
+      const ticket = tickets[index];
+      const selected = selectedUploads[index];
+      if (!selected) throw new Error("Selected attachment list changed. Please submit again.");
+      const uploaded = await fetch(ticket.url, { method: ticket.method, headers: ticket.headers, body: selected.file });
+      if (!uploaded.ok) throw new Error("A file could not be uploaded. Use Retry while the upload link is still valid.");
+      const finalized = await finalizeUpload.mutateAsync({ token: ticket.token });
+      scanResults.push(finalized.scanStatus);
+    }
+    setPendingScan(scanResults.some(status => status === "pending_scan"));
+    setUploadError("");
+    setSubmitted(true);
+  };
   const application = trpc.teachers.submitPublicApplication.useMutation({
     onSuccess: async result => {
+      setUploadTickets(result.uploads);
       try {
-        const scanResults: string[] = [];
-        for (let index = 0; index < result.uploads.length; index++) {
-          const ticket = result.uploads[index];
-          const selected = selectedUploads[index];
-          if (!selected) throw new Error("Selected attachment list changed. Please submit again.");
-          const uploaded = await fetch(ticket.url, { method: "PUT", headers: ticket.headers, body: selected.file });
-          if (!uploaded.ok) throw new Error("A file could not be uploaded. Check storage configuration and try again.");
-          const finalized = await finalizeUpload.mutateAsync({ token: ticket.token });
-          scanResults.push(finalized.scanStatus);
-        }
-        setPendingScan(scanResults.some(status => status === "pending_scan"));
-        setSubmitted(true);
+        await transferUploads(result.uploads);
       } catch (error) {
         setUploadError(error instanceof Error ? error.message : "Upload failed. Application details were saved, but attachments need attention.");
+        setSubmitted(true);
       }
     },
   });
@@ -117,6 +125,8 @@ export default function TeacherApplyPage(props: SharedPageProps) {
         <div className="empty-emblem"><BadgeCheck size={28} /></div>
         <h2>{t(lang, "Your application has been received.", "وصل طلبك لمحور.")}</h2>
         <p>{t(lang, "Your application is private. Attachments are available to administrators only after a clean malware scan. This is not an account or automatic approval.", "طلبك خاص. لن تظهر المرفقات للمسؤولين إلا بعد اجتياز فحص الأمان. هذا ليس إنشاء حساب أو اعتمادًا تلقائيًا.")}</p>
+        {pendingScan && <p role="status">{t(lang, "Your attachments are quarantined and will remain unavailable until the malware scanner is configured and returns a clean result.", "مرفقاتك محفوظة في العزل ولن تكون متاحة حتى إعداد فحص الملفات وظهور نتيجة سليمة.")}</p>}
+        {uploadError && <div className="form-feedback form-error" role="alert"><p>{uploadError}</p><button type="button" className="button button-outline" disabled={finalizeUpload.isPending} onClick={async () => { setUploadError(""); try { await transferUploads(uploadTickets); } catch (error) { setUploadError(error instanceof Error ? error.message : "Upload retry failed."); } }}>{t(lang, "Retry file upload", "إعادة محاولة رفع الملفات")}</button></div>}
         <a className="button button-outline" href="/">{t(lang, "Back to Mihwar", "العودة إلى محور")}<Arrow size={16} /></a>
       </section> : <section className="dashboard-panel teacher-public-apply-panel">
         <div className="panel-heading">
