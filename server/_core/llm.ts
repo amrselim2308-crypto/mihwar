@@ -220,10 +220,10 @@ const apiVersionBase = () => {
   const base = platformApiBase();
   // OpenAI-compatible providers may expose a versioned subpath such as
   // Google's /v1beta/openai. Do not append another /v1 in that case.
-  const normalizedPath = new URL(base).pathname.replace(/\\/+$/, "");
-  return /(?:^|\\/)v\\d+(?:beta\\d*)?(?:\\/openai)?$/i.test(normalizedPath)
+  const normalizedPath = new URL(base).pathname.replace(/\/+$/, "");
+  return /(?:^|\/)v\d+(?:beta\d*)?(?:\/openai)?$/i.test(normalizedPath)
     ? base
-    : `${base}/v1`;
+    : \`${base}/v1\`;
 };
 const resolveApiUrl = () => `${apiVersionBase()}/chat/completions`;
 
