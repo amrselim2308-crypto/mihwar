@@ -1966,22 +1966,7 @@ body,
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#FFF"] {
   background-color: #E6D5B8 !important;
 }
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#020"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#03"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#04"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#05"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#06"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#07"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#08"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#09"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0A"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0B"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0C"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0D"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0E"],
-.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0F"] {
-  background: #E6D5B8 !important;
-}
+/* Preserve dark branded surfaces, panels, and controls; only white surfaces are recolored above. */
 /* Light homepage cards and surfaces below/around the unchanged hero. */
 .subject-tile {
   background: rgba(230, 213, 184, .86);
