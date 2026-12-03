@@ -20,7 +20,7 @@ Configure these on the Vercel project before testing the backend. Use a dedicate
 | `S3_ENDPOINT` | Server-side S3-compatible endpoint reachable from Vercel |
 | `S3_PUBLIC_ENDPOINT` | Endpoint used to create signed download URLs |
 | `S3_ACCESS_KEY_ID` | S3-compatible access key |
-| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |
+| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |\n| `MALWARE_SCAN_URL` | HTTPS endpoint implementing the private upload scanner contract below |\n| `MALWARE_SCAN_TOKEN` | Secret bearer token for the scanner endpoint |
 
 Never commit credentials or paste them into chat. Store private values as Vercel Secret environment variables.
 
@@ -48,6 +48,15 @@ The first administrator bootstrap requires a deliberately chosen `BOOTSTRAP_ADMI
 It returns HTTP 200 only when all three checks pass; otherwise it returns HTTP 503 with the individual check results. Do not publish the site as backend-ready until this endpoint returns 200 in Preview.
 
 After health is green, test registration, login, logout, password reset/email delivery, role-protected admin pages, library contribution and download, and booking/payment flows using test accounts and test data.
+
+## Private teacher application uploads
+- Teacher applicants may attach up to five PDF/JPG/PNG qualification or experience documents (5 MB each, 20 MB combined) and one MP4/WebM teaching introduction video (100 MB maximum).
+- Browser uploads use short-lived, server-generated S3 PUT URLs. Objects are stored under a private quarantine prefix; the browser cannot choose the bucket or object key.
+- The application API verifies object size and declared MIME with S3 HeadObject, then checks the file signature and submits the bytes to the malware scanner before setting scan status to clean.
+- Configure `MALWARE_SCAN_URL` as an HTTPS endpoint and `MALWARE_SCAN_TOKEN` as a Vercel Secret. The scanner contract is an authenticated POST of the raw file bytes, with the file MIME in Content-Type; it must return JSON `{"status":"clean"}` or `{"status":"infected"}`. The service must support up to 100 MB and respond within 90 seconds. It must not retain uploaded content after scanning.
+- If scanner configuration or scanning fails, the attachment remains quarantined and the admin download route denies access. An administrator can retry scanning from the teacher application review panel after the scanner is configured.
+- Configure the S3 bucket CORS policy to allow PUT from the exact Mihwar production origin and the active Vercel Preview origin(s), with Content-Type as an allowed request header. Do not enable public ACLs or public bucket access.
+- `retentionExpiresAt` is set to 365 days after upload. This migration does not create an automatic deletion scheduler; expired-file deletion must be operated as a separate reviewed maintenance task before treating retention as automatic.
 
 ## File storage and upload limits
 
