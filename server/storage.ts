@@ -72,13 +72,15 @@ export async function storageCreateSignedUploadUrl(
   if (!Number.isInteger(expiresIn) || expiresIn < 60 || expiresIn > 600) {
     throw new Error("Invalid upload URL expiration");
   }
-  const url = await getSignedUrl(getS3(), new PutObjectCommand({
+  const url = await getSignedUrl(getS3(true), new PutObjectCommand({
     Bucket: ENV.s3Bucket,
     Key: key,
     ContentType: contentType,
     ServerSideEncryption: ENV.s3ServerSideEncryption ? "AES256" : undefined,
   }), { expiresIn });
-  return { key, url };
+  const headers: Record<string, string> = { "Content-Type": contentType };
+  if (ENV.s3ServerSideEncryption) headers["x-amz-server-side-encryption"] = "AES256";
+  return { key, url, headers };
 }
 
 /** Read object metadata after upload; never treats a client-side claim as proof. */
