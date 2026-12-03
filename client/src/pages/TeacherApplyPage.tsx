@@ -169,7 +169,7 @@ export default function TeacherApplyPage(props: SharedPageProps) {
           <button type="submit" className="button button-primary" disabled={application.isPending || finalizeUpload.isPending || form.subjects.length === 0 || form.curricula.length === 0 || !form.contactConsent || selectedUploads.filter(item => item.documentType !== "intro_video").length > 5 || selectedUploads.filter(item => item.documentType !== "intro_video").reduce((sum, item) => sum + item.file.size, 0) > 20 * 1024 * 1024 || selectedUploads.some(item => item.file.size > (item.documentType === "intro_video" ? 100 : 5) * 1024 * 1024)}>
             {(application.isPending || finalizeUpload.isPending) ? t(lang, "Sending files securely…", "جارٍ إرسال الملفات بأمان…") : t(lang, "Send application", "إرسال طلب الانضمام")}<Arrow size={16} />
           </button>
-          {(application.error || uploadError) && <p className="form-feedback form-error" role="alert">{uploadError || {t(lang, "We couldn't send your application. Please check the form and try again shortly.", "تعذر إرسال الطلب. راجع البيانات وحاول مرة أخرى بعد قليل.")}</p>}
+          {(application.error || uploadError) && <p className="form-feedback form-error" role="alert">{uploadError || t(lang, "We couldn't send your application. Please check the form and try again shortly.", "تعذر إرسال الطلب. راجع البيانات وحاول مرة أخرى بعد قليل.")}</p>}
         </form>
         <p className="teacher-existing-account">{t(lang, "Already have a Mihwar teacher account?", "عندك حساب مدرس على محور بالفعل?")} <a href="/teacher">{t(lang, "Sign in to your portal", "سجّل الدخول لبوابتك")}</a></p>
       </section>}
