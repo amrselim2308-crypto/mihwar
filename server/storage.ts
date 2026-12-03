@@ -125,7 +125,12 @@ export async function storageHeadObject(relKey: string): Promise<{
   };
 }
 
-export async function storageDeleteObject(relKey: string): Promise<void> {\n  const key = normalizeKey(relKey);\n  await getS3().send(new DeleteObjectCommand({ Bucket: ENV.s3Bucket, Key: key }));\n}\n\nexport async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
+export async function storageDeleteObject(relKey: string): Promise<void> {
+  const key = normalizeKey(relKey);
+  await getS3().send(new DeleteObjectCommand({ Bucket: ENV.s3Bucket, Key: key }));
+}
+
+export async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
   const key = normalizeKey(relKey);
   return { key, url: await storageGetSignedUrl(key) };
 }
