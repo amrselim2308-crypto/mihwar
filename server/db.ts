@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray, isNull, like, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, isNull, like, lte, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   bookingRequests,
@@ -352,6 +352,31 @@ export async function deletePublicTeacherApplicationDocument(id: number) {
     .set({ deletedAt: new Date(), storageKey: null })
     .where(eq(teacherPublicApplicationDocuments.id, id));
   return true;
+}
+
+export async function deleteExpiredTeacherApplicationDocuments(now = new Date()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const expired = await db.select({
+    id: teacherPublicApplicationDocuments.id,
+    storageKey: teacherPublicApplicationDocuments.storageKey,
+  }).from(teacherPublicApplicationDocuments)
+    .where(and(
+      lte(teacherPublicApplicationDocuments.retentionExpiresAt, now),
+      isNull(teacherPublicApplicationDocuments.deletedAt),
+      isNotNull(teacherPublicApplicationDocuments.storageKey),
+    ))
+    .limit(50);
+  const results = await Promise.allSettled(expired.map(async item => {
+    if (item.storageKey) await storageDeleteObject(item.storageKey);
+    await db.update(teacherPublicApplicationDocuments)
+      .set({ deletedAt: now, storageKey: null })
+      .where(eq(teacherPublicApplicationDocuments.id, item.id));
+  }));
+  return {
+    deleted: results.filter(result => result.status === "fulfilled").length,
+    failed: results.filter(result => result.status === "rejected").length,
+  };
 }
 
 export async function updatePublicTeacherApplicationDocumentScanStatus(
