@@ -1,15 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "vite build",
-  "outputDirectory": "dist/public",
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/previews/mihwar_command_hub.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+  "buildCommand": "vite build && node scripts/prepare-vercel-assets.mjs",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "public/vercel-runtime/**"
     }
-  ]
+  }
 }
