@@ -98,7 +98,7 @@ export default function TeacherApplyPage(props: SharedPageProps) {
       professionalSummary: form.professionalSummary,
       contactConsent: true,
       website: form.website,
-      uploads: selectedUploads.map(({ file, documentType }) => ({ documentType, originalName: file.name, mimeType: file.type, fileSize: file.size })),
+      uploads: selectedUploads.map(({ file, documentType }) => ({ documentType, originalName: file.name, mimeType: file.type as "application/pdf" | "image/jpeg" | "image/png" | "video/mp4" | "video/webm", fileSize: file.size })),
     });
   };
 
