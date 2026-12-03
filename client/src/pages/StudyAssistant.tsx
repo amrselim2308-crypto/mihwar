@@ -199,8 +199,8 @@ export default function StudyAssistantPage({ lang, setLang, user, onLogin }: Sha
         id: Math.random().toString(36).substring(7),
         role: "assistant",
         content: isAr
-          ? "عذراً، حدث انقطاع مؤقت في الاتصال بالمساعد الذكي. يرجى إعادة المحاولة بعد ثوانٍ قليلة."
-          : "Sorry, a temporary connection hiccup occurred. Please retry in a few moments.",
+          ? "المساعد الذكي غير متاح حالياً. يرجى المحاولة لاحقاً."
+          : "The AI assistant is currently unavailable. Please try again later.",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
       setMessages((prev) => [...prev, errorMsg]);
