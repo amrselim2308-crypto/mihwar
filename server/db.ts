@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray, like, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull, like, lte, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   bookingRequests,
@@ -379,7 +379,7 @@ export async function listPublicTeacherApplications() {
       fileSize: teacherPublicApplicationDocuments.fileSize,
       createdAt: teacherPublicApplicationDocuments.createdAt,
     }).from(teacherPublicApplicationDocuments)
-      .where(inArray(teacherPublicApplicationDocuments.applicationId, rows.map(row => row.id)))
+      .where(and(inArray(teacherPublicApplicationDocuments.applicationId, rows.map(row => row.id)), isNull(teacherPublicApplicationDocuments.deletedAt)))
       .orderBy(teacherPublicApplicationDocuments.id)
     : [];
   const documentsByApplication = new Map<number, typeof documentRows>();
