@@ -32,14 +32,14 @@ describe("self-hosted platform configuration", () => {
     vi.stubEnv("AI_API_BASE_URL", baseUrl);
     vi.stubEnv("AI_API_KEY", "test-only-key");
     vi.stubEnv("AI_MODEL", "test-model");
-    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    const request = vi.fn(async (_input: string | URL | Request) => new Response(JSON.stringify({
       id: "test", created: 1, model: "test-model",
       choices: [{ index: 0, message: { role: "assistant", content: "ok" }, finish_reason: "stop" }],
     }), { status: 200, headers: { "content-type": "application/json" } }));
     vi.stubGlobal("fetch", request);
     await invokeLLM({ messages: [{ role: "user", content: "hello" }] });
     expect(request).toHaveBeenCalledTimes(1);
-    expect(request.mock.calls[0][0]).toBe(expectedUrl);
+    expect(String(request.mock.calls[0]?.[0])).toBe(expectedUrl);
   });
   it("uses a same-site cookie and enables Secure only behind HTTPS", () => {
     expect(getSessionCookieOptions(fakeRequest(false))).toMatchObject({ secure: false, httpOnly: true, sameSite: "lax" });
