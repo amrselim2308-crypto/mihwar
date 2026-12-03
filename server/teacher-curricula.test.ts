@@ -23,7 +23,7 @@ describe("Saudi curriculum teacher discovery", () => {
     expect(result.success).toBe(true);
   });
 
-  it("rejects attached documents while secure scanning and deletion controls are unavailable", () => {
+  it("accepts private qualification and introduction-video upload metadata", () => {
     const result = publicTeacherApplicationSchema.safeParse({
       fullName: "Saudi Teacher",
       phone: "+966 50 123 4567",
@@ -35,13 +35,37 @@ describe("Saudi curriculum teacher discovery", () => {
       experienceYears: 5,
       languages: "Arabic",
       contactConsent: true,
-      documents: [{
-        documentType: "qualification",
-        originalName: "degree.pdf",
-        mimeType: "application/pdf",
-        base64: "JVBERi0xLjQK",
-      }],
+      uploads: [
+        { documentType: "qualification", originalName: "degree.pdf", mimeType: "application/pdf", fileSize: 120_000 },
+        { documentType: "intro_video", originalName: "sample.mp4", mimeType: "video/mp4", fileSize: 2_000_000 },
+      ],
     });
-    expect(result.success).toBe(false);
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects unsupported attachment MIME types and too many upload entries", () => {
+    const base = {
+      fullName: "Saudi Teacher",
+      phone: "+966 50 123 4567",
+      countryCode: "SA",
+      city: "Riyadh",
+      subjects: ["Arabic"],
+      curricula: ["Saudi Ministry"],
+      grades: "Primary 1–6",
+      experienceYears: 5,
+      languages: "Arabic",
+      contactConsent: true,
+    };
+    expect(publicTeacherApplicationSchema.safeParse({
+      ...base,
+      uploads: [{ documentType: "qualification", originalName: "bad.exe", mimeType: "application/x-msdownload", fileSize: 500 }],
+    }).success).toBe(false);
+    const sixDocs = Array.from({ length: 7 }, (_, index) => ({
+      documentType: "qualification",
+      originalName: `degree-${index}.pdf`,
+      mimeType: "application/pdf",
+      fileSize: 500,
+    }));
+    expect(publicTeacherApplicationSchema.safeParse({ ...base, uploads: sixDocs }).success).toBe(false);
   });
 });
