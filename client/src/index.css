@@ -1938,3 +1938,50 @@ body { background: #F6F5EF; color: #203A35; }
 @media (prefers-reduced-motion: no-preference) {
   .site-header, .button, .main-nav a { transition-duration: .18s; }
 }
+
+
+/* MIHWAR: replace white page surfaces with warm beige only.
+   Keep the Earth hero, layout, typography, and accent colors unchanged. */
+:root {
+  --cream: #E6D5B8;
+  --paper: #E6D5B8;
+  --mihwar-bg-primary: #E6D5B8;
+  --mihwar-bg-secondary: #E6D5B8;
+  --mihwar-surface: #E6D5B8;
+}
+body,
+.site-frame {
+  background-color: #E6D5B8;
+}
+.button-light,
+.mihwar-final-secondary {
+  background-color: #E6D5B8;
+}
+/* All non-hero routes: page canvas and white utility surfaces become beige. */
+.site-frame main:not(:has(.mihwar-landing-v2)) {
+  background-color: #E6D5B8;
+}
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-white"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#fff"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#FFF"] {
+  background-color: #E6D5B8 !important;
+}
+/* Preserve dark branded surfaces, panels, and controls; only white surfaces are recolored above. */
+/* Light homepage cards and surfaces below/around the unchanged hero. */
+.subject-tile {
+  background: rgba(230, 213, 184, .86);
+}
+.subject-tile:hover {
+  background: #E6D5B8;
+}
+.mihwar-about-section,
+.mihwar-everyone-section {
+  background: linear-gradient(135deg, #E6D5B8, #DCC6A3);
+}
+.mihwar-content-card,
+.mihwar-philosophy-item {
+  background: linear-gradient(145deg, #E6D5B8, #DCC6A3);
+}
+.mihwar-final-cta {
+  background: linear-gradient(135deg, #E6D5B8, #DCC6A3);
+}
