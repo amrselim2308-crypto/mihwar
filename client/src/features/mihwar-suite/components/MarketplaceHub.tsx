@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'wouter';
 import {
   CheckCircle2,
   Minus,
@@ -339,6 +340,9 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
             </button>
           </nav>
 
+          <Link href="/marketplace/requests" className="hidden lg:inline-flex rounded-lg border border-[#0B6E7A] px-3 py-2 text-xs font-extrabold text-[#0B6E7A] hover:bg-[#E7F3F1] dark:text-[#7AD7DC] dark:border-[#28616A]">
+            تسجيل بائع / طلب منتج
+          </Link>
           {/* Zone 3: PWA Install Button + Theme Toggle + Cart Action */}
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton compact />
