@@ -72,8 +72,8 @@ export function FloatingAIChat({ lang }: FloatingAIChatProps) {
           id: Math.random().toString(36).substring(7),
           role: "assistant",
           content: isAr
-            ? "حدث انقطاع مؤقت. يرجى تجربة إرسال السؤال مرة أخرى."
-            : "Temporary connection error. Please try sending your question again.",
+            ? "المساعد الذكي غير متاح حالياً. يرجى المحاولة لاحقاً."
+            : "The AI assistant is currently unavailable. Please try again later.",
         },
       ]);
     },
