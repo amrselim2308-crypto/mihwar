@@ -63,7 +63,7 @@ export const libraryContributionSchema = z.object({
   publisherName: z.string().trim().max(180).optional(),
   sourceUrl: httpsUrl.optional().or(z.literal("")),
   externalUrl: httpsUrl.optional().or(z.literal("")),
-  fileBase64: z.string().max(7_000_000).optional(),
+  fileBase64: z.string().max(4_250_000).optional(),
   rightsConfirmed: z.literal(true),
   rightsType,
   rightsNote: z.string().trim().min(20).max(2000),
