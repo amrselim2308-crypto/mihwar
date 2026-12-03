@@ -39,8 +39,29 @@ export default function TeacherApplyPage(props: SharedPageProps) {
   const { lang, setLang, user, onLogin } = props;
   const [form, setForm] = useState(emptyForm);
   const [submitted, setSubmitted] = useState(false);
+  const [selectedUploads, setSelectedUploads] = useState<Array<{ file: File; documentType: "qualification" | "experience" | "intro_video" }>>([]);
+  const [uploadError, setUploadError] = useState("");
+  const [pendingScan, setPendingScan] = useState(false);
+  const finalizeUpload = trpc.teachers.finalizePublicApplicationUpload.useMutation();
   const application = trpc.teachers.submitPublicApplication.useMutation({
-    onSuccess: () => setSubmitted(true),
+    onSuccess: async result => {
+      try {
+        const scanResults: string[] = [];
+        for (let index = 0; index < result.uploads.length; index++) {
+          const ticket = result.uploads[index];
+          const selected = selectedUploads[index];
+          if (!selected) throw new Error("Selected attachment list changed. Please submit again.");
+          const uploaded = await fetch(ticket.url, { method: "PUT", headers: ticket.headers, body: selected.file });
+          if (!uploaded.ok) throw new Error("A file could not be uploaded. Check storage configuration and try again.");
+          const finalized = await finalizeUpload.mutateAsync({ token: ticket.token });
+          scanResults.push(finalized.scanStatus);
+        }
+        setPendingScan(scanResults.some(status => status === "pending_scan"));
+        setSubmitted(true);
+      } catch (error) {
+        setUploadError(error instanceof Error ? error.message : "Upload failed. Application details were saved, but attachments need attention.");
+      }
+    },
   });
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
   const setField = <K extends keyof typeof emptyForm>(key: K, value: (typeof emptyForm)[K]) => {
@@ -77,6 +98,7 @@ export default function TeacherApplyPage(props: SharedPageProps) {
       professionalSummary: form.professionalSummary,
       contactConsent: true,
       website: form.website,
+      uploads: selectedUploads.map(({ file, documentType }) => ({ documentType, originalName: file.name, mimeType: file.type, fileSize: file.size })),
     });
   };
 
@@ -94,7 +116,7 @@ export default function TeacherApplyPage(props: SharedPageProps) {
       {submitted ? <section className="dashboard-panel teacher-apply-success" role="status">
         <div className="empty-emblem"><BadgeCheck size={28} /></div>
         <h2>{t(lang, "Your application has been received.", "وصل طلبك لمحور.")}</h2>
-        <p>{t(lang, "Your application is private and available to Mihwar administrators for review. This is not an account or automatic approval.", "طلبك خاص ومتاح لمسؤولي محور لمراجعته فقط. هذا ليس إنشاء حساب أو اعتمادًا تلقائيًا.")}</p>
+        <p>{t(lang, "Your application is private. Attachments are available to administrators only after a clean malware scan. This is not an account or automatic approval.", "طلبك خاص. لن تظهر المرفقات للمسؤولين إلا بعد اجتياز فحص الأمان. هذا ليس إنشاء حساب أو اعتمادًا تلقائيًا.")}</p>
         <a className="button button-outline" href="/">{t(lang, "Back to Mihwar", "العودة إلى محور")}<Arrow size={16} /></a>
       </section> : <section className="dashboard-panel teacher-public-apply-panel">
         <div className="panel-heading">
@@ -133,13 +155,21 @@ export default function TeacherApplyPage(props: SharedPageProps) {
           <label className="field-label">{t(lang, "Short professional introduction (optional)", "نبذة مهنية قصيرة (اختيارية)")}<textarea maxLength={1500} rows={4} value={form.professionalSummary} onChange={event => setField("professionalSummary", event.target.value)} /></label>
 
           <div className="upload-warning teacher-privacy-note"><ShieldCheck size={18} /><span>{t(lang, "Document uploads are temporarily paused while malware screening and a verified deletion process are prepared. You can submit your application without attachments.", "تم إيقاف رفع المستندات مؤقتًا لحين تجهيز فحص للبرمجيات الضارة وآلية حذف موثوقة. يمكنك إرسال طلبك دون مرفقات.")}</span></div>
+          <section className="teacher-upload-fields">
+            <h3>{t(lang, "Private application attachments", "مرفقات طلب الانضمام الخاصة")}</h3>
+            <p>{t(lang, "Certificates and experience evidence: PDF/JPG/PNG, 5 MB per file, 20 MB total. Files remain private and quarantined until malware scanning is complete.", "الشهادات وإثباتات الخبرة: PDF أو JPG أو PNG، بحد أقصى 5 ميجابايت للملف و20 ميجابايت إجمالًا. الملفات خاصة وتظل معزولة حتى اكتمال فحص الأمان.")}</p>
+            <label className="field-label">{t(lang, "Qualifications and certificates", "المؤهلات والشهادات")}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={event => { const files = Array.from(event.currentTarget.files ?? []); setSelectedUploads(current => [...current.filter(item => item.documentType !== "qualification"), ...files.map(file => ({ file, documentType: "qualification" as const }))]); event.currentTarget.value = ""; }} /></label>
+            <label className="field-label">{t(lang, "Experience certificates", "شهادات الخبرة")}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={event => { const files = Array.from(event.currentTarget.files ?? []); setSelectedUploads(current => [...current.filter(item => item.documentType !== "experience"), ...files.map(file => ({ file, documentType: "experience" as const }))]); event.currentTarget.value = ""; }} /></label>
+            <label className="field-label">{t(lang, "Introduction / sample teaching video (MP4/WebM, max 100 MB)", "فيديو تعريفي أو عينة شرح (MP4 أو WebM، حتى 100 ميجابايت)")}<input type="file" accept="video/mp4,video/webm,.mp4,.webm" onChange={event => { const file = event.currentTarget.files?.[0]; setSelectedUploads(current => [...current.filter(item => item.documentType !== "intro_video"), ...(file ? [{ file, documentType: "intro_video" as const }] : [])]); event.currentTarget.value = ""; }} /></label>
+            {selectedUploads.map((item, index) => <div className="teacher-upload-selected" key={index}>{item.file.name} · {(item.file.size / (1024 * 1024)).toFixed(1)} MB <button type="button" className="small-action" onClick={() => setSelectedUploads(current => current.filter((_, i) => i !== index))}>{t(lang, "Remove", "إزالة")}</button></div>)}
+          </section>
           <label className="checkbox-line teacher-consent-line"><input required type="checkbox" checked={form.contactConsent} onChange={event => setField("contactConsent", event.target.checked)} />{t(lang, "I agree that Mihwar may use my details to review my application and contact me about joining.", "أوافق على استخدام بياناتي لمراجعة الطلب والتواصل معي بشأن الانضمام.")}</label>
 
           <div className="teacher-honeypot" aria-hidden="true"><label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={event => setField("website", event.target.value)} /></label></div>
-          <button type="submit" className="button button-primary" disabled={application.isPending || form.subjects.length === 0 || form.curricula.length === 0 || !form.contactConsent}>
-            {application.isPending ? t(lang, "Sending…", "جارٍ الإرسال…") : t(lang, "Send application", "إرسال طلب الانضمام")}<Arrow size={16} />
+          <button type="submit" className="button button-primary" disabled={application.isPending || finalizeUpload.isPending || form.subjects.length === 0 || form.curricula.length === 0 || !form.contactConsent || selectedUploads.filter(item => item.documentType !== "intro_video").length > 5 || selectedUploads.filter(item => item.documentType !== "intro_video").reduce((sum, item) => sum + item.file.size, 0) > 20 * 1024 * 1024 || selectedUploads.some(item => item.file.size > (item.documentType === "intro_video" ? 100 : 5) * 1024 * 1024)}>
+            {(application.isPending || finalizeUpload.isPending) ? t(lang, "Sending files securely…", "جارٍ إرسال الملفات بأمان…") : t(lang, "Send application", "إرسال طلب الانضمام")}<Arrow size={16} />
           </button>
-          {application.error && <p className="form-feedback form-error" role="alert">{t(lang, "We couldn't send your application. Please check the form and try again shortly.", "تعذر إرسال الطلب. راجع البيانات وحاول مرة أخرى بعد قليل.")}</p>}
+          {(application.error || uploadError) && <p className="form-feedback form-error" role="alert">{uploadError || {t(lang, "We couldn't send your application. Please check the form and try again shortly.", "تعذر إرسال الطلب. راجع البيانات وحاول مرة أخرى بعد قليل.")}</p>}
         </form>
         <p className="teacher-existing-account">{t(lang, "Already have a Mihwar teacher account?", "عندك حساب مدرس على محور بالفعل?")} <a href="/teacher">{t(lang, "Sign in to your portal", "سجّل الدخول لبوابتك")}</a></p>
       </section>}
