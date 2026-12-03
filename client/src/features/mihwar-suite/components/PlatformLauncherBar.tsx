@@ -43,9 +43,9 @@ interface HubTileConfig {
 const HUB_TILES: HubTileConfig[] = [
   {
     mode: 'literary',
-    title: 'المكتبة الأدبية والزراعية',
-    mobileShortTitle: 'الكتب (7)',
-    subtitle: '7 كتب كاملة + PDF',
+    title: 'إصدارات مِحور',
+    mobileShortTitle: 'إصدارات مِحور',
+    subtitle: '7 كتب أصلية من إصدارات مِحور',
     offerLine: 'مفتوح المصدر · مجاني 100%',
     isFreeOpen: true,
     Icon: BookOpen,

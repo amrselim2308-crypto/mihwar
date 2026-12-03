@@ -137,7 +137,7 @@ export default function LibraryPage({ lang, setLang, user, onLogin }: SharedPage
                   <span className="library-category-icon"><Icon size={19} /></span><span className="library-category-copy"><strong>{localizedOption(category, lang)}</strong><small>{descriptions[category.value]}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span>
                 </button>;
               })}
-              <a className="library-category-card library-category-series" href="/books-suite"><span className="library-category-icon"><LibraryBig size={19} /></span><span className="library-category-copy"><strong>{t(lang, "MIHWAR book series", "سلسلة كتب مِحور")}</strong><small>{t(lang, "Explore the seven authored volumes in their dedicated reading space.", "تصفح الكتب السبعة المنشورة ضمن سلسلة مِحور في مساحتها المخصصة.")}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span></a>
+              <a className="library-category-card library-category-series" href="/literary-library"><span className="library-category-icon"><LibraryBig size={19} /></span><span className="library-category-copy"><strong>{t(lang, "Literary Library", "المكتبة الأدبية")}</strong><small>{t(lang, "Browse author folders and literary collections.", "تصفح مجلدات الكتّاب والمجموعات الأدبية.")}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span></a>
             </div>
           </section>}
 
