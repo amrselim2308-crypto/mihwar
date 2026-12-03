@@ -20,7 +20,7 @@ Configure these on the Vercel project before testing the backend. Use a dedicate
 | `S3_ENDPOINT` | Server-side S3-compatible endpoint reachable from Vercel |
 | `S3_PUBLIC_ENDPOINT` | Browser-reachable endpoint used to create signed upload and download URLs |
 | `S3_ACCESS_KEY_ID` | S3-compatible access key |
-| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |\n| `MALWARE_SCAN_URL` | HTTPS endpoint implementing the private upload scanner contract below |\n| `MALWARE_SCAN_TOKEN` | Secret bearer token for the scanner endpoint |
+| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |\n| `MALWARE_SCAN_URL` | HTTPS endpoint implementing the private upload scanner contract below |\n| `MALWARE_SCAN_TOKEN` | Secret bearer token for the scanner endpoint |\n| `CRON_SECRET` | At least 32 characters; authorizes the daily Vercel retention cleanup job |
 
 Never commit credentials or paste them into chat. Store private values as Vercel Secret environment variables.
 
@@ -56,7 +56,7 @@ After health is green, test registration, login, logout, password reset/email de
 - Configure `MALWARE_SCAN_URL` as an HTTPS endpoint and `MALWARE_SCAN_TOKEN` as a Vercel Secret. The scanner contract is an authenticated POST of the raw file bytes, with the file MIME in Content-Type; it must return JSON `{"status":"clean"}` or `{"status":"infected"}`. The service must support up to 100 MB and respond within 90 seconds. It must not retain uploaded content after scanning.
 - If scanner configuration or scanning fails, the attachment remains quarantined and the admin download route denies access. An administrator can retry scanning from the teacher application review panel after the scanner is configured.
 - Configure the S3 bucket CORS policy to allow PUT from the exact Mihwar production origin and the active Vercel Preview origin(s), with Content-Type and (when server-side encryption is enabled) x-amz-server-side-encryption as allowed request headers. Do not enable public ACLs or public bucket access.
-- `retentionExpiresAt` is set to 365 days after upload. This migration does not create an automatic deletion scheduler; expired-file deletion must be operated as a separate reviewed maintenance task before treating retention as automatic.
+- `retentionExpiresAt` is set to 365 days after upload. A daily Vercel Cron job deletes expired private objects and marks their metadata as deleted. Configure `CRON_SECRET` (at least 32 characters); the job fails closed without it. The job processes up to 50 expired objects per run and retries remaining objects on the next daily run.
 
 ## File storage and upload limits
 
