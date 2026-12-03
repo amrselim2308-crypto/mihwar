@@ -15,8 +15,8 @@ export default function AdminDashboard({ lang, setLang, user, onLogin }: SharedP
   const bookings = trpc.admin.bookings.useQuery(undefined, { enabled: !!user && user.role === "admin" });
   const paymentOperations = trpc.admin.paymentOperations.useQuery(undefined, { enabled: !!user && user.role === "admin" });
   const marketplaceInquiries = trpc.admin.marketplaceInquiries.useQuery(undefined, { enabled: !!user && user.role === "admin" });
-  const updateMarketplaceInquiry = trpc.admin.updateMarketplaceInquiry.useMutation({ onSuccess: () => utils.admin.marketplaceInquiries.invalidate() });
   const utils = trpc.useUtils();
+  const updateMarketplaceInquiry = trpc.admin.updateMarketplaceInquiry.useMutation({ onSuccess: () => utils.admin.marketplaceInquiries.invalidate() });
   const [eliteIds, setEliteIds] = useState<number[]>([]);
   const [downloadingDocumentId, setDownloadingDocumentId] = useState<number | null>(null);
   const [failedDocumentDownloads, setFailedDocumentDownloads] = useState<number[]>([]);
