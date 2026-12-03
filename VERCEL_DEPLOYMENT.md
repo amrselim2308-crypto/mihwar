@@ -20,7 +20,10 @@ Configure these on the Vercel project before testing the backend. Use a dedicate
 | `S3_ENDPOINT` | Server-side S3-compatible endpoint reachable from Vercel |
 | `S3_PUBLIC_ENDPOINT` | Browser-reachable endpoint used to create signed upload and download URLs |
 | `S3_ACCESS_KEY_ID` | S3-compatible access key |
-| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |\n| `MALWARE_SCAN_URL` | HTTPS endpoint implementing the private upload scanner contract below |\n| `MALWARE_SCAN_TOKEN` | Secret bearer token for the scanner endpoint |\n| `CRON_SECRET` | At least 32 characters; authorizes the daily Vercel retention cleanup job |
+| `S3_SECRET_ACCESS_KEY` | S3-compatible secret key |
+| `MALWARE_SCAN_URL` | HTTPS endpoint implementing the private upload scanner contract below |
+| `MALWARE_SCAN_TOKEN` | Secret bearer token for the scanner endpoint |
+| `CRON_SECRET` | At least 32 characters; authorizes the daily Vercel retention cleanup job |
 
 Never commit credentials or paste them into chat. Store private values as Vercel Secret environment variables.
 
@@ -64,7 +67,7 @@ After health is green, test registration, login, logout, password reset/email de
 - Raw `/storage/*` and `/manus-storage/*` proxy routes intentionally return HTTP 410; they do not expose arbitrary bucket keys. Existing database records containing old raw-storage URLs need a reviewed migration to storage keys and signed-download routes before those records can be relied on.
 - The library's browser upload is sent as Base64 JSON through the API. Its PDF limit is therefore capped at 3 MB to stay below Vercel's standard 4.5 MB request-body limit.
 - Express request parsers are capped at 4.4 MB for JSON and 1 MB for URL-encoded bodies, so the application does not advertise or buffer 50 MB request bodies that Vercel cannot accept.
-- Teacher application document uploads are intentionally paused in the UI until malware screening, private review, retention, and verified deletion controls are ready. Do not re-enable them by simply removing the UI warning.
+- The teacher application form now supports private document and video uploads through signed object-storage URLs. Keep the malware scanner configured and verify its health before accepting live applications; without it, uploads remain quarantined and inaccessible to reviewers.
 - Larger uploads need a separately implemented and tested direct-to-object-storage signed-upload flow with authenticated initiation, strict object-key/content-type/size validation, and a server-side finalize step. Increasing Express's JSON limit does not override Vercel's platform request-body limit.
 
 ## Database migrations
