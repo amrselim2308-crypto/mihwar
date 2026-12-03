@@ -125,6 +125,32 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
               </button>
             </div>
 
+            <nav className="mihwar-path-picker" aria-label={t(lang, "Choose your path", "اختر مسارك")}>
+              <p className="mihwar-path-picker-title">{t(lang, "Choose your path", "اختر مسارك")}</p>
+              <div className="mihwar-path-picker-grid">
+                {[
+                  { key: "egypt", href: "/thanawiya?country=egypt", Icon: Landmark, tone: "teal", title: t(lang, "Egyptian curriculum", "المنهج المصري"), hint: t(lang, "Secondary-school summaries and teachers", "ملخصات الثانوية العامة والمعلمون") },
+                  { key: "ksa", href: "/thanawiya?country=ksa", Icon: Compass, tone: "teal", title: t(lang, "Saudi curriculum", "المنهج السعودي"), hint: t(lang, "Secondary-school and Tahsili preparation", "الثالث الثانوي والتحصيلي") },
+                  { key: "uae", href: "/thanawiya?country=uae", Icon: Globe2, tone: "teal", title: t(lang, "UAE curriculum", "المنهج الإماراتي"), hint: t(lang, "Grade 12 advanced and general tracks", "الصف الثاني عشر: المتقدم والعام") },
+                  { key: "ai-office", href: "#ai-engineering-office", Icon: Cpu, tone: "green", title: t(lang, "AI Engineering Office", "مكتب الذكاء الاصطناعي الهندسي"), hint: t(lang, "For engineering students and new graduates: connecting the technical office with AI", "لطلاب الهندسة وحديثي التخرج: ربط المكتب الفني بالذكاء الاصطناعي") },
+                  { key: "library", href: "/books-suite", Icon: BookOpen, tone: "gold", title: t(lang, "Library & Knowledge", "المكتبة والمعارف"), hint: t(lang, "Al-Ghazali, Al-Aqqad, Taha Hussein, literature and agricultural content", "الغزالي والعقاد وطه حسين والأدب والمحتوى الزراعي") },
+                ].map(({ key, href, Icon, tone, title, hint }) => {
+                  const body = (
+                    <>
+                      <MihwarGlassIcon icon={Icon} size={22} tone={tone as "teal" | "green" | "gold"} />
+                      <strong>{title}</strong>
+                      <span>{hint}</span>
+                    </>
+                  );
+                  return href.startsWith("#") ? (
+                    <a key={key} href={href} className="mihwar-path-card" data-path={key}>{body}</a>
+                  ) : (
+                    <Link key={key} href={href} className="mihwar-path-card" data-path={key}>{body}</Link>
+                  );
+                })}
+              </div>
+            </nav>
+
             <div className="mihwar-learning-strip" aria-label={t(lang, "Learning journey", "مسار التعلم")}>
               {[
                 [BookOpen, t(lang, "Learn", "نتعلم")],
@@ -264,7 +290,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
         </section>
 
         {/* Product preview remains separate from the learning and enrollment flows. */}
-        <section className="section py-8 pt-0">
+        <section className="section py-8 pt-0" id="ai-engineering-office">
           <div className="bg-gradient-to-r from-[#072420] via-[#041412] to-[#0a3832] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border-2 border-[#f59e0b]/40">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8 space-y-3">
