@@ -314,6 +314,38 @@ export async function savePublicTeacherApplication(
   }
 }
 
+export async function attachPublicTeacherApplicationDocument(input: {
+  applicationId: number;
+  documentType: "qualification" | "experience" | "supporting" | "intro_video";
+  originalName: string;
+  mimeType: "application/pdf" | "image/jpeg" | "image/png" | "video/mp4" | "video/webm";
+  fileSize: number;
+  storageKey: string;
+  scanStatus: "pending_scan" | "clean" | "infected";
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const application = await db.select({ id: teacherPublicApplications.id })
+    .from(teacherPublicApplications)
+    .where(eq(teacherPublicApplications.id, input.applicationId)).limit(1);
+  if (!application.length) throw new Error("Teacher application not found");
+  await db.insert(teacherPublicApplicationDocuments).values({
+    ...input,
+    storageVerifiedAt: new Date(),
+    retentionExpiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+  });
+}
+
+export async function updatePublicTeacherApplicationDocumentScanStatus(
+  id: number,
+  scanStatus: "clean" | "infected" | "pending_scan",
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(teacherPublicApplicationDocuments).set({ scanStatus })
+    .where(eq(teacherPublicApplicationDocuments.id, id));
+}
+
 export async function listPublicTeacherApplications() {
   const db = await getDb();
   if (!db) return [];
@@ -356,7 +388,7 @@ export async function getPublicTeacherApplicationDocument(id: number) {
     originalName: teacherPublicApplicationDocuments.originalName,
     mimeType: teacherPublicApplicationDocuments.mimeType,
     fileSize: teacherPublicApplicationDocuments.fileSize,
-    storageKey: teacherPublicApplicationDocuments.storageKey,
+    storageKey: teacherPublicApplicationDocuments.storageKey,\n    scanStatus: teacherPublicApplicationDocuments.scanStatus,
   }).from(teacherPublicApplicationDocuments)
     .innerJoin(teacherPublicApplications, eq(teacherPublicApplications.id, teacherPublicApplicationDocuments.applicationId))
     .where(eq(teacherPublicApplicationDocuments.id, id))
