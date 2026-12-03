@@ -1938,3 +1938,70 @@ body { background: #F6F5EF; color: #203A35; }
 @media (prefers-reduced-motion: no-preference) {
   .site-header, .button, .main-nav a { transition-duration: .18s; }
 }
+
+
+/* MIHWAR: replace white page surfaces with warm beige only.
+   Keep the Earth hero, layout, typography, and accent colors unchanged. */
+:root {
+  --cream: #F1E7D5;
+  --paper: #F1E7D5;
+  --mihwar-bg-primary: #F1E7D5;
+  --mihwar-bg-secondary: #F1E7D5;
+  --mihwar-surface: #F1E7D5;
+}
+body,
+.site-frame {
+  background-color: #F1E7D5;
+}
+.site-header {
+  background: rgba(241, 231, 213, .96);
+}
+.language-button,
+.icon-button,
+.button-light,
+.mihwar-final-secondary {
+  background-color: #F1E7D5;
+}
+/* All non-hero routes: page canvas and white utility surfaces become beige. */
+.site-frame main:not(:has(.mihwar-landing-v2)) {
+  background-color: #F1E7D5;
+}
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-white"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#fff"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#FFF"] {
+  background-color: #F1E7D5 !important;
+}
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#020"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#03"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#04"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#05"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#06"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#07"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#08"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#09"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0A"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0B"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0C"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0D"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0E"],
+.site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0F"] {
+  background: #F1E7D5 !important;
+}
+/* Light homepage cards and surfaces below/around the unchanged hero. */
+.subject-tile {
+  background: rgba(241, 231, 213, .78);
+}
+.subject-tile:hover {
+  background: #F1E7D5;
+}
+.mihwar-about-section,
+.mihwar-everyone-section {
+  background: linear-gradient(135deg, #F1E7D5, #E9DDC8);
+}
+.mihwar-content-card,
+.mihwar-philosophy-item {
+  background: linear-gradient(145deg, #F1E7D5, #E9DDC8);
+}
+.mihwar-final-cta {
+  background: linear-gradient(135deg, #F1E7D5, #E9DDC8);
+}
