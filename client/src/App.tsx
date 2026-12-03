@@ -29,6 +29,7 @@ const B2BEnterprisePage = lazy(() => import("./features/mihwar-suite/MihwarSuite
 const CareerPathsPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.CareerPathsPage })));
 const MethodologyPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.MethodologyPage })));
 const PublicInfoPage = lazy(() => import("./pages/PublicInfoPage"));
+const AIEngineeringOfficePage = lazy(() => import("./pages/AIEngineeringOffice"));
 
 function AppRouter() {
   const [lang, setLangState] = useState<Language>(() => {
@@ -72,6 +73,7 @@ function AppRouter() {
               <Route path="/admin">{() => <AdminDashboard {...shared} />}</Route>
               <Route path="/study">{() => <StudyAssistant {...shared} />}</Route>
               <Route path="/library">{() => <LibraryPage {...shared} />}</Route>
+              <Route path="/ai-engineering-office">{() => <AIEngineeringOfficePage {...shared} />}</Route>
               <Route path="/books-suite">{() => <BooksSuitePage />}</Route>
               <Route path="/books-suite/agriculture">{() => <Book7AgriPage />}</Route>
               <Route path="/thanawiya">{() => <ThanawiyaSuitePage />}</Route>

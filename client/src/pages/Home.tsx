@@ -43,6 +43,7 @@ import { t, type Language } from "@/lib/i18n";
 import { curricula, curriculumLabel } from "@/lib/curricula";
 import type { CurrentUser } from "@/lib/types";
 import { trpc } from "@/lib/trpc";
+import "@/styles/landing-hero.css";
 
 export type SharedPageProps = {
   lang: Language;
@@ -92,7 +93,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
   return (
     <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}>
       <main>
-        <section className="mihwar-landing-hero">
+        <section className="mihwar-landing-hero mihwar-landing-v2">
           <div className="mihwar-hero-grid" aria-hidden="true" />
           <div className="mihwar-orbital mihwar-orbital-one" aria-hidden="true" />
           <div className="mihwar-orbital mihwar-orbital-two" aria-hidden="true" />
@@ -125,51 +126,27 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
               </button>
             </div>
 
-            <nav className="mihwar-path-picker" aria-label={t(lang, "Choose your path", "اختر مسارك")}>
-              <p className="mihwar-path-picker-title">{t(lang, "Choose your path", "اختر مسارك")}</p>
-              <div className="mihwar-path-picker-grid">
+            <section className="mihwar-paths" aria-label={t(lang, "Choose your path", "اختر مسارك")}>
+              <div className="mihwar-paths-head">{t(lang, "Choose your path", "اختر مسارك")}</div>
+              <div className="mihwar-paths-grid">
                 {[
-                  { key: "egypt", href: "/thanawiya?country=egypt", Icon: Landmark, tone: "teal", title: t(lang, "Egyptian curriculum", "المنهج المصري"), hint: t(lang, "Secondary-school summaries and teachers", "ملخصات الثانوية العامة والمعلمون") },
-                  { key: "ksa", href: "/thanawiya?country=ksa", Icon: Compass, tone: "teal", title: t(lang, "Saudi curriculum", "المنهج السعودي"), hint: t(lang, "Secondary-school and Tahsili preparation", "الثالث الثانوي والتحصيلي") },
-                  { key: "uae", href: "/thanawiya?country=uae", Icon: Globe2, tone: "teal", title: t(lang, "UAE curriculum", "المنهج الإماراتي"), hint: t(lang, "Grade 12 advanced and general tracks", "الصف الثاني عشر: المتقدم والعام") },
-                  { key: "ai-office", href: "#ai-engineering-office", Icon: Cpu, tone: "green", title: t(lang, "AI Engineering Office", "مكتب الذكاء الاصطناعي الهندسي"), hint: t(lang, "For engineering students and new graduates: connecting the technical office with AI", "لطلاب الهندسة وحديثي التخرج: ربط المكتب الفني بالذكاء الاصطناعي") },
-                  { key: "library", href: "/books-suite", Icon: BookOpen, tone: "gold", title: t(lang, "Library & Knowledge", "المكتبة والمعارف"), hint: t(lang, "Al-Ghazali, Al-Aqqad, Taha Hussein, literature and agricultural content", "الغزالي والعقاد وطه حسين والأدب والمحتوى الزراعي") },
-                ].map(({ key, href, Icon, tone, title, hint }) => {
-                  const body = (
-                    <>
-                      <MihwarGlassIcon icon={Icon} size={22} tone={tone as "teal" | "green" | "gold"} />
-                      <strong>{title}</strong>
-                      <span>{hint}</span>
-                    </>
-                  );
-                  return href.startsWith("#") ? (
-                    <a key={key} href={href} className="mihwar-path-card" data-path={key}>{body}</a>
-                  ) : (
-                    <Link key={key} href={href} className="mihwar-path-card" data-path={key}>{body}</Link>
-                  );
-                })}
+                  { key: "egypt", href: "/teachers?curriculum=Egyptian%20Ministry", Icon: Landmark, tone: "teal", title: t(lang, "Egyptian curriculum", "المنهج المصري"), desc: t(lang, "All school stages — find your teacher", "كل المراحل الدراسية — ابحث عن معلمك"), cta: t(lang, "Explore", "استكشف") },
+                  { key: "ksa", href: "/teachers?curriculum=Saudi%20Ministry", Icon: Compass, tone: "teal", title: t(lang, "Saudi curriculum", "المنهج السعودي"), desc: t(lang, "All school stages — find your teacher", "كل المراحل الدراسية — ابحث عن معلمك"), cta: t(lang, "Explore", "استكشف") },
+                  { key: "uae", href: "/teachers?curriculum=UAE%20Ministry", Icon: Globe2, tone: "teal", title: t(lang, "UAE curriculum", "المنهج الإماراتي"), desc: t(lang, "All school stages — find your teacher", "كل المراحل الدراسية — ابحث عن معلمك"), cta: t(lang, "Explore", "استكشف") },
+                  { key: "ai-office", href: "/ai-engineering-office", Icon: Cpu, tone: "green", title: t(lang, "AI Engineering Office", "مكتب الذكاء الاصطناعي الهندسي"), desc: t(lang, "For engineering students and new graduates — connecting the technical office with AI", "لطلاب الهندسة وحديثي التخرج — ربط المكتب الفني بالذكاء الاصطناعي"), cta: t(lang, "Open the office", "افتح المكتب") },
+                  { key: "library", href: "/books-suite", Icon: BookOpen, tone: "gold", title: t(lang, "Library & Knowledge", "المكتبة والمعارف"), desc: t(lang, "Al-Ghazali, Al-Aqqad, Taha Hussein, literature and agricultural content", "كتب الغزالي والعقاد وطه حسين والأدب والمحتوى الزراعي"), cta: t(lang, "Enter the library", "ادخل المكتبة") },
+                ].map(({ key, href, Icon, tone, title, desc, cta }) => (
+                  <Link key={key} href={href} className="mihwar-path" data-path={key} data-tone={tone}>
+                    <MihwarGlassIcon icon={Icon} size={26} tone={tone as "teal" | "green" | "gold"} />
+                    <h2 className="mihwar-path-title">{title}</h2>
+                    <p className="mihwar-path-desc">{desc}</p>
+                    <span className="mihwar-path-go">{cta}<Arrow size={15} /></span>
+                  </Link>
+                ))}
               </div>
-            </nav>
+            </section>
 
-            <div className="mihwar-learning-strip" aria-label={t(lang, "Learning journey", "مسار التعلم")}>
-              {[
-                [BookOpen, t(lang, "Learn", "نتعلم")],
-                [Compass, t(lang, "Discover", "نكتشف")],
-                [FlaskConical, t(lang, "Experiment", "نجرب")],
-                [Lightbulb, t(lang, "Innovate", "نبتكر")],
-                [Leaf, t(lang, "Build a better future", "نبني مستقبلًا أفضل")],
-              ].map(([Icon, label], index) => (
-                <React.Fragment key={String(label)}>
-                  <div className="mihwar-learning-step">
-                    <MihwarGlassIcon icon={Icon as typeof BookOpen} size={18} tone={index === 4 ? "gold" : index % 2 ? "green" : "teal"} />
-                    <span>{label as string}</span>
-                  </div>
-                  {index < 4 && <span className="mihwar-learning-arrow" aria-hidden="true">‹</span>}
-                </React.Fragment>
-              ))}
-            </div>
-
-            <div className="mihwar-pillars" aria-label={t(lang, "MIHWAR pillars", "مفاهيم مِحور")}>
+            <div className="mihwar-features" aria-label={t(lang, "MIHWAR pillars", "مفاهيم مِحور")}>
               {[
                 [GraduationCap, t(lang, "Education", "التعليم"), t(lang, "Learning that builds understanding", "تعلم يبني الفهم")],
                 [Compass, t(lang, "Discovery", "الاكتشاف"), t(lang, "Exploration that opens horizons", "استكشاف يفتح الآفاق")],
@@ -177,13 +154,13 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                 [Lightbulb, t(lang, "Innovation", "الابتكار"), t(lang, "Ideas that create meaningful possibilities", "أفكار تصنع إمكانيات ذات معنى")],
                 [Leaf, t(lang, "Sustainability", "الاستدامة"), t(lang, "Knowledge for people and the world", "معرفة للإنسان والعالم")],
               ].map(([Icon, title, description]) => (
-                <article className="mihwar-pillar-card" key={String(title)}>
-                  <MihwarGlassIcon icon={Icon as typeof GraduationCap} size={28} tone={String(title) === "الاكتشاف" || String(title) === "Discovery" ? "green" : "teal"} />
+                <div className="mihwar-feature" key={String(title)}>
+                  <MihwarGlassIcon icon={Icon as typeof GraduationCap} size={20} tone={String(title) === "الاكتشاف" || String(title) === "Discovery" ? "green" : "teal"} />
                   <div>
-                    <h2>{title as string}</h2>
-                    <p>{description as string}</p>
+                    <strong>{title as string}</strong>
+                    <span className="mihwar-feature-text">{description as string}</span>
                   </div>
-                </article>
+                </div>
               ))}
             </div>
           </div>
@@ -290,7 +267,7 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
         </section>
 
         {/* Product preview remains separate from the learning and enrollment flows. */}
-        <section className="section py-8 pt-0" id="ai-engineering-office">
+        <section className="section py-8 pt-0">
           <div className="bg-gradient-to-r from-[#072420] via-[#041412] to-[#0a3832] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border-2 border-[#f59e0b]/40">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8 space-y-3">

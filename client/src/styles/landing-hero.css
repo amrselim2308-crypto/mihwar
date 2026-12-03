@@ -1,0 +1,401 @@
+/* MIHWAR landing hero v2 — flow layout (no absolutely-positioned cards),
+   5-path picker + bottom features bar. Scoped to .mihwar-landing-v2 so it
+   only affects the home page hero. Loaded from pages/Home.tsx. */
+
+.mihwar-landing-hero.mihwar-landing-v2 {
+  min-height: 0;
+}
+
+.mihwar-landing-v2 .mihwar-hero-content {
+  min-height: 0;
+  padding: 72px 32px 112px; /* bottom space keeps the earth rim clear of the features bar */
+}
+
+.mihwar-landing-v2 .mihwar-orbital {
+  opacity: 0.45;
+}
+
+/* ---------- Path picker ---------- */
+.mihwar-paths {
+  width: min(1120px, 100%);
+  margin-top: 44px;
+}
+
+.mihwar-paths-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: #B8C9DA;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.mihwar-paths-head::before,
+.mihwar-paths-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(24,200,232,0.34), transparent);
+}
+
+.mihwar-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mihwar-path {
+  position: relative;
+  min-width: 0;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 14px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(24,200,232,0.28);
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01) 38%),
+    linear-gradient(160deg, rgba(14,58,98,0.86), rgba(7,28,48,0.92));
+  color: #F5F8FC;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 18px 40px rgba(2,12,22,0.36);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.mihwar-path::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #12B6B8, transparent);
+}
+
+.mihwar-path[data-tone="green"]::before {
+  background: linear-gradient(90deg, transparent, #547A65, #12B6B8, transparent);
+}
+
+.mihwar-path[data-tone="gold"]::before {
+  background: linear-gradient(90deg, transparent, #C5A56A, transparent);
+}
+
+.mihwar-path:hover,
+.mihwar-path:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(24,200,232,0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    0 22px 46px rgba(2,12,22,0.44);
+}
+
+.mihwar-path:focus-visible {
+  outline: 2px solid #18C8E8;
+  outline-offset: 3px;
+}
+
+.mihwar-path .mihwar-glass-icon {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border-radius: 17px;
+}
+
+.mihwar-path-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #F5F8FC;
+}
+
+.mihwar-path-desc {
+  margin: 0;
+  color: #AEC3CC;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.mihwar-path-go {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8FECF6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---------- Bottom features bar ---------- */
+.mihwar-features {
+  width: min(1120px, 100%);
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;                       /* the gap shows the divider colour */
+  overflow: hidden;
+  border: 1px solid rgba(24,200,232,0.22);
+  border-radius: 18px;
+  background: rgba(24,200,232,0.18);
+  box-shadow: 0 18px 44px rgba(2,12,22,0.34);
+}
+
+.mihwar-feature {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: rgba(6,26,51,0.92);
+  text-align: start;
+}
+
+.mihwar-feature .mihwar-glass-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+}
+
+.mihwar-feature strong {
+  display: block;
+  color: #F5F8FC;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mihwar-feature span.mihwar-feature-text {
+  display: block;
+  margin-top: 2px;
+  color: #AEC3CC;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  .mihwar-landing-v2 .mihwar-hero-content {
+    padding: 56px 24px 104px;
+  }
+
+  .mihwar-paths-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mihwar-path {
+    grid-column: span 2;
+    min-height: 196px;
+  }
+
+  .mihwar-path:nth-child(4) { grid-column: 2 / span 2; }
+  .mihwar-path:nth-child(5) { grid-column: 4 / span 2; }
+
+  .mihwar-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mihwar-feature:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .mihwar-landing-v2 .mihwar-hero-content {
+    padding: 40px 14px 96px;
+  }
+
+  .mihwar-paths {
+    margin-top: 32px;
+  }
+
+  .mihwar-paths-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mihwar-path,
+  .mihwar-path:nth-child(4),
+  .mihwar-path:nth-child(5) {
+    grid-column: auto;
+    min-height: 186px;
+    padding: 20px 10px 14px;
+  }
+
+  .mihwar-path:nth-child(5) {
+    grid-column: 1 / -1;
+    min-height: 168px;
+  }
+
+  .mihwar-path .mihwar-glass-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .mihwar-path-title { font-size: 14px; }
+  .mihwar-path-desc { font-size: 10.5px; }
+
+  .mihwar-features {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+
+  .mihwar-feature:last-child {
+    grid-column: auto;
+  }
+}
+
+/* ---------- AI Engineering Office page ---------- */
+.ai-office-page {
+  color: #F5F8FC;
+  background: linear-gradient(180deg, #071B2D 0%, #09243A 60%, #061722 100%);
+}
+
+.ai-office-hero,
+.ai-office-section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 28px 40px;
+}
+
+.ai-office-hero h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+  color: #F5F8FC;
+}
+
+.ai-office-hero p {
+  max-width: 720px;
+  color: #C5D5DF;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.ai-office-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ai-office-badge {
+  padding: 4px 12px;
+  border: 1px solid rgba(24,200,232,0.34);
+  border-radius: 999px;
+  background: rgba(24,200,232,0.1);
+  color: #8FECF6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-office-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ai-office-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgba(24,200,232,0.4);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2F8582, #16445A);
+  color: #F7FFFF;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(12,75,83,0.34);
+}
+
+.ai-office-link {
+  color: #A7F3D0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ai-office-section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #F5F8FC;
+}
+
+.ai-office-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ai-office-card {
+  padding: 18px;
+  border: 1px solid rgba(24,200,232,0.2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(9,40,73,0.82), rgba(7,27,45,0.72));
+  box-shadow: 0 16px 36px rgba(2,12,22,0.24);
+}
+
+.ai-office-card h3 {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  color: #F5F8FC;
+}
+
+.ai-office-card p {
+  margin: 0;
+  color: #AEC3CC;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.ai-office-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(230,195,106,0.32);
+  border-radius: 14px;
+  background: rgba(230,195,106,0.07);
+  color: #E9DDB6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ai-office-founder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  color: #A7F3D0;
+  font-size: 13px;
+}
+
+.ai-office-founder img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(45,212,191,0.4);
+}
+
+.ai-office-founder strong {
+  display: block;
+  color: #F5F8FC;
+}
+
+@media (max-width: 800px) {
+  .ai-office-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .ai-office-hero,
+  .ai-office-section { padding: 48px 16px 28px; }
+  .ai-office-grid { grid-template-columns: 1fr; }
+}
