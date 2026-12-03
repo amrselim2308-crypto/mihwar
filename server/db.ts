@@ -19,7 +19,7 @@ import { ENV } from "./_core/env";
 import { canTransitionBookingStatus, type BookingStatus, type BookingTransitionTarget } from "./booking-state";
 import type { PreparedPublicApplicationDocument } from "./teacher-application-documents";
 import { randomUUID } from "node:crypto";
-import { storagePut } from "./storage";
+import { storageDeleteObject, storagePut } from "./storage";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -338,6 +338,20 @@ export async function attachPublicTeacherApplicationDocument(input: {
     storageVerifiedAt: new Date(),
     retentionExpiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
   });
+}
+
+export async function deletePublicTeacherApplicationDocument(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const rows = await db.select({ storageKey: teacherPublicApplicationDocuments.storageKey })
+    .from(teacherPublicApplicationDocuments)
+    .where(eq(teacherPublicApplicationDocuments.id, id)).limit(1);
+  if (!rows.length) return false;
+  if (rows[0].storageKey) await storageDeleteObject(rows[0].storageKey);
+  await db.update(teacherPublicApplicationDocuments)
+    .set({ deletedAt: new Date(), storageKey: null })
+    .where(eq(teacherPublicApplicationDocuments.id, id));
+  return true;
 }
 
 export async function updatePublicTeacherApplicationDocumentScanStatus(
