@@ -38,6 +38,7 @@ import {
   setTeacherReviewState,
   updatePublicTeacherApplicationStatus,
   updatePublicTeacherApplicationDocumentScanStatus,
+  deletePublicTeacherApplicationDocument,
   createMarketplaceInquiry,
   listMarketplaceInquiries,
   updateMarketplaceInquiry,
@@ -479,6 +480,12 @@ export const appRouter = router({
         await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.teacher_applications_viewed", "teacher_public_application", null, "success", { resultCount: applications.length });
         return applications;
       });
+    }),
+    deletePublicTeacherApplicationDocument: rateLimitedAdminProcedure(30).input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      const deleted = await deletePublicTeacherApplicationDocument(input.id);
+      if (!deleted) throw new TRPCError({ code: "NOT_FOUND", message: "Attachment not found" });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "teacher_document.deleted", "teacher_application_document", input.id, "success");
+      return { success: true };
     }),
     scanPublicTeacherApplicationDocument: rateLimitedAdminProcedure(30).input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
       const document = await getPublicTeacherApplicationDocument(input.id);
