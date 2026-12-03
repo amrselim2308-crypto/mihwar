@@ -223,7 +223,7 @@ const apiVersionBase = () => {
   const normalizedPath = new URL(base).pathname.replace(/\/+$/, "");
   return /(?:^|\/)v\d+(?:beta\d*)?(?:\/openai)?$/i.test(normalizedPath)
     ? base
-    : \`${base}/v1\`;
+    : base + "/v1";
 };
 const resolveApiUrl = () => `${apiVersionBase()}/chat/completions`;
 
