@@ -38,6 +38,7 @@ export function SiteShell({
     ["/contact", t(lang, "Contact", "تواصل معنا")],
     ["/literary-library", t(lang, "Literary Library", "المكتبة الأدبية")],
     ["/reviews", t(lang, "Study reviews", "المراجعات التعليمية")],
+    ["/marketplace/requests", t(lang, "Market inquiries", "طلبات سوق محور")],
     ["/academy", t(lang, "Academy", "الأكاديمية")],
     ["/thanawiya", t(lang, "Secondary education", "الثانوية العامة")],
     ["/academy/careers", t(lang, "Career paths", "المسارات المهنية")],
