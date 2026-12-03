@@ -1788,13 +1788,13 @@
   --sage: #E7F0E9;
   --sage-2: #DCE9E1;
   --cream: #F6F5EF;
-  --paper: #FFFFFF;
+  --paper: #F1EBDD;
   --sand: #EEE9DC;
   --brass: #A8792F;
   --muted: #586B65;
   --line: #D9E2DA;
   --mihwar-bg-primary: #F6F5EF;
-  --mihwar-bg-secondary: #FFFFFF;
+  --mihwar-bg-secondary: #F1EBDD;
   --mihwar-bg-deep: #E9EEE8;
   --mihwar-blue-deep: #245B58;
   --mihwar-cyan: #167A70;
@@ -1803,14 +1803,14 @@
   --mihwar-text-primary: #203A35;
   --mihwar-text-secondary: #586B65;
   --mihwar-border: #D9E2DA;
-  --mihwar-surface: #FFFFFF;
+  --mihwar-surface: #F1EBDD;
   --mihwar-surface-strong: #F0F2EC;
   --mihwar-shadow: 0 12px 34px rgba(34, 62, 52, .09);
 }
 body { background: #F6F5EF; color: #203A35; }
 .site-frame { background: #F6F5EF; color: #203A35; }
 .site-header {
-  background: rgba(250, 250, 246, .96);
+  background: rgba(241, 235, 221, .97);
   border-bottom: 1px solid #D9E2DA;
   box-shadow: 0 4px 18px rgba(34,62,52,.06);
 }
@@ -1820,7 +1820,7 @@ body { background: #F6F5EF; color: #203A35; }
 .main-nav a { color: #405A52; }
 .main-nav a:hover { color: #167A70; }
 .language-button, .icon-button {
-  border-color: #D5DED6; background: #FFFFFF; color: #405A52;
+  border-color: #D5DED6; background: #F1EBDD; color: #405A52;
 }
 .language-button:hover, .icon-button:hover { background: #E7F0E9; color: #105D56; }
 .menu-toggle { color: #203A35; }
@@ -1837,7 +1837,7 @@ body { background: #F6F5EF; color: #203A35; }
 .button-dark { background: #244B42; color: #FFFFFF; }
 .button-primary { background: #167A70; color: #FFFFFF; }
 .button-primary:hover { background: #105D56; }
-.button-light { background: #FFFFFF; color: #105D56; border-color: #D9E2DA; }
+.button-light { background: #F1EBDD; color: #105D56; border-color: #D9E2DA; }
 .button-outline { border-color: #B8C9BE; color: #17685D; }
 .section-eyebrow, .text-link { color: #167A70; }
 .trust-ribbon { border-color: #D9E2DA; }
@@ -1847,7 +1847,7 @@ body { background: #F6F5EF; color: #203A35; }
 /* Homepage content below the Earth hero */
 .mihwar-about-section, .mihwar-everyone-section {
   border-color: #D9E2DA;
-  background: linear-gradient(135deg,#FFFFFF,#EEF3EC);
+  background: linear-gradient(135deg,#F1EBDD,#EDE4D3);
   box-shadow: 0 16px 42px rgba(34,62,52,.08);
 }
 .mihwar-about-copy h2, .mihwar-everyone-section h2,
@@ -1857,7 +1857,7 @@ body { background: #F6F5EF; color: #203A35; }
 .mihwar-explore-section, .mihwar-philosophy-section { color: #203A35; }
 .mihwar-content-card, .mihwar-philosophy-item {
   border-color: #D9E2DA;
-  background: linear-gradient(145deg,#FFFFFF,#F0F3ED);
+  background: linear-gradient(145deg,#F1EBDD,#EDE4D3);
   color: #29463D;
   box-shadow: 0 10px 26px rgba(34,62,52,.07);
 }
@@ -1869,11 +1869,11 @@ body { background: #F6F5EF; color: #203A35; }
 }
 .mihwar-final-cta {
   border-color: #D7C8A7;
-  background: linear-gradient(135deg,#FFFFFF,#F1EBDD);
+  background: linear-gradient(135deg,#F1EBDD,#EDE4D3);
   box-shadow: 0 18px 42px rgba(34,62,52,.09);
 }
 .mihwar-final-primary { background: linear-gradient(135deg,#258C80,#16685F); }
-.mihwar-final-secondary { border-color: #D5DED6; background: #FFFFFF; color: #405A52; }
+.mihwar-final-secondary { border-color: #D5DED6; background: #F1EBDD; color: #405A52; }
 
 /* Shared non-hero page surfaces and readable text across platform routes */
 .site-frame main:not(:has(.mihwar-landing-v2)) {
@@ -1889,7 +1889,7 @@ body { background: #F6F5EF; color: #203A35; }
 .site-frame main:not(:has(.mihwar-landing-v2)) input,
 .site-frame main:not(:has(.mihwar-landing-v2)) select,
 .site-frame main:not(:has(.mihwar-landing-v2)) textarea {
-  background-color: #FFFFFF;
+  background-color: #F1EBDD;
   color: #203A35;
   border-color: #C9D7CD;
 }
@@ -1909,7 +1909,7 @@ body { background: #F6F5EF; color: #203A35; }
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0D"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0E"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0F"] {
-  background: #FFFFFF !important;
+  background: #F1EBDD !important;
   color: #29463D !important;
   border-color: #D9E2DA !important;
 }
