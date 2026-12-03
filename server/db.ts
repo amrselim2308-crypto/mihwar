@@ -329,6 +329,10 @@ export async function attachPublicTeacherApplicationDocument(input: {
     .from(teacherPublicApplications)
     .where(eq(teacherPublicApplications.id, input.applicationId)).limit(1);
   if (!application.length) throw new Error("Teacher application not found");
+  const existing = await db.select({ id: teacherPublicApplicationDocuments.id })
+    .from(teacherPublicApplicationDocuments)
+    .where(eq(teacherPublicApplicationDocuments.storageKey, input.storageKey)).limit(1);
+  if (existing.length) return;
   await db.insert(teacherPublicApplicationDocuments).values({
     ...input,
     storageVerifiedAt: new Date(),
@@ -388,7 +392,8 @@ export async function getPublicTeacherApplicationDocument(id: number) {
     originalName: teacherPublicApplicationDocuments.originalName,
     mimeType: teacherPublicApplicationDocuments.mimeType,
     fileSize: teacherPublicApplicationDocuments.fileSize,
-    storageKey: teacherPublicApplicationDocuments.storageKey,\n    scanStatus: teacherPublicApplicationDocuments.scanStatus,
+    storageKey: teacherPublicApplicationDocuments.storageKey,
+    scanStatus: teacherPublicApplicationDocuments.scanStatus,
   }).from(teacherPublicApplicationDocuments)
     .innerJoin(teacherPublicApplications, eq(teacherPublicApplications.id, teacherPublicApplicationDocuments.applicationId))
     .where(eq(teacherPublicApplicationDocuments.id, id))
