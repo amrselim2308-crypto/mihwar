@@ -32,15 +32,16 @@ export function SiteShell({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = trpc.auth.logout.useMutation({ onSuccess: () => window.location.assign("/") });
+  // Keep each destination unique and label it by the page's actual purpose.
   const navItems = [
     ["/", t(lang, "Home", "الرئيسية")],
-    ["/contact", t(lang, "About Mihwar", "عن مِحور")],
-    ["/books-suite", t(lang, "Library", "المكتبة")],
-    ["/academy", t(lang, "Courses", "الدورات")],
-    ["/thanawiya", t(lang, "Education", "التعليم")],
-    ["/academy", t(lang, "Professional Development", "التطوير المهني")],
-    ["/study", t(lang, "AI", "الذكاء الاصطناعي")],
-    ["/engineering-hub", t(lang, "Tools", "الأدوات")],
+    ["/contact", t(lang, "Contact", "تواصل معنا")],
+    ["/books-suite", t(lang, "Book series", "سلسلة الكتب")],
+    ["/academy", t(lang, "Academy", "الأكاديمية")],
+    ["/thanawiya", t(lang, "Secondary education", "الثانوية العامة")],
+    ["/academy/careers", t(lang, "Career paths", "المسارات المهنية")],
+    ["/study", t(lang, "Study assistant", "مساعد الدراسة")],
+    ["/engineering-hub", t(lang, "Engineering hub", "المركز الهندسي")],
   ] as const;
 
   return (
