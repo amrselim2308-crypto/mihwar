@@ -377,6 +377,7 @@ export async function listPublicTeacherApplications() {
       originalName: teacherPublicApplicationDocuments.originalName,
       mimeType: teacherPublicApplicationDocuments.mimeType,
       fileSize: teacherPublicApplicationDocuments.fileSize,
+      scanStatus: teacherPublicApplicationDocuments.scanStatus,
       createdAt: teacherPublicApplicationDocuments.createdAt,
     }).from(teacherPublicApplicationDocuments)
       .where(and(inArray(teacherPublicApplicationDocuments.applicationId, rows.map(row => row.id)), isNull(teacherPublicApplicationDocuments.deletedAt)))
