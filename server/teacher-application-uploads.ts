@@ -75,7 +75,7 @@ export async function createTeacherUploadTickets(applicationId: number, files: T
       exp: Math.floor(Date.now() / 1000) + 30 * 60,
     };
     const signed = await storageCreateSignedUploadUrl(key, mime, 300);
-    return { url: signed.url, method: "PUT" as const, headers: { "Content-Type": mime }, token: signClaims(claims), originalName: claims.originalName };
+    return { url: signed.url, method: "PUT" as const, headers: signed.headers, token: signClaims(claims), originalName: claims.originalName };
   }));
 }
 
