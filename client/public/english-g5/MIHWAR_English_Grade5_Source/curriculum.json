@@ -1,0 +1,3551 @@
+{
+  "brand": "MIHWAR",
+  "title": "MIHWAR ENGLISH MASTERBOOK — Grade 5 Connect 5 (2026–2027)",
+  "pedagogy": "Understand → Discover → Practice → Communicate → Create",
+  "units": [
+    {
+      "id": "u1",
+      "unitNumber": 1,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 1: Who Am I?",
+      "themeTitle": "Who Am I?",
+      "unitTitle": "Unit 1: We Plant Our Food",
+      "arabicSubtitle": "نزرع طعامنا — المعدود وغير المعدود والاقتراح المهذب",
+      "photo": "/src/assets/images/english_g5_garden_food_1796090709895.jpg",
+      "photoCaption": "Egyptian family balcony garden with fresh mint, peppers, tomatoes, and limes.",
+      "realLifeStarter": {
+        "situationTitle": "Lunch Surprise on the Balcony!",
+        "arabicSetup": "تخيّل أنك عدت من المدرسة جائعاً، فوجدت ماما تقطف طماطم ونعناعاً طازجاً من البلكونة وتريد تحضير سلطة وعصير ليمون. اسمع الحوار القصير ده:",
+        "dialogue": [
+          {
+            "speaker": "Mom",
+            "line": "We have some fresh tomatoes, a lime, and some mint! Would you like some lemon juice?",
+            "arGloss": "عندنا شوية طماطم طازجة، ليمونة، وشوية نعناع! تحب تشرب عصير ليمون؟"
+          },
+          {
+            "speaker": "Youssef",
+            "line": "Yes, please! Are there any mangoes in the kitchen?",
+            "arGloss": "أيوه من فضلك! هو في أي مانجا في المطبخ؟"
+          },
+          {
+            "speaker": "Mom",
+            "line": "No, there aren’t any mangoes today. How about making a fresh green salad?",
+            "arGloss": "لأ مفيش مانجا النهارده. إيه رأيك نعمل سلطة خضراء طازجة؟"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "بص على الكلمات الملونة في الحوار: ليه ماما قالت \"a lime\" بس قالت \"some mint\" و\"some tomatoes\"؟ وليه يوسف في السؤال استخدم \"any\" بدل \"some\"؟",
+        "highlightPhrases": [
+          "a lime",
+          "some tomatoes",
+          "some mint",
+          "any mangoes",
+          "Would you like...?",
+          "How about making...?"
+        ],
+        "discoveryTakeaway": "نعدّ الحاجة المفردة بـ a/an، ونستخدم some مع الحاجات الجمع أو التي لا تُعد في الإثبات والعرض، بينما نستخدم any في السؤال والنفي!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "harvest",
+          "ipa": "/ˈhɑːrvɪst/",
+          "arabicPronunciation": "هارڤِست",
+          "arabicMeaning": "يحصد / موسم الحصاد",
+          "partOfSpeech": "verb / noun",
+          "naturalExample": "Farmers harvest ripe tomatoes in the morning.",
+          "exampleArabicHint": "الفلاحون يحصدون الطماطم الناضجة صباحاً.",
+          "retrievalPrompt": "When a plant is ready and we pick it from the garden, we ______ it.",
+          "retrievalAnswer": "harvest"
+        },
+        {
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "arabicPronunciation": "ديليشَس",
+          "arabicMeaning": "لذيذ جداً",
+          "partOfSpeech": "adjective",
+          "naturalExample": "Fresh mango juice tastes delicious on a hot day.",
+          "exampleArabicHint": "عصير المانجا الطازج طعمه لذيذ في اليوم الحار.",
+          "retrievalPrompt": "Opposite of awful tasting food: ______",
+          "retrievalAnswer": "delicious"
+        },
+        {
+          "word": "soil",
+          "ipa": "/sɔɪl/",
+          "arabicPronunciation": "سويل",
+          "arabicMeaning": "التربة الزراعية",
+          "partOfSpeech": "noun (uncountable)",
+          "naturalExample": "Seeds need dark, healthy soil and water to grow.",
+          "exampleArabicHint": "البذور تحتاج تربة صحية وماء لتنمو.",
+          "retrievalPrompt": "We put seeds inside rich brown ______.",
+          "retrievalAnswer": "soil"
+        },
+        {
+          "word": "pineapple",
+          "ipa": "/ˈpaɪnæpl/",
+          "arabicPronunciation": "باين أبِل",
+          "arabicMeaning": "أناناس",
+          "partOfSpeech": "noun (countable)",
+          "naturalExample": "My uncle bought a sweet pineapple from the market.",
+          "exampleArabicHint": "عمي اشترى أناناسة حلوة من السوق.",
+          "retrievalPrompt": "A large yellow tropical fruit with a leafy crown: ______",
+          "retrievalAnswer": "pineapple"
+        },
+        {
+          "word": "ingredients",
+          "ipa": "/ɪnˈɡriːdiənts/",
+          "arabicPronunciation": "إنغريدينتس",
+          "arabicMeaning": "مكونات الوصفة",
+          "partOfSpeech": "noun (plural)",
+          "naturalExample": "Check all the ingredients before you start cooking.",
+          "exampleArabicHint": "تأكد من كل المكونات قبل أن تبدأ الطبخ.",
+          "retrievalPrompt": "The foods you mix together to make a recipe are called ______.",
+          "retrievalAnswer": "ingredients"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Countable & Uncountable Nouns · a / an / some / any · Offers",
+        "discoveryQuestions": [
+          {
+            "prompt": "Can you count \"1 mango, 2 mangoes\"? What about \"1 water, 2 waters\"?",
+            "clue": "Think which one we count in numbers and which one stays one mass.",
+            "answer": "Mangoes are countable; water, milk, rice, and mint are uncountable."
+          },
+          {
+            "prompt": "When did Mom use \"some\" in the question \"Would you like some lemon juice?\"",
+            "clue": "Is she asking a mystery question or offering something nice?",
+            "answer": "We use \"some\" in polite offers and requests (\"Would you like some...?\")."
+          }
+        ],
+        "egyptianArabicExplanation": "الأسماء في الإنجليزي نوعان: حاجات نقدر نعدها بالواحد زي (apple, egg, mango) وتاخد a/an لو مفرد، وحاجات مينفعش نعدها بالواحدة زي (water, juice, rice, sugar) ودايماً تعامل معاملة المفرد. كلمة some صاحبة الجملة المثبتة (عندي شوية) والعرض المهذب (تحب شوية..؟)، أما any فبتيجي في النفي (مفيش) والسؤال العادي (هل يوجد..؟).",
+        "officialRuleSummary": "Use a/an before singular countable nouns. Use some in affirmative sentences and polite offers/requests (Would you like...?). Use any in negative statements and general questions with plural countable and uncountable nouns. Use How about + verb-ing for suggestions.",
+        "formulaPattern": "There is some + uncountable | There are some + plural | How about + V-ing?",
+        "examples": [
+          {
+            "en": "There is a banana and an orange on the plate.",
+            "ar": "توجد موزة وبرتقالة على الطبق.",
+            "spotlight": "a / an"
+          },
+          {
+            "en": "We have some fresh mint in the pot.",
+            "ar": "لدينا بعض النعناع الطازج في الأصيص.",
+            "spotlight": "some"
+          },
+          {
+            "en": "There isn’t any sugar in this healthy drink.",
+            "ar": "لا يوجد أي سكر في هذا المشروب الصحي.",
+            "spotlight": "any"
+          },
+          {
+            "en": "How about growing peppers on the balcony?",
+            "ar": "ما رأيك في زراعة الفلفل في الشرفة؟",
+            "spotlight": "How about + -ing"
+          }
+        ],
+        "differenceCheck": {
+          "title": "some vs. any in Questions",
+          "formA": "Would you like some tea? / Can I have some water?",
+          "useA": "Offers and polite requests (العرض والطلب المهذب)",
+          "formB": "Are there any onions? / Is there any milk?",
+          "useB": "Normal questions checking if something exists (الاستفسار العادي)",
+          "examClue": "If the question starts with \"Would you like...\" or \"Can I have...\", pick SOME!"
+        },
+        "commonMistake": {
+          "wrong": "How about play football after lunch?",
+          "right": "How about playing football after lunch?",
+          "why": "After prepositions like \"about\", always use verb + ing (playing)."
+        }
+      },
+      "listeningLab": {
+        "title": "At the Local Market",
+        "phonicsFocus": "Short vowels /æ/ (hat, jam) vs. Long vowels /eɪ/ (cake, grape) and /aɪ/ (lime, rice)",
+        "phonicsExamples": [
+          "jam /dʒæm/",
+          "grape /ɡreɪp/",
+          "lime /laɪm/",
+          "bean /biːn/"
+        ],
+        "audioScript": "Good morning! Welcome to Uncle Hany’s fresh food stall. Today we have some sweet red tomatoes and some green peppers. Would you like some fresh mint for your tea? Oh, sorry—we don’t have any pineapples today, because it is not summer yet. How about buying some sweet oranges instead?",
+        "targetWordsToSpot": [
+          "tomatoes",
+          "mint",
+          "pineapples",
+          "oranges"
+        ],
+        "comprehensionQuestion": {
+          "id": "u1-list-1",
+          "tier": "exam",
+          "question": "Why does Uncle Hany NOT have any pineapples today?",
+          "options": [
+            "They are too expensive",
+            "It is not summer yet",
+            "He sold them to a restaurant",
+            "He only sells vegetables"
+          ],
+          "correctIndex": 1,
+          "explanation": "Uncle Hany says: \"we don’t have any pineapples today, because it is not summer yet.\"",
+          "whyOthersWrong": "No price, restaurant, or vegetable-only rule was mentioned in the audio."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Roleplay: One student is a friendly shopkeeper, and the other is buying fruit for lunch.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What is your favorite healthy food?",
+            "sampleA": "My favorite food is fresh mango because it is sweet and full of vitamins."
+          },
+          {
+            "q": "Would you like some mint tea?",
+            "sampleA": "Yes, please! That sounds delicious."
+          }
+        ],
+        "photoDescriptionStarter": "In the balcony garden, I can see a boy and his mother cutting fresh green mint...",
+        "opinionStarter": "I think growing our own food is great because..."
+      },
+      "readingDetective": {
+        "passageTitle": "From Tiny Seed to School Lunch",
+        "passageParagraphs": [
+          "Laila lives in Cairo. Last spring, she decided to turn her small sunny balcony into a mini vegetable garden. Her grandfather gave her brown soil, three clay pots, and a packet of pepper seeds.",
+          "Every morning before school, Laila watered the plants carefully. She watched the tiny green stems reach up toward the sunlight. After six weeks, bright red and yellow peppers appeared on the branches. Laila picked them and made a crunchy salad for her whole family."
+        ],
+        "mainIdea": "With patience and daily care, children can grow healthy fresh food even in a small apartment balcony.",
+        "contextWordClue": {
+          "word": "crunchy",
+          "contextSentence": "Laila picked them and made a crunchy salad for her whole family.",
+          "inferredMeaning": "Fresh and crisp when you bite it (مقرمش وطازج)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u1-read-1",
+            "tier": "medium",
+            "question": "How long did it take for the peppers to appear?",
+            "options": [
+              "Six days",
+              "Three weeks",
+              "Six weeks",
+              "One year"
+            ],
+            "correctIndex": 2,
+            "explanation": "The text states directly: \"After six weeks, bright red and yellow peppers appeared.\"",
+            "whyOthersWrong": "The other durations contradict the second paragraph."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a Simple Healthy Salad Recipe",
+        "taskGoalArabic": "اكتب وصفة بسيطة باستخدام المكونات وأفعال الأمر (Wash, Cut, Mix).",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "tomatoes",
+            "some",
+            "Wash",
+            "fresh",
+            "."
+          ],
+          "correctSentence": "Wash some fresh tomatoes.",
+          "punctuationTip": "Start imperative instructions with a capital letter and end with a full stop (.)."
+        },
+        "modelParagraph": "Healthy Balcony Salad: Ingredients: some tomatoes, a cucumber, one green pepper, and some fresh mint. Instructions: First, wash all the vegetables. Next, cut them into small pieces. Finally, mix them in a bowl with lemon juice!",
+        "guidedStepsArabic": [
+          "1) اكتب عنوان الوصفة والمكونات مع some و a.",
+          "2) استخدم كلمات الترتيب: First, Next, Finally.",
+          "3) ابدأ كل خطوة بفعل في المصدر: Wash / Cut / Add / Mix."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u1-p1",
+          "tier": "easy",
+          "question": "There isn’t ______ milk left in the fridge.",
+          "options": [
+            "a",
+            "some",
+            "any",
+            "an"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because the sentence is negative (\"isn’t\") and \"milk\" is uncountable, we use \"any\".",
+          "whyOthersWrong": "\"a/an\" cannot go with uncountable nouns, and \"some\" is for affirmative or offers."
+        },
+        {
+          "id": "u1-p2",
+          "tier": "medium",
+          "question": "Would you like ______ fresh pineapple juice?",
+          "options": [
+            "any",
+            "some",
+            "a",
+            "many"
+          ],
+          "correctIndex": 1,
+          "explanation": "\"Would you like...?\" is a polite offer, so it takes \"some\".",
+          "whyOthersWrong": "\"any\" is not used in polite offers; \"a\" and \"many\" do not match uncountable juice."
+        },
+        {
+          "id": "u1-p3",
+          "tier": "challenge",
+          "question": "How about ______ some bean seeds in our school yard?",
+          "options": [
+            "plant",
+            "planted",
+            "to plant",
+            "planting"
+          ],
+          "correctIndex": 3,
+          "explanation": "The suggestion structure is always \"How about + verb-ing\".",
+          "whyOthersWrong": "Base verbs, past tense, and to-infinitive do not follow \"How about\"."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "My Family Friday Menu",
+        "scenarioArabic": "اكتب دعوة لصديقك ليأكل معك، واعرض عليه صنفين باستخدام Would you like some...? واسأله عن فكرة جديدة باستخدام How about + -ing?",
+        "starterFrames": [
+          "Would you like some...?",
+          "How about making...?"
+        ]
+      }
+    },
+    {
+      "id": "u2",
+      "unitNumber": 2,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 1: Who Am I?",
+      "themeTitle": "Who Am I?",
+      "unitTitle": "Unit 2: I Want to Be Healthy",
+      "arabicSubtitle": "أريد أن أكون بصحة جيدة — الأمر والروابط المنطقية",
+      "photo": "/src/assets/images/english_g5_healthy_sports_1796090711442.jpg",
+      "photoCaption": "Young Egyptian athletes stretching and playing tennis with fresh fruit and water.",
+      "realLifeStarter": {
+        "situationTitle": "Before the School Sports Day",
+        "arabicSetup": "المدرب يجهز الفريق ليوم الرياضة، لكن بعض التلاميذ أكلوا حلوى وشيبسي قبل التمرين. ماذا قال لهم المدرب؟",
+        "dialogue": [
+          {
+            "speaker": "Coach",
+            "line": "Drink plenty of water, and eat fresh fruit!",
+            "arGloss": "اشربوا مياه كتير، وكلوا فاكهة طازجة!"
+          },
+          {
+            "speaker": "Nour",
+            "line": "Can we have chocolate now? I feel tired.",
+            "arGloss": "ممكن ناكل شوكولاتة دلوقتي؟ أنا حاسس بتعب."
+          },
+          {
+            "speaker": "Coach",
+            "line": "Don’t eat too much sugar! Rest for ten minutes because your muscles need energy.",
+            "arGloss": "متاكلش سكر كتير! استريح عشر دقايق لأن عضلاتك محتاجة طاقة."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "لاحظ كيف بدأ المدرب نصائحه: \"Drink...\", \"Don’t eat...\", \"Rest...\". ولماذا استخدم كلمة \"because\" قبل \"your muscles need energy\"؟",
+        "highlightPhrases": [
+          "Drink plenty of water",
+          "Don’t eat too much sugar",
+          "and",
+          "because"
+        ],
+        "discoveryTakeaway": "جملة النصيحة أو الأمر تبدأ بالفعل مباشرة في الإثبات، وبـ Don’t + الفعل في النفي. وكلمة because تشرح السبب، و but تشرح التناقض!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "muscles",
+          "ipa": "/ˈmʌslz/",
+          "arabicPronunciation": "مَسِلز (الـ c سايلنت)",
+          "arabicMeaning": "عضلات",
+          "partOfSpeech": "noun (plural)",
+          "naturalExample": "Swimming makes your arm and leg muscles strong.",
+          "exampleArabicHint": "السباحة تقوي عضلات ذراعيك وساقيك.",
+          "retrievalPrompt": "The strong parts inside your body that help you move: ______",
+          "retrievalAnswer": "muscles"
+        },
+        {
+          "word": "fit",
+          "ipa": "/fɪt/",
+          "arabicPronunciation": "فِت",
+          "arabicMeaning": "لائق بدنياً",
+          "partOfSpeech": "adjective",
+          "naturalExample": "Play tennis every week to keep fit and active.",
+          "exampleArabicHint": "العب تنس كل أسبوع لتبقى لائقاً ونشيطاً.",
+          "retrievalPrompt": "Healthy and strong from exercise: ______",
+          "retrievalAnswer": "fit"
+        },
+        {
+          "word": "lifestyle",
+          "ipa": "/ˈlaɪfstaɪl/",
+          "arabicPronunciation": "لايف ستايل",
+          "arabicMeaning": "أسلوب حياة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Sleeping eight hours is part of a healthy lifestyle.",
+          "exampleArabicHint": "النوم ثماني ساعات جزء من أسلوب الحياة الصحي.",
+          "retrievalPrompt": "The way a person lives, eats, and sleeps every day: ______",
+          "retrievalAnswer": "lifestyle"
+        },
+        {
+          "word": "squash",
+          "ipa": "/skwɒʃ/",
+          "arabicPronunciation": "سكواش",
+          "arabicMeaning": "رياضة الإسكواش",
+          "partOfSpeech": "noun",
+          "naturalExample": "Egyptian players are world champions in squash.",
+          "exampleArabicHint": "اللاعبون المصريون أبطال عالم في الإسكواش.",
+          "retrievalPrompt": "A fast indoor racket sport played against a wall: ______",
+          "retrievalAnswer": "squash"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Imperatives & Connectors (and / but / because / so)",
+        "discoveryQuestions": [
+          {
+            "prompt": "Which connector adds a second similar idea: \"I play tennis ___ I swim\"?",
+            "clue": "Both actions are positive sports.",
+            "answer": "and"
+          },
+          {
+            "prompt": "Which connector shows contrast: \"I love chocolate, ___ I only eat a little\"?",
+            "clue": "Love vs. eating only a little.",
+            "answer": "but"
+          }
+        ],
+        "egyptianArabicExplanation": "عشان تدي نصيحة أو تعليمات سريعة بالإنجليزي، ابدأ بالفعل في المصدر فوراً (Eat fruit) ولو هتحذر ابدأ بـ (Don’t + المصدر). ولربط جملتين: and بتضيف فكرة، but بتوضح عكس الفكرة، because بيجي بعدها السبب، و so بيجي بعدها النتيجة!",
+        "officialRuleSummary": "Affirmative Imperative: Base verb + object. Negative Imperative: Don’t + base verb. Connectors: and (addition), but (contrast), because (reason), so (result).",
+        "formulaPattern": "Verb (base) ...! / Don’t + Verb ...! | Clause + because + reason | Clause + so + result",
+        "examples": [
+          {
+            "en": "Sleep early so you wake up full of energy.",
+            "ar": "نم مبكراً لكي تستيقظ مليئاً بالطاقة.",
+            "spotlight": "so (result)"
+          },
+          {
+            "en": "Don’t drink cola because it has lots of sugar.",
+            "ar": "لا تشرب الكولا لأن بها سكراً كثيراً.",
+            "spotlight": "Don’t / because"
+          }
+        ],
+        "differenceCheck": {
+          "title": "because vs. so",
+          "formA": "I feel fit because I exercise daily.",
+          "useA": "Reason comes AFTER \"because\".",
+          "formB": "I exercise daily, so I feel fit.",
+          "useB": "Result comes AFTER \"so\".",
+          "examClue": "Ask \"Why?\" → use because. Ask \"What happened as a result?\" → use so."
+        },
+        "commonMistake": {
+          "wrong": "Doesn’t eat chips before training.",
+          "right": "Don’t eat chips before training.",
+          "why": "Negative commands always use \"Don’t\", never \"Doesn’t\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Three Rules for Champions",
+        "phonicsFocus": "Consonant blends: pl- (play), sl- (sleep), fl- (flower), cl- (clean)",
+        "phonicsExamples": [
+          "play /pleɪ/",
+          "sleep /sliːp/",
+          "clean /kliːn/",
+          "floor /flɔːr/"
+        ],
+        "audioScript": "Hello champions! To win at sports, follow three simple habits. First, drink water before and after practice. Second, eat vegetables and fruit every day, but don’t drink sugary soda. Third, sleep early because your brain and muscles grow while you sleep!",
+        "targetWordsToSpot": [
+          "practice",
+          "vegetables",
+          "soda",
+          "muscles"
+        ],
+        "comprehensionQuestion": {
+          "id": "u2-list-1",
+          "tier": "easy",
+          "question": "Why should athletes sleep early according to the speaker?",
+          "options": [
+            "To miss school",
+            "Because brain and muscles grow during sleep",
+            "To eat late snacks",
+            "Because the lights turn off"
+          ],
+          "correctIndex": 1,
+          "explanation": "The speaker explains: \"because your brain and muscles grow while you sleep!\"",
+          "whyOthersWrong": "The audio mentions neither school absence nor snacks."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Advise a tired friend using 2 affirmative imperatives and 1 negative imperative.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What sport do you enjoy most?",
+            "sampleA": "I enjoy swimming because it keeps my heart strong."
+          },
+          {
+            "q": "How can we avoid feeling sleepy in class?",
+            "sampleA": "Eat a healthy breakfast and sleep nine hours!"
+          }
+        ],
+        "photoDescriptionStarter": "On the sunny court, two boys are playing tennis while three girls are...",
+        "opinionStarter": "In my opinion, water is better than soda because..."
+      },
+      "readingDetective": {
+        "passageTitle": "Karim’s Energy Turnaround",
+        "passageParagraphs": [
+          "Karim used to feel sleepy during his afternoon handball training. He drank two cans of cola and ate salty chips every break, so his energy crashed quickly.",
+          "His PE teacher gave him a simple 7-day challenge: swap cola for fresh water and carry sliced apples in his bag. By Friday, Karim ran faster than ever and scored three goals!"
+        ],
+        "mainIdea": "Small daily swaps from sugary snacks to water and fruit dramatically boost physical energy.",
+        "contextWordClue": {
+          "word": "swap",
+          "contextSentence": "His PE teacher gave him a simple 7-day challenge: swap cola for fresh water.",
+          "inferredMeaning": "Replace / exchange one thing for another (يستبدل)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u2-read-1",
+            "tier": "medium",
+            "question": "Why did Karim’s energy crash at first?",
+            "options": [
+              "He practiced too long",
+              "He consumed cola and salty chips",
+              "He forgot his shoes",
+              "The court was wet"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 1 explains he drank cola and ate salty chips, so his energy crashed.",
+            "whyOthersWrong": "None of the other reasons appear in the story."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a Short Advice Note to a Friend",
+        "taskGoalArabic": "اكتب نصيحة من 4 جمل لصديقك حول الغذاء والرياضة مستخدماً because و but.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "early",
+            "Sleep",
+            "fit",
+            "to",
+            "stay",
+            "."
+          ],
+          "correctSentence": "Sleep early to stay fit.",
+          "punctuationTip": "Capitalize the first word of a command and finish with a period."
+        },
+        "modelParagraph": "Dear Omar, Stay healthy every day! Eat colorful vegetables and drink fresh water, but don’t eat lots of sweets. Play football twice a week because exercise makes your heart strong.",
+        "guidedStepsArabic": [
+          "1) ابدأ بالتحية وجملة أمر إيجابية.",
+          "2) أضف جملة نهي بـ Don’t.",
+          "3) اربط السبب بـ because."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u2-p1",
+          "tier": "easy",
+          "question": "______ forget to bring your water bottle to tennis practice.",
+          "options": [
+            "Not",
+            "Didn’t",
+            "Don’t",
+            "Doesn’t"
+          ],
+          "correctIndex": 2,
+          "explanation": "Negative imperatives always begin with \"Don’t\".",
+          "whyOthersWrong": "\"Not\", \"Didn’t\", and \"Doesn’t\" do not form present negative commands."
+        },
+        {
+          "id": "u2-p2",
+          "tier": "medium",
+          "question": "She eats fruit every morning ______ she wants to be strong.",
+          "options": [
+            "but",
+            "because",
+            "so",
+            "or"
+          ],
+          "correctIndex": 1,
+          "explanation": "The second clause gives the reason why she eats fruit, so \"because\" fits.",
+          "whyOthersWrong": "\"but\" shows contrast and \"so\" introduces a result, not a cause."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "My 3-Habit Health Pledge",
+        "scenarioArabic": "أنشئ تعهداً صحياً من 3 جمل لنفسك على مكتبك بالإنجليزية.",
+        "starterFrames": [
+          "I will drink... because...",
+          "I won’t eat... so..."
+        ]
+      }
+    },
+    {
+      "id": "u3",
+      "unitNumber": 3,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 1: Who Am I?",
+      "themeTitle": "Who Am I?",
+      "unitTitle": "Unit 3: How Do I Look?",
+      "arabicSubtitle": "كيف أبدو؟ — الملابس والمضارع البسيط وظروف التكرار",
+      "photo": "/src/assets/images/arabic_g5_egypt_market_1796089078306.jpg",
+      "photoCaption": "Colorful traditional Egyptian textiles, scarves, and handmade crafts in a lively souq.",
+      "realLifeStarter": {
+        "situationTitle": "Packing for an Alexandria School Trip",
+        "arabicSetup": "سلمى بتختار لبسها لرحلة المدرسة وتصف لنا ما ترتديه دائماً وما تحبه من الملابس المريحة.",
+        "dialogue": [
+          {
+            "speaker": "Hana",
+            "line": "That striped cotton scarf looks great! Do you always wear light cotton clothes?",
+            "arGloss": "الوشاح القطن المقلم ده شكله رائع! هل دايماً بتلبسي ملابس قطن خفيفة؟"
+          },
+          {
+            "speaker": "Salma",
+            "line": "Yes, I usually wear cotton shirts because they are comfortable. I never wear heavy leather in warm weather.",
+            "arGloss": "أيوه، عادةً بلبس قمصان قطن لأنها مريحة. عمري ما بلبس جلد تقيل في الجو الدافئ."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "أين جاءت كلمات (always, usually, never)؟ قبل الفعل أم بعده؟ وماذا نضيف للفعل مع he/she؟",
+        "highlightPhrases": [
+          "always wear",
+          "usually wear",
+          "never wear",
+          "looks great"
+        ],
+        "discoveryTakeaway": "ظروف التكرار تأتي قبل الفعل الأساسي (usually wear)، ولكنها تأتي بعد am/is/are (She is always neat)!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "cotton",
+          "ipa": "/ˈkɒtn/",
+          "arabicPronunciation": "كوتِن",
+          "arabicMeaning": "قطن (قماش طبيعي)",
+          "partOfSpeech": "noun / adjective",
+          "naturalExample": "Egyptian cotton is famous all over the world.",
+          "exampleArabicHint": "القطن المصري مشهور في كل أنحاء العالم.",
+          "retrievalPrompt": "Soft natural fabric used to make summer shirts: ______",
+          "retrievalAnswer": "cotton"
+        },
+        {
+          "word": "comfortable",
+          "ipa": "/ˈkʌmftəbl/",
+          "arabicPronunciation": "كَـمفتَـبُل",
+          "arabicMeaning": "مريح",
+          "partOfSpeech": "adjective",
+          "naturalExample": "I wear comfortable sneakers when we walk a lot.",
+          "exampleArabicHint": "أرتدي حذاءً رياضياً مريحاً عندما نمشي كثيراً.",
+          "retrievalPrompt": "Clothing that feels soft and easy to move in: ______",
+          "retrievalAnswer": "comfortable"
+        },
+        {
+          "word": "striped",
+          "ipa": "/straɪpt/",
+          "arabicPronunciation": "سترايبد",
+          "arabicMeaning": "مقلم (بخطوط)",
+          "partOfSpeech": "adjective",
+          "naturalExample": "Adam chose a blue and white striped T-shirt.",
+          "exampleArabicHint": "آدم اختار تيشيرت مقلم أزرق وأبيض.",
+          "retrievalPrompt": "Having long lines of different colors: ______",
+          "retrievalAnswer": "striped"
+        },
+        {
+          "word": "traditional",
+          "ipa": "/trəˈdɪʃənl/",
+          "arabicPronunciation": "تراديشَنال",
+          "arabicMeaning": "تقليدي / تراثي",
+          "partOfSpeech": "adjective",
+          "naturalExample": "People in Upper Egypt wear traditional galabeyas in festivals.",
+          "exampleArabicHint": "الناس في صعيد مصر يرتدون الجلابية التراثية في الأعياد.",
+          "retrievalPrompt": "Opposite of modern, passed down from ancestors: ______",
+          "retrievalAnswer": "traditional"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Present Simple Tense & Adverbs of Frequency",
+        "discoveryQuestions": [
+          {
+            "prompt": "In \"She is always polite\", does \"always\" come before or after \"is\"?",
+            "clue": "Look at the verb \"is\".",
+            "answer": "After am/is/are (verb to be)."
+          },
+          {
+            "prompt": "How do we ask a question about clothing habits with \"Does\"?",
+            "clue": "Remember what happens to the -s on the main verb.",
+            "answer": "Does she wear cotton? (base verb after Does)."
+          }
+        ],
+        "egyptianArabicExplanation": "المضارع البسيط بيحكي عن عاداتنا اليومية: مع I / you / we / they الفعل ساده بدون إضافات، ومع he / she / it بنزود للفعل s أو es. وكلمات التكرار (always 100%, usually 80%, often 60%, sometimes 40%, never 0%) مكانها قبل أي فعل، ما عدا مع (am / is / are) بتيجي بعدهم!",
+        "officialRuleSummary": "Use Present Simple for habits and facts. Add -s/-es for 3rd person singular. Place frequency adverbs before main verbs, and after verb to be (am/is/are). Use Do/Does for questions.",
+        "formulaPattern": "Subject + always/usually/never + Verb(-s) | Subject + am/is/are + always/usually ...",
+        "examples": [
+          {
+            "en": "Youssef often wears his wool jacket in January.",
+            "ar": "يوسف غالباً يرتدي جاكته الصوفي في يناير.",
+            "spotlight": "often wears"
+          },
+          {
+            "en": "Cotton clothes are always cool in summer.",
+            "ar": "الملابس القطنية دائماً باردة/مريحة في الصيف.",
+            "spotlight": "are always"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Position with Action Verbs vs. Verb \"to be\"",
+          "formA": "He usually buys leather shoes.",
+          "useA": "Adverb BEFORE action verb (\"buys\").",
+          "formB": "Leather shoes are usually strong.",
+          "useB": "Adverb AFTER am/is/are (\"are\").",
+          "examClue": "Check whether the verb is \"am/is/are\" or an action verb before choosing word order!"
+        },
+        "commonMistake": {
+          "wrong": "My sister always is ready for school.",
+          "right": "My sister is always ready for school.",
+          "why": "Frequency adverbs go AFTER \"is\", not before it."
+        }
+      },
+      "listeningLab": {
+        "title": "Choosing Clothes for Today",
+        "phonicsFocus": "Consonant digraphs: sh /ʃ/ (shirt, shoes), ch /tʃ/ (checked, cheese), th /θ, ð/ (thin, leather)",
+        "phonicsExamples": [
+          "shirt /ʃɜːrt/",
+          "checked /tʃekt/",
+          "thin /θɪn/",
+          "leather /ˈleðər/"
+        ],
+        "audioScript": "Hi! I’m Nadia. On school days, I always wear my clean white cotton shirt and dark blue trousers. On weekends, I sometimes wear a striped sweater if it is windy. I never forget my sunglasses when we visit the beach!",
+        "targetWordsToSpot": [
+          "shirt",
+          "trousers",
+          "striped",
+          "sunglasses"
+        ],
+        "comprehensionQuestion": {
+          "id": "u3-list-1",
+          "tier": "easy",
+          "question": "What does Nadia NEVER forget at the beach?",
+          "options": [
+            "Her wool boots",
+            "Her sunglasses",
+            "Her umbrella",
+            "Her gold ring"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nadia says: \"I never forget my sunglasses when we visit the beach!\"",
+          "whyOthersWrong": "The other items were not part of her beach routine."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Describe your favorite outfit and tell how often you wear it.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What are your shoes made of?",
+            "sampleA": "My school shoes are made of soft black leather."
+          },
+          {
+            "q": "How often do you wear sunglasses?",
+            "sampleA": "I usually wear sunglasses on sunny days."
+          }
+        ],
+        "photoDescriptionStarter": "In the busy Egyptian souq, I can see colorful patterned scarves...",
+        "opinionStarter": "I prefer cotton clothes over nylon because..."
+      },
+      "readingDetective": {
+        "passageTitle": "Why Egyptian Galabeyas Are Smart",
+        "passageParagraphs": [
+          "Traditional Egyptian clothes are designed to match our sunny climate. Many people in rural towns wear long white cotton galabeyas with wide sleeves.",
+          "White reflects the hot sunlight, and loose cotton lets fresh air cool the body. Inside hidden pockets, people easily carry small items while working outdoors."
+        ],
+        "mainIdea": "Traditional Egyptian cotton clothing keeps people cool and comfortable in sunny weather.",
+        "contextWordClue": {
+          "word": "loose",
+          "contextSentence": "Loose cotton lets fresh air cool the body.",
+          "inferredMeaning": "Not tight; wide enough for air to move (واسع ومريح)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u3-read-1",
+            "tier": "medium",
+            "question": "Why are traditional galabeyas often white and loose?",
+            "options": [
+              "To look heavy in winter",
+              "To reflect sunlight and let air cool the body",
+              "To make running harder",
+              "Because leather is cheaper"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 2 clearly explains white reflects sunlight and loose cotton lets cool air flow.",
+            "whyOthersWrong": "They are made for heat relief, not winter warmth or heaviness."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Describe Your Favorite Outfit",
+        "taskGoalArabic": "اكتب فقرة من 4 جمل تصف ملابسك المفضلة وخامتها ومتى ترتديها.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "always",
+            "is",
+            "clean",
+            "uniform",
+            "My",
+            "."
+          ],
+          "correctSentence": "My uniform is always clean.",
+          "punctuationTip": "Put \"always\" right after \"is\", capitalize \"My\", and end with a full stop."
+        },
+        "modelParagraph": "I love wearing comfortable clothes on weekends. I usually wear a green cotton T-shirt and blue jeans. When it is cold, I sometimes put on my wool scarf and warm leather boots.",
+        "guidedStepsArabic": [
+          "1) اذكر الخامة واللون (cotton T-shirt).",
+          "2) استخدم ظرف تكرار (usually / sometimes).",
+          "3) أضف سبب اختيارك للملابس."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u3-p1",
+          "tier": "easy",
+          "question": "My father ______ drives carefully to work.",
+          "options": [
+            "always",
+            "is always",
+            "always are",
+            "do always"
+          ],
+          "correctIndex": 0,
+          "explanation": "\"always\" goes directly before the main verb \"drives\".",
+          "whyOthersWrong": "\"is\" cannot be doubled with \"drives\"."
+        },
+        {
+          "id": "u3-p2",
+          "tier": "medium",
+          "question": "Does Tarek ______ his wool scarf in summer?",
+          "options": [
+            "wears",
+            "wore",
+            "wearing",
+            "wear"
+          ],
+          "correctIndex": 3,
+          "explanation": "After \"Does\", the main verb returns to its base form (\"wear\").",
+          "whyOthersWrong": "Verbs after Does never keep -s, -ed, or -ing."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Clothes Detective Interview",
+        "scenarioArabic": "اسأل زميلك أو أحد أفراد أسرتك سؤالين بالإنجليزية عن ملابسه المفضلة.",
+        "starterFrames": [
+          "Do you usually wear...?",
+          "What is your favorite jacket made of?"
+        ]
+      }
+    },
+    {
+      "id": "u4",
+      "unitNumber": 4,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 2: Connecting Our World",
+      "themeTitle": "Connecting Our World",
+      "unitTitle": "Unit 4: Looking After Our World",
+      "arabicSubtitle": "الاعتناء بعالمنا — المضارع المستمر وحماية البيئة",
+      "photo": "/src/assets/images/arabic_g5_nile_river_1796089078385.jpg",
+      "photoCaption": "Traditional boats on the clean Nile River surrounded by lush green Egyptian banks.",
+      "realLifeStarter": {
+        "situationTitle": "Saturday Clean-Up at the Nile Bank",
+        "arabicSetup": "فريق المدرسة خرج في حملة تطوعية الآن لتنظيف شاطئ النيل وإعادة تدوير البلاستيك. انظر ماذا يفعلون في هذه اللحظة!",
+        "dialogue": [
+          {
+            "speaker": "Reporter",
+            "line": "What are you doing right now by the river?",
+            "arGloss": "بتعملوا إيه دلوقتي جنب النهر؟"
+          },
+          {
+            "speaker": "Mazen",
+            "line": "Look! My friends are collecting plastic bottles, and I am planting a young tree next to the path.",
+            "arGloss": "شوف! صحابي بيجمعوا زجاجات البلاستيك الآن، وأنا بأزرع شجرة صغيرة جنب الطريق."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "لماذا استخدم مازن والمراسل كلمة are + -ing و am + -ing؟ لأن الحدث يقع متى؟",
+        "highlightPhrases": [
+          "are you doing",
+          "right now",
+          "are collecting",
+          "am planting"
+        ],
+        "discoveryTakeaway": "لما تتكلم عن حاجة بتحصل قدام عينيك دلوقتي (now / look!) استخدم am/is/are + الفعل + ing."
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "recycle",
+          "ipa": "/ˌriːˈsaɪkl/",
+          "arabicPronunciation": "ريسايكل",
+          "arabicMeaning": "يعيد تدوير",
+          "partOfSpeech": "verb",
+          "naturalExample": "We recycle old paper and glass instead of throwing them away.",
+          "exampleArabicHint": "نعيد تدوير الورق والزجاج القديم بدلاً من رميه.",
+          "retrievalPrompt": "Turn old plastic or paper into new usable things: ______",
+          "retrievalAnswer": "recycle"
+        },
+        {
+          "word": "environment",
+          "ipa": "/ɪnˈvaɪrənmənt/",
+          "arabicPronunciation": "إنفايرونمِنت",
+          "arabicMeaning": "البيئة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Planting trees helps protect our local environment.",
+          "exampleArabicHint": "زراعة الأشجار تساعد في حماية بيئتنا المحلية.",
+          "retrievalPrompt": "The air, water, land, and nature around us: ______",
+          "retrievalAnswer": "environment"
+        },
+        {
+          "word": "pollution",
+          "ipa": "/pəˈluːʃn/",
+          "arabicPronunciation": "بولوشَن",
+          "arabicMeaning": "التلوث",
+          "partOfSpeech": "noun",
+          "naturalExample": "Too much smoke from old cars causes air pollution.",
+          "exampleArabicHint": "الدخان الكثير من السيارات القديمة يسبب تلوث الهواء.",
+          "retrievalPrompt": "Harmful smoke or trash that makes air and water dirty: ______",
+          "retrievalAnswer": "pollution"
+        },
+        {
+          "word": "volunteer",
+          "ipa": "/ˌvɒlənˈtɪər/",
+          "arabicPronunciation": "ڤولَنتير",
+          "arabicMeaning": "متطوع / يتطوع",
+          "partOfSpeech": "noun / verb",
+          "naturalExample": "Twenty students volunteered to clean the beach.",
+          "exampleArabicHint": "تطوع عشرون طالباً لتنظيف الشاطئ.",
+          "retrievalPrompt": "Someone who helps the community freely to do good: ______",
+          "retrievalAnswer": "volunteer"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Present Continuous Tense (Actions Happening Now)",
+        "discoveryQuestions": [
+          {
+            "prompt": "Which two helpers do you NEVER forget in Present Continuous?",
+            "clue": "Look at \"I am planting\" and \"are collecting\".",
+            "answer": "am / is / are BEFORE the -ing verb!"
+          },
+          {
+            "prompt": "What happens to the final \"e\" in \"recycle\" when we add -ing?",
+            "clue": "Check spelling.",
+            "answer": "Drop silent \"e\" → recycling."
+          }
+        ],
+        "egyptianArabicExplanation": "المضارع المستمر يعني حاجة شغالة دلوقتي حالا (now / at the moment / Look!). تركيبته لازم توأم: (am / is / are) + الفعل وفي آخره (ing). أوعى تنسى am/is/are قبل الفعل!",
+        "officialRuleSummary": "Present Continuous expresses actions happening at the moment of speaking: Subject + am/is/are + verb-ing. Time markers: now, right now, Look!, Listen!, at the moment.",
+        "formulaPattern": "I am / He-She-It is / We-You-They are + V-ing",
+        "examples": [
+          {
+            "en": "Listen! The birds are singing in the tree.",
+            "ar": "اسمع! الطيور تغرد في الشجرة الآن.",
+            "spotlight": "are singing"
+          },
+          {
+            "en": "Amira isn’t throwing plastic; she is sorting it.",
+            "ar": "أميرة لا ترمي البلاستيك؛ إنها تفرزه.",
+            "spotlight": "isn’t throwing / is sorting"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Present Simple (Habit) vs. Present Continuous (Right Now)",
+          "formA": "We clean the park every Friday.",
+          "useA": "Repeated habit (usually / every...).",
+          "formB": "We are cleaning the park right now.",
+          "useB": "Action happening at this exact second.",
+          "examClue": "See \"every day / usually\" → Present Simple. See \"now / Look! / Listen!\" → am/is/are + -ing."
+        },
+        "commonMistake": {
+          "wrong": "They recycling plastic bottles now.",
+          "right": "They are recycling plastic bottles now.",
+          "why": "Never drop \"are\" before an -ing verb in Present Continuous."
+        }
+      },
+      "listeningLab": {
+        "title": "Eco-Team Radio Report",
+        "phonicsFocus": "Silent letters: silent t (listen, castle), silent w (write, wrap), silent k (know, knee)",
+        "phonicsExamples": [
+          "listen /ˈlɪsn/",
+          "write /raɪt/",
+          "know /nəʊ/",
+          "climb /klaɪm/"
+        ],
+        "audioScript": "Look around our school garden today! Grade 5 students are working as an Eco-Team. Jana is watering the young olive trees, and Hady and Rami are putting blue recycling bins beside the library. Everyone is smiling because our school looks clean and green!",
+        "targetWordsToSpot": [
+          "olive trees",
+          "recycling bins",
+          "library",
+          "smiling"
+        ],
+        "comprehensionQuestion": {
+          "id": "u4-list-1",
+          "tier": "medium",
+          "question": "Where are Hady and Rami placing the recycling bins?",
+          "options": [
+            "Inside the bus",
+            "Beside the library",
+            "Near the river",
+            "On the roof"
+          ],
+          "correctIndex": 1,
+          "explanation": "The script states they are putting recycling bins \"beside the library\".",
+          "whyOthersWrong": "The bus, river, and roof are not mentioned."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Look out your window or at the Nile photo and say 2 things happening now.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What are you doing to reduce plastic?",
+            "sampleA": "I am using a refillable water bottle at school."
+          },
+          {
+            "q": "Why are trees important for cities?",
+            "sampleA": "Trees give us shade and clean oxygen to breathe."
+          }
+        ],
+        "photoDescriptionStarter": "In the Nile photo, sailboats are gliding quietly across...",
+        "opinionStarter": "Recycling plastic matters because..."
+      },
+      "readingDetective": {
+        "passageTitle": "Saving Sea Turtles on the Red Sea",
+        "passageParagraphs": [
+          "Green sea turtles swim near Egypt’s Red Sea coral reefs. Sometimes plastic bags float in the ocean and look just like jellyfish, which turtles eat by mistake.",
+          "Local divers and young volunteers are joining eco-tourism projects to remove plastic litter from beaches. When beaches stay clean, baby turtles can safely reach the sea."
+        ],
+        "mainIdea": "Cleaning beaches and reducing ocean plastic directly protects endangered Red Sea turtles.",
+        "contextWordClue": {
+          "word": "float",
+          "contextSentence": "Sometimes plastic bags float in the ocean like jellyfish.",
+          "inferredMeaning": "Stay on top of the water without sinking (يطفو)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u4-read-1",
+            "tier": "medium",
+            "question": "Why are plastic bags dangerous for sea turtles?",
+            "options": [
+              "They look like jellyfish so turtles swallow them",
+              "They freeze the ocean water",
+              "They scare away divers",
+              "They shine too brightly"
+            ],
+            "correctIndex": 0,
+            "explanation": "Paragraph 1 states turtles mistake floating plastic bags for jellyfish.",
+            "whyOthersWrong": "Water freezing, scaring divers, or brightness are not in the passage."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Design a 3-Line Eco-Campaign Poster",
+        "taskGoalArabic": "اكتب شعاراً و3 إرشادات قصيرة لحملة نظافة في مدرستك.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "cleaning",
+            "the",
+            "are",
+            "beaches",
+            "Volunteers",
+            "now",
+            "."
+          ],
+          "correctSentence": "Volunteers are cleaning the beaches now.",
+          "punctuationTip": "Keep \"are + cleaning\" together right after the plural subject."
+        },
+        "modelParagraph": "Keep Our School Green! 1. Put rubbish in the right bin. 2. Reuse plastic bottles or recycle them. 3. Turn off lights when leaving class!",
+        "guidedStepsArabic": [
+          "1) اختر عنواناً قصيراً حماسياً.",
+          "2) اكتب 3 خطوات عملية للطلاب.",
+          "3) تأكد من عدم وجود أخطاء إملائية."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u4-p1",
+          "tier": "easy",
+          "question": "Look! The teacher ______ a tree in the yard right now.",
+          "options": [
+            "plants",
+            "planted",
+            "is planting",
+            "planting"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"Look!\" and \"right now\" signal Present Continuous (\"is planting\").",
+          "whyOthersWrong": "\"plants\" is routine, \"planted\" is past, and \"planting\" lacks \"is\"."
+        },
+        {
+          "id": "u4-p2",
+          "tier": "challenge",
+          "question": "Which word has a SILENT letter?",
+          "options": [
+            "clean",
+            "listen",
+            "plastic",
+            "plant"
+          ],
+          "correctIndex": 1,
+          "explanation": "In \"listen\" /ˈlɪsn/, the letter \"t\" is silent.",
+          "whyOthersWrong": "Every letter in clean, plastic, and plant is pronounced."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Live Classroom Eco-Reporter",
+        "scenarioArabic": "صف في جملتين ما يفعله أفراد أسرتك الآن في المنزل بالضبط.",
+        "starterFrames": [
+          "Right now, my mom/dad is...",
+          "My brother/sister is..."
+        ]
+      }
+    },
+    {
+      "id": "u5",
+      "unitNumber": 5,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 2: Connecting Our World",
+      "themeTitle": "Connecting Our World",
+      "unitTitle": "Unit 5: Jobs We Do",
+      "arabicSubtitle": "الوظائف والأعمال — التعبير عن الحب والهوايات + verb-ing",
+      "photo": "/src/assets/images/arabic_g5_small_project_1796089078342.jpg",
+      "photoCaption": "Skilled craftspeople working carefully with wood and handmade tools in an Egyptian workshop.",
+      "realLifeStarter": {
+        "situationTitle": "Career Day at Primary 5",
+        "arabicSetup": "في يوم المهن بالمدرسة، كل طالب يختار الوظيفة التي يحبها ويحكي عن مهاراته المفضلة.",
+        "dialogue": [
+          {
+            "speaker": "Teacher",
+            "line": "Mariam, what job would you like in the future?",
+            "arGloss": "يا مريم، إيه الوظيفة اللي نفسك تشتغليها في المستقبل؟"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "I want to be a veterinarian because I love helping sick animals!",
+            "arGloss": "نفسي أكون طبيبة بيطرية لأني بحب مساعدة الحيوانات المريضة!"
+          },
+          {
+            "speaker": "Ziad",
+            "line": "And I enjoy designing bridges and fixing machines, so I want to be an engineer.",
+            "arGloss": "وأنا بستمتع بتصميم الكباري وتصليح الماكينات، فعشان كده نفسي أكون مهندس."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "ماذا جاء مباشرة بعد أفعال الشعور (love / enjoy / like)؟ هل هو فعل عادي أم فعل ينتهي بـ ing؟",
+        "highlightPhrases": [
+          "love helping",
+          "enjoy designing",
+          "like working"
+        ],
+        "discoveryTakeaway": "بعد أفعال التعبير عن الحب والاستمتاع (love / like / enjoy / hate) نستخدم الاسم أو الفعل مضافاً له (-ing)!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "veterinarian",
+          "ipa": "/ˌvetərɪˈneəriən/",
+          "arabicPronunciation": "ڤيتيريناريان (اختصارها vet)",
+          "arabicMeaning": "طبيب بيطري",
+          "partOfSpeech": "noun",
+          "naturalExample": "The veterinarian checked the farmer’s sheep carefully.",
+          "exampleArabicHint": "فحص الطبيب البيطري أغنام الفلاح بعناية.",
+          "retrievalPrompt": "A doctor who treats sick pets and farm animals: ______",
+          "retrievalAnswer": "veterinarian"
+        },
+        {
+          "word": "tour guide",
+          "ipa": "/ˈtʊə ɡaɪd/",
+          "arabicPronunciation": "تور جايد",
+          "arabicMeaning": "مرشد سياحي",
+          "partOfSpeech": "noun",
+          "naturalExample": "A good tour guide speaks clearly and knows Egyptian history.",
+          "exampleArabicHint": "المرشد السياحي الجيد يتحدث بوضوح ويعرف تاريخ مصر.",
+          "retrievalPrompt": "Someone who shows visitors around museums and monuments: ______",
+          "retrievalAnswer": "tour guide"
+        },
+        {
+          "word": "scribe",
+          "ipa": "/skraɪb/",
+          "arabicPronunciation": "سكرايب",
+          "arabicMeaning": "كاتب في مصر القديمة",
+          "partOfSpeech": "noun",
+          "naturalExample": "In ancient Egypt, a scribe kept careful records of crops.",
+          "exampleArabicHint": "في مصر القديمة، كان الكاتب يسجل المحاصيل بدقة.",
+          "retrievalPrompt": "An ancient Egyptian writer who recorded hieroglyphs on papyrus: ______",
+          "retrievalAnswer": "scribe"
+        },
+        {
+          "word": "librarian",
+          "ipa": "/laɪˈbreəriən/",
+          "arabicPronunciation": "لايبريريان",
+          "arabicMeaning": "أمين مكتبة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Ask the librarian to help you find books about nature.",
+          "exampleArabicHint": "اسأل أمين المكتبة ليساعدك في إيجاد كتب عن الطبيعة.",
+          "retrievalPrompt": "The person who organizes books and helps readers in a library: ______",
+          "retrievalAnswer": "librarian"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Expressing Preferences (like / love / enjoy / hate + verb-ing) & Job Routines",
+        "discoveryQuestions": [
+          {
+            "prompt": "Compare \"I like read\" vs \"I like reading\". Which sounds natural in Connect 5?",
+            "clue": "Gerund rule.",
+            "answer": "I like reading (verb + ing)."
+          },
+          {
+            "prompt": "How do we describe what a tour guide does every day?",
+            "clue": "Think Present Simple 3rd person.",
+            "answer": "A tour guide helps tourists and explains history (verb + s)."
+          }
+        ],
+        "egyptianArabicExplanation": "عشان تقول بتحب تعمل إيه أو بتكره تعمل إيه، استخدم: (like / love / enjoy / hate) وبعدهم على طول الفعل + ing! زي (I enjoy drawing). ولما تحكي عن وظيفة أي شخص مفرد، افتكر تزوّد s للفعل في المضارع البسيط.",
+        "officialRuleSummary": "Verbs of preference (like, love, enjoy, prefer, hate) are followed by a gerund (verb + -ing) or noun. Use Present Simple (+s/-es) to describe daily job duties.",
+        "formulaPattern": "Subject + love / like / enjoy / hate + V-ing",
+        "examples": [
+          {
+            "en": "My cousin enjoys taking photos of ancient temples.",
+            "ar": "ابن عمي يستمتع بالتقاط صور المعابد القديمة.",
+            "spotlight": "enjoys taking"
+          },
+          {
+            "en": "I hate waking up late on school days.",
+            "ar": "أكره الاستيقاظ متأخراً في أيام الدراسة.",
+            "spotlight": "hate waking"
+          }
+        ],
+        "differenceCheck": {
+          "title": "\"want to + verb\" vs. \"love / enjoy + verb-ing\"",
+          "formA": "I want to be a doctor.",
+          "useA": "After \"want\", use \"to + base verb\".",
+          "formB": "I love helping people.",
+          "useB": "After \"enjoy / love / like\", use \"verb + ing\".",
+          "examClue": "Look closely at the word right before the blank: \"want to\" → base verb; \"enjoy/love\" → -ing!"
+        },
+        "commonMistake": {
+          "wrong": "Sama enjoys to read science stories.",
+          "right": "Sama enjoys reading science stories.",
+          "why": "The verb \"enjoy\" always takes verb-ing (never \"to + verb\")."
+        }
+      },
+      "listeningLab": {
+        "title": "Jobs in Ancient & Modern Egypt",
+        "phonicsFocus": "Word stress in multi-syllable job nouns: en-gi-NEER, li-BRAR-i-an, vet-er-i-NAR-i-an",
+        "phonicsExamples": [
+          "en-gi-NEER",
+          "li-BRAR-i-an",
+          "scien-TIST",
+          "MECH-an-ic"
+        ],
+        "audioScript": "In ancient Egypt, almost everyone worked to build a strong civilization! Farmers grew wheat near the Nile, craftspeople made golden jewelry and wooden furniture, and scribes wrote down numbers and stories. Today, we still need builders, teachers, librarians, and engineers!",
+        "targetWordsToSpot": [
+          "farmers",
+          "craftspeople",
+          "scribes",
+          "engineers"
+        ],
+        "comprehensionQuestion": {
+          "id": "u5-list-1",
+          "tier": "easy",
+          "question": "What did craftspeople make in ancient Egypt according to the audio?",
+          "options": [
+            "Modern airplanes",
+            "Golden jewelry and wooden furniture",
+            "Plastic toys",
+            "Computer screens"
+          ],
+          "correctIndex": 1,
+          "explanation": "The speaker says: \"craftspeople made golden jewelry and wooden furniture\".",
+          "whyOthersWrong": "The other items are modern inventions not mentioned for ancient Egypt."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Tell your partner 1 job you want in the future and 2 activities you enjoy doing.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What does an accountant do?",
+            "sampleA": "An accountant works with numbers and checks money carefully."
+          },
+          {
+            "q": "Do you enjoy working in a team?",
+            "sampleA": "Yes, I love working in a team because we share clever ideas."
+          }
+        ],
+        "photoDescriptionStarter": "In the workshop photo, the craftsman is carefully shaping...",
+        "opinionStarter": "Every job in our community is valuable because..."
+      },
+      "readingDetective": {
+        "passageTitle": "All Hands Build the Neighborhood",
+        "passageParagraphs": [
+          "In our town, every worker helps someone else succeed. Early at dawn, the baker prepares warm bread for families, while the mechanic checks school buses so children travel safely.",
+          "At school, the librarian recommends exciting books, and nurses look after anyone who gets a scrape. When every person does their job honestly, the whole community stays happy."
+        ],
+        "mainIdea": "Every profession in a community depends on and supports the others.",
+        "contextWordClue": {
+          "word": "recommends",
+          "contextSentence": "At school, the librarian recommends exciting books.",
+          "inferredMeaning": "Suggests something good for someone to try (يرشح / يقترح)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u5-read-1",
+            "tier": "medium",
+            "question": "Who makes sure the school buses run safely?",
+            "options": [
+              "The baker",
+              "The scribe",
+              "The mechanic",
+              "The tour guide"
+            ],
+            "correctIndex": 2,
+            "explanation": "Paragraph 1 explains: \"the mechanic checks school buses so children travel safely.\"",
+            "whyOthersWrong": "The baker makes bread; scribes and tour guides have different jobs."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write Your Dream Job Profile",
+        "taskGoalArabic": "اكتب فقرة قصيرة عن وظيفة أحلامك وما تستمتع بفعله فيها.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "enjoys",
+            "making",
+            "furniture",
+            "wooden",
+            "He",
+            "."
+          ],
+          "correctSentence": "He enjoys making wooden furniture.",
+          "punctuationTip": "Check subject-verb agreement (\"He enjoys\") and gerund (\"making\")."
+        },
+        "modelParagraph": "When I grow up, I want to be a tour guide in Luxor. I love learning about ancient temples, and I enjoy speaking English with visitors from different countries. A tour guide helps tourists discover Egypt’s great history.",
+        "guidedStepsArabic": [
+          "1) سمِّ الوظيفة بـ I want to be...",
+          "2) أضف جملة بـ I love/enjoy + -ing.",
+          "3) اشرح كيف تفيد المجتمع."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u5-p1",
+          "tier": "easy",
+          "question": "Farida enjoys ______ pictures of desert animals.",
+          "options": [
+            "paint",
+            "to paint",
+            "painting",
+            "painted"
+          ],
+          "correctIndex": 2,
+          "explanation": "After \"enjoys\", always use verb + ing (\"painting\").",
+          "whyOthersWrong": "\"enjoy\" never takes the base verb, to-infinitive, or past form."
+        },
+        {
+          "id": "u5-p2",
+          "tier": "medium",
+          "question": "A ______ helps visitors learn stories inside a museum.",
+          "options": [
+            "mechanic",
+            "tour guide",
+            "farmer",
+            "dentist"
+          ],
+          "correctIndex": 1,
+          "explanation": "A tour guide guides tourists and explains museum history.",
+          "whyOthersWrong": "Mechanics repair vehicles, farmers grow crops, and dentists treat teeth."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Thank-You Note to a Community Helper",
+        "scenarioArabic": "اكتب رسالة شكر من 3 جمل لعامل أو معلم في مدرستك.",
+        "starterFrames": [
+          "Thank you for helping us...",
+          "Your job is important because..."
+        ]
+      }
+    },
+    {
+      "id": "u6",
+      "unitNumber": 6,
+      "term": "term1",
+      "termLabel": "Term 1 · Theme 2: Connecting Our World",
+      "themeTitle": "Connecting Our World",
+      "unitTitle": "Unit 6: What’s the Weather Like?",
+      "arabicSubtitle": "كيف يبدو الطقس؟ — الماضي البسيط والنصيحة بـ should",
+      "photo": "/src/assets/images/arabic_g5_door_mystery_1796089078216.jpg",
+      "photoCaption": "Preparing safely indoors as windy weather blows outside in Cairo.",
+      "realLifeStarter": {
+        "situationTitle": "A Sudden Sandstorm Yesterday!",
+        "arabicSetup": "أمس هبّت عاصفة ترابية مفاجئة وقت عودة الطلاب، وحكى آدم لصديقه ماذا فعل وكيف نحمي أنفسنا.",
+        "dialogue": [
+          {
+            "speaker": "Ramy",
+            "line": "What was the weather like yesterday afternoon?",
+            "arGloss": "الطقس كان عامل إزاي إمبارح العصر؟"
+          },
+          {
+            "speaker": "Adam",
+            "line": "It was very windy! A sandstorm started at three o’clock, so we closed all windows and stayed indoors.",
+            "arGloss": "كان فيه هواء شديد جداً! عاصفة ترابية بدأت الساعة 3، فقفلنا كل الشبابيك وقعدنا جوه."
+          },
+          {
+            "speaker": "Ramy",
+            "line": "Good idea! We should wear masks and shouldn’t walk outside during a sandstorm.",
+            "arGloss": "فكرة ممتازة! لازم نلبس كمامات وما نمشيش بره وقت العاصفة."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "لاحظ زمن القصة أمس (was, started, closed, stayed) ثم قارنه بنصيحة الحماية (should / shouldn’t).",
+        "highlightPhrases": [
+          "was very windy",
+          "started",
+          "closed",
+          "should wear",
+          "shouldn’t walk"
+        ],
+        "discoveryTakeaway": "نحكي عن حدث انتهى في الماضي بالماضي البسيط (-ed أو شاذ مثل was)، ونقدم نصيحة الأمان بـ should / shouldn’t + المصدر!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "sandstorm",
+          "ipa": "/ˈsændstɔːrm/",
+          "arabicPronunciation": "ساند ستورم",
+          "arabicMeaning": "عاصفة رملية / ترابية",
+          "partOfSpeech": "noun",
+          "naturalExample": "Close the balcony doors when a sandstorm arrives.",
+          "exampleArabicHint": "أغلق أبواب الشرفة عندما تصل عاصفة رملية.",
+          "retrievalPrompt": "Strong wind carrying desert dust and sand through the air: ______",
+          "retrievalAnswer": "sandstorm"
+        },
+        {
+          "word": "climate",
+          "ipa": "/ˈklaɪmət/",
+          "arabicPronunciation": "كلايمَت",
+          "arabicMeaning": "المناخ (حالة الجو المعتادة)",
+          "partOfSpeech": "noun",
+          "naturalExample": "Egypt has a warm, dry climate in most months.",
+          "exampleArabicHint": "تتمتع مصر بمناخ دافئ وجاف في معظم الشهور.",
+          "retrievalPrompt": "The usual weather pattern of a place over a long time: ______",
+          "retrievalAnswer": "climate"
+        },
+        {
+          "word": "flood",
+          "ipa": "/flʌd/",
+          "arabicPronunciation": "فلاد",
+          "arabicMeaning": "فيضان",
+          "partOfSpeech": "noun",
+          "naturalExample": "Heavy winter rain can cause a flood on low streets.",
+          "exampleArabicHint": "المطر الشتوي الغزير قد يسبب فيضاناً في الشوارع المنخفضة.",
+          "retrievalPrompt": "Too much water covering dry streets or land: ______",
+          "retrievalAnswer": "flood"
+        },
+        {
+          "word": "temperature",
+          "ipa": "/ˈtemprətʃər/",
+          "arabicPronunciation": "تيمبراتشر",
+          "arabicMeaning": "درجة الحرارة",
+          "partOfSpeech": "noun",
+          "naturalExample": "The temperature in Aswan reached 38 degrees today.",
+          "exampleArabicHint": "وصلت درجة الحرارة في أسوان إلى 38 درجة اليوم.",
+          "retrievalPrompt": "How hot or cold the air is measured in degrees: ______",
+          "retrievalAnswer": "temperature"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Past Simple (Affirmative) & Should / Shouldn’t for Safety",
+        "discoveryQuestions": [
+          {
+            "prompt": "How do regular verbs like \"start\" and \"stay\" change for yesterday?",
+            "clue": "Add two letters.",
+            "answer": "Add -ed (started, stayed)."
+          },
+          {
+            "prompt": "Does the verb after \"should\" take -s or -ing?",
+            "clue": "Look at \"should wear\".",
+            "answer": "Never! Always use the base verb after should / shouldn’t."
+          }
+        ],
+        "egyptianArabicExplanation": "الماضي البسيط يعني حاجة حصلت وخلصت (yesterday, last week). الفعل العادي بنزود له ed أو d (closed / stayed)، وفي أفعال شاذة نحفظها زي (is → was, go → went). وللنصيحة: should معناها (ينبغي أن) و shouldn’t (لا ينبغي أن) وبيجي بعدهم الفعل ساده!",
+        "officialRuleSummary": "Past Simple affirmative uses V2 (regular -ed/-d or irregular verbs like was/were/went). Use should / shouldn’t + base verb to give safety advice.",
+        "formulaPattern": "Subject + V-ed / V2 (yesterday) | Subject + should / shouldn’t + base verb",
+        "examples": [
+          {
+            "en": "Last week, it rained heavily in Alexandria.",
+            "ar": "الأسبوع الماضي، أمطرت بغزارة في الإسكندرية.",
+            "spotlight": "rained"
+          },
+          {
+            "en": "You should stay in the shade during extreme heat.",
+            "ar": "ينبغي أن تبقى في الظل أثناء الحر الشديد.",
+            "spotlight": "should stay"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Weather (Today/Short Term) vs. Climate (Long Term)",
+          "formA": "What is the weather like today? It’s sunny.",
+          "useA": "Daily temperature, wind, or rain right now.",
+          "formB": "Egypt has a sunny climate.",
+          "useB": "General pattern of a country over many years.",
+          "examClue": "Mention of \"today / yesterday\" → weather; mention of \"always / all year / region\" → climate."
+        },
+        "commonMistake": {
+          "wrong": "We should to drink water in summer.",
+          "right": "We should drink water in summer.",
+          "why": "Modal verbs like \"should\" are followed directly by the base verb WITHOUT \"to\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Egypt Weather Forecast",
+        "phonicsFocus": "Question intonation in \"What’s the weather like...?\" (falling tone on Wh-questions) & linking",
+        "phonicsExamples": [
+          "What’s the weather like?",
+          "cool and breezy",
+          "stay indoors",
+          "warm and sunny"
+        ],
+        "audioScript": "Good evening! Here is tomorrow’s weather forecast for Egypt. In Alexandria, it will be cool and windy, so you should take a light jacket. In Cairo, the sky will be clear and sunny at 26 degrees. In Aswan, it will be very hot—remember you shouldn’t stay in direct sun at noon!",
+        "targetWordsToSpot": [
+          "Alexandria",
+          "jacket",
+          "Cairo",
+          "Aswan"
+        ],
+        "comprehensionQuestion": {
+          "id": "u6-list-1",
+          "tier": "medium",
+          "question": "What advice does the forecast give for people in Aswan?",
+          "options": [
+            "Wear heavy boots",
+            "Carry an umbrella",
+            "Don’t stay in direct sun at noon",
+            "Turn on heaters"
+          ],
+          "correctIndex": 2,
+          "explanation": "The speaker warns listeners in Aswan: \"you shouldn’t stay in direct sun at noon!\"",
+          "whyOthersWrong": "The forecast advises a jacket for Alexandria, not Aswan."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Act as a TV weather presenter giving safety advice for one Egyptian city.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What was the weather like last Friday?",
+            "sampleA": "It was warm and sunny, so we played outdoors."
+          },
+          {
+            "q": "What should we do in extreme heat?",
+            "sampleA": "We should drink lots of water and wear light clothes."
+          }
+        ],
+        "photoDescriptionStarter": "When the weather turns windy outside, it is safe to stay...",
+        "opinionStarter": "My favorite season in Egypt is spring because..."
+      },
+      "readingDetective": {
+        "passageTitle": "Staying Safe When Nature Gets Extreme",
+        "passageParagraphs": [
+          "In Egypt, we enjoy sunshine most of the year, yet extreme weather still visits sometimes. Heat waves happen when temperatures rise much higher than normal for several days.",
+          "During a heat wave, families should drink cool water often, wear hats outdoors, and check on elderly neighbors. Planning ahead turns difficult weather into a safe day for everyone."
+        ],
+        "mainIdea": "Simple safety steps protect our health and neighbors during heat waves and storms.",
+        "contextWordClue": {
+          "word": "elderly",
+          "contextSentence": "Families should check on elderly neighbors.",
+          "inferredMeaning": "Older people / grandmothers and grandfathers (كبار السن)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u6-read-1",
+            "tier": "medium",
+            "question": "Who should families check on during a heat wave?",
+            "options": [
+              "Tourists only",
+              "Elderly neighbors",
+              "Bus drivers",
+              "Librarians"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 2 explicitly recommends checking on elderly neighbors.",
+            "whyOthersWrong": "The passage focuses on helping elderly neighbors."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a 4-Line Weather Safety Note",
+        "taskGoalArabic": "اكتب تقريراً قصيراً عن طقس الأمس وما يجب أن نفعله.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "shouldn’t",
+            "You",
+            "a",
+            "storm",
+            "go",
+            "outside",
+            "in",
+            "."
+          ],
+          "correctSentence": "You shouldn’t go outside in a storm.",
+          "punctuationTip": "Notice the apostrophe in \"shouldn’t\" and base verb \"go\"."
+        },
+        "modelParagraph": "Yesterday in Giza, it was hot and dusty. The wind blew strongly in the afternoon. During dusty weather, we should close the windows and shouldn’t play outdoors without masks.",
+        "guidedStepsArabic": [
+          "1) صف طقس الأمس بالماضي (was...).",
+          "2) استخدم نصيحة بـ should.",
+          "3) أضف تحذيراً بـ shouldn’t."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u6-p1",
+          "tier": "easy",
+          "question": "Yesterday, our class ______ a museum trip despite the wind.",
+          "options": [
+            "enjoy",
+            "enjoying",
+            "enjoyed",
+            "enjoys"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"Yesterday\" signals Past Simple (\"enjoyed\").",
+          "whyOthersWrong": "The other choices are present or -ing forms."
+        },
+        {
+          "id": "u6-p2",
+          "tier": "challenge",
+          "question": "In a flood, people ______ drive fast through deep water.",
+          "options": [
+            "should",
+            "shouldn’t",
+            "were",
+            "are"
+          ],
+          "correctIndex": 1,
+          "explanation": "Driving fast in deep floodwater is dangerous, so safety advice uses \"shouldn’t\".",
+          "whyOthersWrong": "\"should\" gives the opposite unsafe advice."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "2-Day Weather Diary",
+        "scenarioArabic": "اكتب جملتين: واحدة عن طقس أمس، وواحدة بنصيحة لطالب ذاهب للمدرسة.",
+        "starterFrames": [
+          "Yesterday, the weather was...",
+          "Today you should..."
+        ]
+      }
+    },
+    {
+      "id": "u7",
+      "unitNumber": 7,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 3: My Society",
+      "themeTitle": "My Society",
+      "unitTitle": "Unit 7: Homes in Egypt",
+      "arabicSubtitle": "المنازل في مصر — وصف الأماكن وبادئة النفي un-",
+      "photo": "/src/assets/images/english_g5_egypt_homes_1796090711590.jpg",
+      "photoCaption": "Colorful traditional Egyptian mud-brick home overlooking palm trees and the Nile.",
+      "realLifeStarter": {
+        "situationTitle": "A Tour of Uncle Tareq’s Nubian House",
+        "arabicSetup": "سافرنا في زيارة لمنزل تقليدي ملون ومميز على النيل، وأعطتنا العائلة جولة في الغرف الرائعة!",
+        "dialogue": [
+          {
+            "speaker": "Farida",
+            "line": "Wow, this Nubian home is amazing! Is there a courtyard in the middle?",
+            "arGloss": "واو، البيت النوبي ده مدهش! هل فيه فناء في المنتصف؟"
+          },
+          {
+            "speaker": "Tareq",
+            "line": "Yes, there is! Next to the courtyard, there are wooden benches, and colorful paintings are on the front wall. People feel unhappy if they leave here!",
+            "arGloss": "أيوه! جنب الفناء في مقاعد خشب، ولوحات ملونة على الحائط الأمامي. الناس بتشعر بالحزن لو سابوا المكان!"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "إيه الفرق بين \"happy\" و \"unhappy\"؟ وإزاي وصفنا أماكن الأثاث باستخدام \"next to\" و \"in the middle\"؟",
+        "highlightPhrases": [
+          "There is",
+          "there are",
+          "in the middle",
+          "next to",
+          "unhappy"
+        ],
+        "discoveryTakeaway": "البادئة un- في أول الصفة تقلب معناها للعكس تماماً (happy → unhappy, usual → unusual). ونصف مكان الغرف بـ There is/are + حروف المكان!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "mud bricks",
+          "ipa": "/mʌd brɪks/",
+          "arabicPronunciation": "ماد بريكس",
+          "arabicMeaning": "طوب لبن (من الطين)",
+          "partOfSpeech": "noun (plural)",
+          "naturalExample": "Ancient Egyptians built strong cool walls using mud bricks.",
+          "exampleArabicHint": "بنى المصريون القدماء جدراناً قوية وباردة بالطوب اللبن.",
+          "retrievalPrompt": "Blocks made from Nile mud and straw dried in the sun: ______",
+          "retrievalAnswer": "mud bricks"
+        },
+        {
+          "word": "unusual",
+          "ipa": "/ʌnˈjuːʒuəl/",
+          "arabicPronunciation": "أن يوجوال",
+          "arabicMeaning": "غير معتاد / فريد من نوعه",
+          "partOfSpeech": "adjective",
+          "naturalExample": "Living on a floating houseboat is an unusual experience.",
+          "exampleArabicHint": "العيش في عوامة نيلية تجربة غير معتادة.",
+          "retrievalPrompt": "Antonym of \"usual\" made by adding the prefix un-: ______",
+          "retrievalAnswer": "unusual"
+        },
+        {
+          "word": "roof",
+          "ipa": "/ruːf/",
+          "arabicPronunciation": "روف",
+          "arabicMeaning": "سطح المنزل",
+          "partOfSpeech": "noun",
+          "naturalExample": "In rural Egypt, flat roofs help keep houses cool at night.",
+          "exampleArabicHint": "في ريف مصر، الأسطح المستوية تساعد في تبريد البيوت ليلاً.",
+          "retrievalPrompt": "The top covering of a house or building: ______",
+          "retrievalAnswer": "roof"
+        },
+        {
+          "word": "armchair",
+          "ipa": "/ˈɑːrmtʃeər/",
+          "arabicPronunciation": "آرم تشير",
+          "arabicMeaning": "كرسي بمساند",
+          "partOfSpeech": "noun",
+          "naturalExample": "Grandpa sits in a comfortable armchair beside the window.",
+          "exampleArabicHint": "يجلس جدي في كرسي بمساند مريح بجانب النافذة.",
+          "retrievalPrompt": "A soft single chair with side rests for your arms: ______",
+          "retrievalAnswer": "armchair"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Prefix un- (Opposites) & Prepositions of Place / There is-are",
+        "discoveryQuestions": [
+          {
+            "prompt": "Make opposites of \"fair\", \"safe\", and \"comfortable\".",
+            "clue": "Add two letters at the start.",
+            "answer": "unfair, unsafe, uncomfortable."
+          },
+          {
+            "prompt": "When do we pick \"There is\" vs \"There are\"?",
+            "clue": "Singular vs plural.",
+            "answer": "There is + singular/uncountable; There are + plural."
+          }
+        ],
+        "egyptianArabicExplanation": "في الإنجليزي تقدر تصنع عكس كلمات كتير في ثانية بإنك تحط (un-) في أول الكلمة: happy سعيد ← unhappy حزين، usual معتاد ← unusual غير معتاد! ولو بتوصف أوضتك: للمفرد قول There is (موجود)، وللجمع قول There are، واستخدم on the right / on the left / next to / in the middle.",
+        "officialRuleSummary": "Add the prefix \"un-\" to adjectives to form opposites (unhappy, unfair, unusual, uncomfortable, safe→unsafe). Describe homes using There is / There are + spatial prepositions.",
+        "formulaPattern": "un- + adjective = opposite | There is + singular / There are + plural",
+        "examples": [
+          {
+            "en": "A big blue rug is in the middle of the living room.",
+            "ar": "توجد سجادة زرقاء كبيرة في منتصف غرفة المعيشة.",
+            "spotlight": "in the middle of"
+          },
+          {
+            "en": "That broken wooden chair looks unsafe.",
+            "ar": "ذلك الكرسي الخشبي المكسور يبدو غير آمن.",
+            "spotlight": "unsafe (un-)"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Compound Nouns vs. Prepositional Phrases",
+          "formA": "houseboat / armchair",
+          "useA": "Two nouns joined as ONE object (stress on the first word).",
+          "formB": "on the right / next to",
+          "useB": "Words showing location inside a room.",
+          "examClue": "Check for \"the\" after \"in middle\" → always \"in the middle of\"."
+        },
+        "commonMistake": {
+          "wrong": "There is two cushions on the couch.",
+          "right": "There are two cushions on the couch.",
+          "why": "\"two cushions\" is plural, so we must use \"There are\"."
+        }
+      },
+      "listeningLab": {
+        "title": "My Eco-Friendly Apartment",
+        "phonicsFocus": "Compound noun stress (first part stressed): HOUSE-boat, ARM-chair, BOOK-case, BED-room",
+        "phonicsExamples": [
+          "HOUSEboat",
+          "ARMchair",
+          "BEDroom",
+          "MUD-brick"
+        ],
+        "audioScript": "Welcome to my room! On the right, there is a wooden desk with my study lamp. On the left, there is a soft bed with two pillows. In the middle of the floor, we placed a colorful handmade rug. Nothing feels uncomfortable here!",
+        "targetWordsToSpot": [
+          "on the right",
+          "study lamp",
+          "in the middle",
+          "uncomfortable"
+        ],
+        "comprehensionQuestion": {
+          "id": "u7-list-1",
+          "tier": "easy",
+          "question": "Where is the colorful handmade rug?",
+          "options": [
+            "On the right wall",
+            "On the roof",
+            "In the middle of the floor",
+            "Under the desk"
+          ],
+          "correctIndex": 2,
+          "explanation": "The speaker says: \"In the middle of the floor, we placed a colorful handmade rug.\"",
+          "whyOthersWrong": "The lamp is on the right desk; the roof is not mentioned."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Describe your bedroom layout using \"on the right\", \"on the left\", and \"next to\".",
+        "questionAndAnswerPairs": [
+          {
+            "q": "Why did ancient Egyptians use mud bricks?",
+            "sampleA": "Because mud bricks kept homes cool inside during hot days."
+          },
+          {
+            "q": "What kind of unusual house do you like?",
+            "sampleA": "I like a houseboat on the Nile because of the peaceful view."
+          }
+        ],
+        "photoDescriptionStarter": "In the Nubian house photo, the courtyard sits in the middle and bright blue art decorates...",
+        "opinionStarter": "I think a home feels welcoming when..."
+      },
+      "readingDetective": {
+        "passageTitle": "Smart Homes of Ancient Egypt",
+        "passageParagraphs": [
+          "Thousands of years ago, families in ancient Egypt built clever homes along the Nile. They used mud from the river mixed with straw to form mud bricks, which stayed remarkably cool under the bright sun.",
+          "Many houses had flat roofs where families cooked, cooled down, and slept under the stars on warm summer nights. Inside, reed mats covered the floors and kept dust away."
+        ],
+        "mainIdea": "Ancient Egyptian homes used local Nile materials and flat roofs cleverly suited to the climate.",
+        "contextWordClue": {
+          "word": "remarkably",
+          "contextSentence": "Mud bricks stayed remarkably cool under the bright sun.",
+          "inferredMeaning": "Noticeably / surprisingly well (بشكل ملحوظ ومدهش)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u7-read-1",
+            "tier": "medium",
+            "question": "What did ancient Egyptians mix with mud to make bricks?",
+            "options": [
+              "Glass",
+              "Straw",
+              "Metal",
+              "Cotton"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 1 states: \"They used mud from the river mixed with straw\".",
+            "whyOthersWrong": "Glass, metal, and cotton are not listed as brick materials."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Describe Your Ideal or Unusual Home",
+        "taskGoalArabic": "اكتب 4 جمل تصف فيها منزلاً مثالياً أو غير تقليدي مستخدماً There is/are وحروف المكان.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "armchair",
+            "a",
+            "next",
+            "There",
+            "is",
+            "window",
+            "the",
+            "to",
+            "."
+          ],
+          "correctSentence": "There is an armchair next to the window.",
+          "punctuationTip": "Remember \"an\" before vowel-sound noun \"armchair\"!"
+        },
+        "modelParagraph": "My dream house is a bright houseboat on the Nile. On the left, there is a small balcony with mint pots. Inside, there are two large windows and a cozy rug in the middle of the room. It is peaceful and never feels crowded!",
+        "guidedStepsArabic": [
+          "1) اختر نوع البيت.",
+          "2) استخدم on the left / in the middle.",
+          "3) أضف جملة بها صفة مضادة بـ un-."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u7-p1",
+          "tier": "easy",
+          "question": "Sitting on a hard rock for hours is very ______.",
+          "options": [
+            "comfortable",
+            "uncomfortable",
+            "comfortably",
+            "comfort"
+          ],
+          "correctIndex": 1,
+          "explanation": "A hard rock feels unpleasant, so we need the negative adjective \"uncomfortable\".",
+          "whyOthersWrong": "\"comfortable\" means the opposite; the others are adverb/noun forms."
+        },
+        {
+          "id": "u7-p2",
+          "tier": "medium",
+          "question": "In ancient villages, there ______ reed mats on the floor.",
+          "options": [
+            "is",
+            "was",
+            "were",
+            "has"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"reed mats\" is plural and the context is past (\"ancient villages\"), so \"were\" fits.",
+          "whyOthersWrong": "\"is\" and \"was\" are singular; \"has\" does not pair with \"there\"."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "30-Second Room Map",
+        "scenarioArabic": "ارسم غرفتك سريعاً واشرح مكان 3 أشياء فيها بالإنجليزية.",
+        "starterFrames": [
+          "Next to my bed, there is...",
+          "On the wall, there are..."
+        ]
+      }
+    },
+    {
+      "id": "u8",
+      "unitNumber": 8,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 3: My Society",
+      "themeTitle": "My Society",
+      "unitTitle": "Unit 8: At the Doctor’s",
+      "arabicSubtitle": "عند الطبيب — الماضي البسيط في النفي والسؤال وأمراض شائعة",
+      "photo": "/src/assets/images/arabic_g5_students_team_1796089078208.jpg",
+      "photoCaption": "Caring friends checking on their classmate at school before visiting the nurse.",
+      "realLifeStarter": {
+        "situationTitle": "A Sudden Earache After Swimming",
+        "arabicSetup": "تامر لم يذهب إلى المدرسة أمس لأن أذنه أوجعته، فسأله الطبيب أسئلة مهمة ليعرف السبب.",
+        "dialogue": [
+          {
+            "speaker": "Doctor",
+            "line": "What’s the matter, Tamer? Did you go swimming yesterday?",
+            "arGloss": "مالك يا تامر؟ هل رحت السباحة إمبارح؟"
+          },
+          {
+            "speaker": "Tamer",
+            "line": "Yes, I did! I have an earache today, and I didn’t sleep well last night.",
+            "arGloss": "أيوه! عندي وجع في ودني النهارده، وما نمتش كويس إمبارح بالليل."
+          },
+          {
+            "speaker": "Doctor",
+            "line": "Take this medicine twice a day and drink warm water.",
+            "arGloss": "خد الدواء ده مرتين في اليوم واشرب مية دافية."
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "لاحظ سؤال الطبيب: \"Did you go...\" وإجابة تامر المنفية: \"I didn’t sleep...\". ليه الفعل \"go\" و \"sleep\" رجعوا لأصلهم؟",
+        "highlightPhrases": [
+          "Did you go",
+          "I didn’t sleep",
+          "have an earache",
+          "What’s the matter"
+        ],
+        "discoveryTakeaway": "في الماضي البسيط، كلمة Did في السؤال و didn’t في النفي بتسحب الماضي لنفسها وترجّع الفعل الأساسي للمصدر فوراً!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "headache",
+          "ipa": "/ˈhedeɪk/",
+          "arabicPronunciation": "هيديك",
+          "arabicMeaning": "صداع (ألم بالرأس)",
+          "partOfSpeech": "noun",
+          "naturalExample": "He has a headache because he looked at screens too long.",
+          "exampleArabicHint": "عنده صداع لأنه نظر للشاشات وقتاً طويلاً.",
+          "retrievalPrompt": "Pain inside your head: ______",
+          "retrievalAnswer": "headache"
+        },
+        {
+          "word": "stomachache",
+          "ipa": "/ˈstʌməkeɪk/",
+          "arabicPronunciation": "ستامَكيك",
+          "arabicMeaning": "ألم بالمعدة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Don’t eat unwashed fruit or you might get a stomachache.",
+          "exampleArabicHint": "لا تأكل فاكهة غير مغسولة وإلا قد تصاب بألم في المعدة.",
+          "retrievalPrompt": "Pain in your tummy or stomach: ______",
+          "retrievalAnswer": "stomachache"
+        },
+        {
+          "word": "pharmacy",
+          "ipa": "/ˈfɑːrməsi/",
+          "arabicPronunciation": "فارمَسي",
+          "arabicMeaning": "صيدلية",
+          "partOfSpeech": "noun",
+          "naturalExample": "Dad bought the cough medicine from the nearby pharmacy.",
+          "exampleArabicHint": "اشترى أبي دواء الكحة من الصيدلية القريبة.",
+          "retrievalPrompt": "The shop where we buy prescribed medicine: ______",
+          "retrievalAnswer": "pharmacy"
+        },
+        {
+          "word": "medicine",
+          "ipa": "/ˈmedɪsn/",
+          "arabicPronunciation": "ميديسِن",
+          "arabicMeaning": "دواء / علاج",
+          "partOfSpeech": "noun",
+          "naturalExample": "Remember to take your medicine after meals.",
+          "exampleArabicHint": "تذكر أن تأخذ دواءك بعد الوجبات.",
+          "retrievalPrompt": "Drops, syrup, or pills given by a doctor to help you get well: ______",
+          "retrievalAnswer": "medicine"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Past Simple Negative & Questions (didn’t / Did...?) + have/has Symptoms",
+        "discoveryQuestions": [
+          {
+            "prompt": "Turn \"He visited the dentist\" into a question.",
+            "clue": "Start with Did + base verb.",
+            "answer": "Did he visit the dentist?"
+          },
+          {
+            "prompt": "With \"he/she\", do we say \"She have a cough\" or \"She has a cough\"?",
+            "clue": "Check singular verb.",
+            "answer": "She has a cough."
+          }
+        ],
+        "egyptianArabicExplanation": "في زمن الماضي البسيط، لما تحب تنفي أو تسأل، استلف المساعد السحري (did)! بس افتكر القاعدة الذهبية: طالما (Did) أو (didn’t) دخلوا الجملة، الفعل يرجع ساده نظيف بدون ed ولا تصريف ثاني! وللوصف الصحي: I/They have + المرض، He/She has + المرض.",
+        "officialRuleSummary": "Past Simple Negative: Subject + didn’t + base verb. Questions: Did + subject + base verb? Health symptoms: have/has + a/an + illness (a cold, a fever, a toothache, an earache).",
+        "formulaPattern": "Did + Subject + V(base)? | Subject + didn’t + V(base) | She has a sore throat.",
+        "examples": [
+          {
+            "en": "Did Mona take her medicine this morning?",
+            "ar": "هل أخذت منى دواءها هذا الصباح؟",
+            "spotlight": "Did ... take"
+          },
+          {
+            "en": "We didn’t eat fast food last week.",
+            "ar": "لم نأكل وجبات سريعة الأسبوع الماضي.",
+            "spotlight": "didn’t eat"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Do/Does (Present) vs. Did (Past)",
+          "formA": "Do you feel better now?",
+          "useA": "Asking about right now / general habit.",
+          "formB": "Did you feel sick yesterday?",
+          "useB": "Asking about a finished time in the past.",
+          "examClue": "Spot \"yesterday / last night / ago\" → pick Did / didn’t + base verb!"
+        },
+        "commonMistake": {
+          "wrong": "Did you went to the pharmacy?",
+          "right": "Did you go to the pharmacy?",
+          "why": "Always use the base form \"go\" after \"Did\", never \"went\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Check-Up at the Clinic",
+        "phonicsFocus": "Emphatic word stress when expressing symptoms: \"I have a terrible HEAD-ache!\"",
+        "phonicsExamples": [
+          "HEAD-ache",
+          "TOOTH-ache",
+          "STOM-achache",
+          "sore THROAT"
+        ],
+        "audioScript": "Doctor: Hello Heba! Why didn’t you come to school today? Heba: I have a sore throat and a mild fever. Doctor: Did you drink cold water after football practice? Heba: Yes, I drank icy juice! Doctor: Drink warm honey tea and stay in bed today.",
+        "targetWordsToSpot": [
+          "sore throat",
+          "fever",
+          "icy juice",
+          "honey tea"
+        ],
+        "comprehensionQuestion": {
+          "id": "u8-list-1",
+          "tier": "easy",
+          "question": "What did the doctor advise Heba to drink?",
+          "options": [
+            "Icy soda",
+            "Warm honey tea",
+            "Cold milk",
+            "Coffee"
+          ],
+          "correctIndex": 1,
+          "explanation": "The doctor told her: \"Drink warm honey tea and stay in bed today.\"",
+          "whyOthersWrong": "Icy juice caused her throat pain; soda/coffee are unsuitable."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Doctor & Patient: Ask \"What’s the matter?\" and give 2 clear pieces of health advice.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What’s the matter with Ali?",
+            "sampleA": "He has a toothache because he didn’t brush his teeth."
+          },
+          {
+            "q": "Did you sleep enough last night?",
+            "sampleA": "No, I didn’t! I went to bed late."
+          }
+        ],
+        "photoDescriptionStarter": "Friends are asking politely if their classmate feels...",
+        "opinionStarter": "Brushing teeth twice a day helps us avoid..."
+      },
+      "readingDetective": {
+        "passageTitle": "Ancient Egyptian Medicine Was Amazing",
+        "passageParagraphs": [
+          "Did you know ancient Egyptians had trained doctors thousands of years ago? They studied plants carefully and recorded recipes on papyrus scrolls to heal stomachaches and skin cuts.",
+          "They even understood that clean bandages and honey helped wounds heal faster without infection. Modern scientists still admire their smart observations!"
+        ],
+        "mainIdea": "Ancient Egyptian doctors used honey, natural plants, and hygiene to treat patients effectively.",
+        "contextWordClue": {
+          "word": "heal",
+          "contextSentence": "Clean bandages and honey helped wounds heal faster.",
+          "inferredMeaning": "Become healthy and well again (يشفي / يلتئم)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u8-read-1",
+            "tier": "medium",
+            "question": "What natural ingredient helped wounds heal faster in ancient Egypt?",
+            "options": [
+              "Salt",
+              "Honey",
+              "Sand",
+              "Pepper"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 2 explicitly credits clean bandages and honey.",
+            "whyOthersWrong": "None of the other items are mentioned as wound treatments."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a 4-Line Doctor-Patient Dialogue",
+        "taskGoalArabic": "اكتب حواراً قصيراً بين طبيب ومريض مستخدماً What’s the matter و Did...?",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "yesterday",
+            "didn’t",
+            "football",
+            "play",
+            "I",
+            "."
+          ],
+          "correctSentence": "I didn’t play football yesterday.",
+          "punctuationTip": "Keep \"didn’t + base verb (play)\" cleanly ordered."
+        },
+        "modelParagraph": "Doctor: Hello! What’s the matter? Patient: I have a bad cough and a cold. Doctor: Did you wear a coat yesterday? Patient: No, I didn’t! Doctor: Take this medicine and rest at home.",
+        "guidedStepsArabic": [
+          "1) اسأل عن الشكوى: What’s the matter?",
+          "2) اذكر العرض الصحي بـ I have...",
+          "3) اسأل بسؤال ماضٍ بـ Did...? وأضف نصيحة."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u8-p1",
+          "tier": "easy",
+          "question": "______ Sara visit the dentist last Tuesday?",
+          "options": [
+            "Does",
+            "Do",
+            "Did",
+            "Was"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"last Tuesday\" + base verb \"visit\" requires \"Did\".",
+          "whyOthersWrong": "Does/Do are present; \"Was\" cannot pair with base verb \"visit\"."
+        },
+        {
+          "id": "u8-p2",
+          "tier": "challenge",
+          "question": "My little brother has ______ earache today.",
+          "options": [
+            "a",
+            "an",
+            "any",
+            "two"
+          ],
+          "correctIndex": 1,
+          "explanation": "\"earache\" starts with a vowel sound /ɪə/, so use \"an earache\".",
+          "whyOthersWrong": "\"a\" precedes consonants; \"any\" is for negatives/questions."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Clinic Roleplay Card",
+        "scenarioArabic": "اعمل حواراً صوتياً مع المساعد الذكي بدور مريض وطبيب في عيادة المدرسة.",
+        "starterFrames": [
+          "Doctor: What’s the matter?",
+          "Patient: I didn’t... because I have..."
+        ]
+      }
+    },
+    {
+      "id": "u9",
+      "unitNumber": 9,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 3: My Society",
+      "themeTitle": "My Society",
+      "unitTitle": "Unit 9: My Favorite Animal",
+      "arabicSubtitle": "حيواني المفضل — المقارنة والتفضيل في الصفات",
+      "photo": "/src/assets/images/english_g5_desert_wildlife_1796090710518.jpg",
+      "photoCaption": "An Egyptian desert fennec fox with big ears listening softly across golden sand dunes.",
+      "realLifeStarter": {
+        "situationTitle": "Wildlife Club Fact Show",
+        "arabicSetup": "في نادي الحياة البرية بالمدرسة، كل طالب بيقارن بين حيوانه المفضل وباقي حيوانات الصحراء والنيل.",
+        "dialogue": [
+          {
+            "speaker": "Kareem",
+            "line": "Look at the fennec fox! It is smaller than a camel, and its ears are bigger than its face!",
+            "arGloss": "بص على ثعلب الفنك! هو أصغر من الجمل، وودانه أكبر من وشه!"
+          },
+          {
+            "speaker": "Dina",
+            "line": "True, and the blue whale is the heaviest animal in the ocean—more amazing than any submarine!",
+            "arGloss": "صح، والحوت الأزرق هو أثقل حيوان في المحيط — مدهش أكتر من أي غواصة!"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "بص على نهاية الصفات القصيرة عند المقارنة بين اثنين (smaller than / bigger than)، ومع الصفة الطويلة (more amazing than). ليه اختلفوا؟",
+        "highlightPhrases": [
+          "smaller than",
+          "bigger than",
+          "the heaviest",
+          "more amazing than"
+        ],
+        "discoveryTakeaway": "الصفة القصيرة تأخذ -er + than عند المقارنة بين اثنين و the + -est بين الكل. الصفة الطويلة تأخذ more ... than و the most ...!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "fennec fox",
+          "ipa": "/ˈfenɪk fɒks/",
+          "arabicPronunciation": "فينيك فوكس",
+          "arabicMeaning": "ثعلب الفنك الصحراوي",
+          "partOfSpeech": "noun",
+          "naturalExample": "The fennec fox lives in North African deserts and stays cool with big ears.",
+          "exampleArabicHint": "يعيش ثعلب الفنك في صحاري شمال إفريقيا ويبرد جسمه بأذنيه الكبيرتين.",
+          "retrievalPrompt": "A tiny desert fox famous for huge ears: ______",
+          "retrievalAnswer": "fennec fox"
+        },
+        {
+          "word": "pelican",
+          "ipa": "/ˈpelɪkən/",
+          "arabicPronunciation": "بيليكان",
+          "arabicMeaning": "طائر البجع",
+          "partOfSpeech": "noun",
+          "naturalExample": "A pelican catches small fish using its wide beak.",
+          "exampleArabicHint": "يصطاد البجع الأسماك الصغيرة بمنقاره الواسع.",
+          "retrievalPrompt": "A large river bird with a big pouch under its beak: ______",
+          "retrievalAnswer": "pelican"
+        },
+        {
+          "word": "dangerous",
+          "ipa": "/ˈdeɪndʒərəs/",
+          "arabicPronunciation": "دينجرَس",
+          "arabicMeaning": "خطير",
+          "partOfSpeech": "adjective",
+          "naturalExample": "Some desert snakes are more dangerous than spiders.",
+          "exampleArabicHint": "بعض ثعابين الصحراء أخطر من العناكب.",
+          "retrievalPrompt": "Able to harm you; opposite of safe: ______",
+          "retrievalAnswer": "dangerous"
+        },
+        {
+          "word": "fur",
+          "ipa": "/fɜːr/",
+          "arabicPronunciation": "فير",
+          "arabicMeaning": "فراء الحيوان",
+          "partOfSpeech": "noun",
+          "naturalExample": "Thick warm fur protects the fennec fox during chilly desert nights.",
+          "exampleArabicHint": "يحمي الفراء الدافئ ثعلب الفنك أثناء ليالي الصحراء الباردة.",
+          "retrievalPrompt": "Soft thick hair covering a fox, cat, or rabbit: ______",
+          "retrievalAnswer": "fur"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Comparatives & Superlatives (Short vs. Long Adjectives)",
+        "discoveryQuestions": [
+          {
+            "prompt": "Compare two animals with a short word like \"fast\".",
+            "clue": "Add 2 letters + than.",
+            "answer": "faster than"
+          },
+          {
+            "prompt": "Make superlative for a long word like \"intelligent\".",
+            "clue": "Never write \"intelligentest\"!",
+            "answer": "the most intelligent"
+          }
+        ],
+        "egyptianArabicExplanation": "الصفات في الإنجليزي إما قصيرة (مقطع واحد زي tall, fast, big) أو طويلة (زي dangerous, amazing, colorful). في المقارنة بين اتنين: القصيرة تاخد (-er + than)، والطويلة (more + الصفة + than). ولو بتفضّل واحد على المجموعة كلها: القصيرة تاخد (the + الصفة + -est)، والطويلة (the most + الصفة)!",
+        "officialRuleSummary": "Short adjectives: adj-er + than (comparative), the adj-est (superlative). Long adjectives: more + adj + than, the most + adj. Irregular: good → better / the best; bad → worse / the worst.",
+        "formulaPattern": "adj-er + than / the adj-est | more + long adj + than / the most + long adj",
+        "examples": [
+          {
+            "en": "A camel is heavier than a gazelle.",
+            "ar": "الجمل أثقل من الغزال.",
+            "spotlight": "heavier than"
+          },
+          {
+            "en": "The cheetah is the fastest land animal.",
+            "ar": "الفهد الصياد هو أسرع حيوان بري.",
+            "spotlight": "the fastest"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Comparative (2 Things) vs. Superlative (3+ Things)",
+          "formA": "Crocodiles are more dangerous than pelicans.",
+          "useA": "Comparing TWO animals (look for \"than\").",
+          "formB": "Nile crocodiles are the most dangerous river animals.",
+          "useB": "Comparing ONE against the whole group (look for \"the\").",
+          "examClue": "See \"than\" after the gap → Comparative (-er / more). See \"the\" before the gap → Superlative (-est / most)!"
+        },
+        "commonMistake": {
+          "wrong": "Lions are more strong than foxes.",
+          "right": "Lions are stronger than foxes.",
+          "why": "\"strong\" is a short one-syllable adjective, so use \"stronger\", not \"more strong\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Guess the Animal Quiz",
+        "phonicsFocus": "Plural -s/-es/-ies endings: /s/ (cats, snakes), /z/ (camels, bears), /ɪz/ (foxes, tortoises)",
+        "phonicsExamples": [
+          "cats /s/",
+          "camels /z/",
+          "foxes /ɪz/",
+          "spiders /z/"
+        ],
+        "audioScript": "Can you guess today’s amazing Egyptian animal? It lives in the dry desert, yet it doesn’t need to drink much water. It is smaller than most dogs, with soft sandy fur and the biggest ears in its family so it can hear tiny insects under the sand!",
+        "targetWordsToSpot": [
+          "dry desert",
+          "smaller",
+          "sandy fur",
+          "biggest ears"
+        ],
+        "comprehensionQuestion": {
+          "id": "u9-list-1",
+          "tier": "easy",
+          "question": "How do the fennec fox’s huge ears help it in the desert?",
+          "options": [
+            "They help it fly",
+            "They help it hear tiny insects and lose heat",
+            "They help it swim in rivers",
+            "They catch fruit from trees"
+          ],
+          "correctIndex": 1,
+          "explanation": "Its huge ears help it hear tiny insects under the sand and stay cool.",
+          "whyOthersWrong": "Fennec foxes neither fly, swim, nor climb fruit trees."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Compare two Egyptian animals using both a short adjective and a long adjective.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "Which animal is more useful in the desert: a camel or a hippo?",
+            "sampleA": "A camel is more useful in the desert because it carries heavy loads without water."
+          },
+          {
+            "q": "Which bird do you think is the most colorful?",
+            "sampleA": "I think the hoopoe or kingfisher is the most colorful!"
+          }
+        ],
+        "photoDescriptionStarter": "Looking at the fennec fox on the golden sand, its ears look much larger than...",
+        "opinionStarter": "We must protect desert wildlife because..."
+      },
+      "readingDetective": {
+        "passageTitle": "The Clever Pelican by the Nile",
+        "passageParagraphs": [
+          "Early in the morning, a white pelican glides slowly over the Nile. Although it looks heavier than a duck, its wide wings carry it smoothly above the blue water.",
+          "Suddenly, the pelican spots a shiny fish. It opens its long beak—shaped like a soft net—scoops up water and fish together, drains the water out, and swallows a fresh breakfast!"
+        ],
+        "mainIdea": "The pelican’s wide wings and net-shaped beak make it a skilled river hunter.",
+        "contextWordClue": {
+          "word": "drains",
+          "contextSentence": "It scoops up water and fish together, drains the water out, and swallows breakfast.",
+          "inferredMeaning": "Lets liquid run out completely (يُصفي الماء)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u9-read-1",
+            "tier": "medium",
+            "question": "Why does the pelican drain water from its beak before swallowing?",
+            "options": [
+              "To keep only the fish for food",
+              "To wash its wings",
+              "To scare crocodiles",
+              "Because the fish jumps away"
+            ],
+            "correctIndex": 0,
+            "explanation": "Paragraph 2 shows it scoops water and fish, then drains out water to eat the fish.",
+            "whyOthersWrong": "Washing wings, scaring crocodiles, and losing fish are incorrect."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write an Animal Fact File",
+        "taskGoalArabic": "اكتب بطاقة حقائق لحيوان مصري مع جملة مقارنة وجملة تفضيل.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "the",
+            "is",
+            "heaviest",
+            "animal",
+            "hippo",
+            "river",
+            "The",
+            "."
+          ],
+          "correctSentence": "The hippo is the heaviest river animal.",
+          "punctuationTip": "Notice \"heavy → heaviest\" (y changes to i + est)."
+        },
+        "modelParagraph": "Animal Fact File: The Fennec Fox. Habitat: North African deserts. Weight: About 1 kilogram (much lighter than a red fox). Superpower: It has the largest ears relative to body size, keeping it cool and alert at night!",
+        "guidedStepsArabic": [
+          "1) الموطن والوزن.",
+          "2) مقارنة مع حيوان آخر بـ than.",
+          "3) صفة تفضيل بـ the ... -est / most."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u9-p1",
+          "tier": "easy",
+          "question": "A spider is ______ than a Nile crocodile.",
+          "options": [
+            "small",
+            "smaller",
+            "smallest",
+            "the smallest"
+          ],
+          "correctIndex": 1,
+          "explanation": "Comparing two creatures with \"than\" uses comparative \"-er\" (\"smaller\").",
+          "whyOthersWrong": "\"small\" has no comparison; \"-est\" needs \"the\" and 3+ items."
+        },
+        {
+          "id": "u9-p2",
+          "tier": "challenge",
+          "question": "I think the golden eagle is ______ bird in our park.",
+          "options": [
+            "more amazing",
+            "the most amazing",
+            "amazingest",
+            "most amazing than"
+          ],
+          "correctIndex": 1,
+          "explanation": "Long superlative takes \"the most + adjective\" (\"the most amazing\").",
+          "whyOthersWrong": "\"amazing\" is multi-syllable so \"-est\" is invalid, and \"than\" is absent."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Wildlife Top-3 Card",
+        "scenarioArabic": "قارن بين 3 حيوانات مصرية (الجمل، ثعلب الفنك، البجع) في 3 جمل.",
+        "starterFrames": [
+          "... is bigger than...",
+          "... is the most amazing because..."
+        ]
+      }
+    },
+    {
+      "id": "u10",
+      "unitNumber": 10,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 4: I’m a Responsible Person",
+      "themeTitle": "I’m a Responsible Person",
+      "unitTitle": "Unit 10: Let’s Visit Egypt",
+      "arabicSubtitle": "هيا نزور مصر — المستقبل بـ going to وأسئلة الاستفهام",
+      "photo": "/src/assets/images/english_g5_egypt_visit_1796090711495.jpg",
+      "photoCaption": "The Great Pyramids of Giza rising above golden sands and date palms under clear skies.",
+      "realLifeStarter": {
+        "situationTitle": "Planning Next Month’s School Heritage Trip",
+        "arabicSetup": "الفصل بيخطط لرحلة الشهر القادم إلى الجيزة والمتحف المصري الكبير. تعالوا نشوف الأسئلة والخطط!",
+        "dialogue": [
+          {
+            "speaker": "Nada",
+            "line": "Where are we going to go on our spring trip?",
+            "arGloss": "إحنا هنروح فين في رحلة الربيع؟"
+          },
+          {
+            "speaker": "Mr. Sherif",
+            "line": "We’re going to visit the Giza Pyramids first, and then we’re going to see the Grand Egyptian Museum!",
+            "arGloss": "هنزور أهرامات الجيزة الأول، وبعدين هنشوف المتحف المصري الكبير!"
+          },
+          {
+            "speaker": "Nada",
+            "line": "How are we going to travel there? Are we going to take a train?",
+            "arGloss": "هنسافر إزاي هناك؟ هنركب القطر؟"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "كل الجمل بتتكلم عن خطة الشهر الجاي. إيه الصيغة المشتركة اللي ظهرت في كل جملة؟",
+        "highlightPhrases": [
+          "are we going to go",
+          "are going to visit",
+          "are going to see",
+          "going to take"
+        ],
+        "discoveryTakeaway": "للحديث عن خطط ونوايا المستقبل المؤكدة، نستخدم (am / is / are + going to + الفعل في المصدر)!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "monuments",
+          "ipa": "/ˈmɒnjumənts/",
+          "arabicPronunciation": "مونيومِنتس",
+          "arabicMeaning": "آثار / معالم تاريخية",
+          "partOfSpeech": "noun (plural)",
+          "naturalExample": "Tourists love photographing ancient monuments in Luxor and Giza.",
+          "exampleArabicHint": "يحب السياح تصوير الآثار القديمة في الأقصر والجيزة.",
+          "retrievalPrompt": "Ancient statues, temples, or pyramids built long ago: ______",
+          "retrievalAnswer": "monuments"
+        },
+        {
+          "word": "felucca",
+          "ipa": "/fəˈluːkə/",
+          "arabicPronunciation": "فلوكة",
+          "arabicMeaning": "فلوكة (مركب شراعي نيْلي)",
+          "partOfSpeech": "noun",
+          "naturalExample": "Sailing in a wooden felucca at sunset in Aswan is unforgettable.",
+          "exampleArabicHint": "الإبحار في فلوكة خشبية وقت الغروب في أسوان لا يُنسى.",
+          "retrievalPrompt": "A traditional Egyptian sailboat on the Nile: ______",
+          "retrievalAnswer": "felucca"
+        },
+        {
+          "word": "itinerary",
+          "ipa": "/aɪˈtɪnərəri/",
+          "arabicPronunciation": "آيتينيرَري",
+          "arabicMeaning": "برنامج الرحلة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Our trip itinerary includes the Pyramids at 9 a.m. and lunch by the Nile.",
+          "exampleArabicHint": "يتضمن برنامج رحلتنا الأهرامات الساعة 9 صباحاً والغداء على النيل.",
+          "retrievalPrompt": "A written plan showing places and times for a journey: ______",
+          "retrievalAnswer": "itinerary"
+        },
+        {
+          "word": "citadel",
+          "ipa": "/ˈsɪtədəl/",
+          "arabicPronunciation": "سيتادِل",
+          "arabicMeaning": "قلعة",
+          "partOfSpeech": "noun",
+          "naturalExample": "You can see all of Cairo from Saladin’s Citadel.",
+          "exampleArabicHint": "يمكنك رؤية القاهرة كلها من قلعة صلاح الدين.",
+          "retrievalPrompt": "A high stone fortress built on a hill to guard a city: ______",
+          "retrievalAnswer": "citadel"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Future Intentions (be going to + infinitive) & Wh- Travel Questions",
+        "discoveryQuestions": [
+          {
+            "prompt": "Look at \"She is going to visit Aswan\". Can we drop \"is\"?",
+            "clue": "Just like Present Continuous, \"going to\" needs its buddy.",
+            "answer": "Never! Always use am / is / are before going to."
+          },
+          {
+            "prompt": "Which verb form comes AFTER \"going to\"?",
+            "clue": "visited or visit?",
+            "answer": "Always the base infinitive verb (\"visit\")."
+          }
+        ],
+        "egyptianArabicExplanation": "لما تكون مجهّز خطة أو ناوي تعمل حاجة في المستقبل القريب (next week / tomorrow)، قول: (am / is / are + going to + الفعل ساده). وفي السؤال بكلمة استفهام: Where / When / How + am/is/are + الفاعل + going to + الفعل!",
+        "officialRuleSummary": "Use Subject + am/is/are + (not) going to + base verb for planned future intentions. Wh-question order: Wh-word + am/is/are + subject + going to + base verb?",
+        "formulaPattern": "Subject + am/is/are + going to + V(base) | Where + are + you + going to + travel?",
+        "examples": [
+          {
+            "en": "I’m going to take my camera to Karnak Temple.",
+            "ar": "سآخذ كاميرتي إلى معبد الكرنك.",
+            "spotlight": "am going to take"
+          },
+          {
+            "en": "What are you going to buy from Khan El-Khalili?",
+            "ar": "ماذا ستشتري من خان الخليلي؟",
+            "spotlight": "What are you going to buy"
+          }
+        ],
+        "differenceCheck": {
+          "title": "\"going to\" (Future Plan) vs. \"Present Continuous going to a place\"",
+          "formA": "We are going to visit Alexandria next Friday.",
+          "useA": "\"going to + VERB\" = future plan.",
+          "formB": "We are going to school right now.",
+          "useB": "\"going to + NOUN place\" = moving toward a place now.",
+          "examClue": "Check what follows \"to\": a verb (visit/see) → future plan!"
+        },
+        "commonMistake": {
+          "wrong": "They going to travel by train tomorrow.",
+          "right": "They are going to travel by train tomorrow.",
+          "why": "Always include \"am / is / are\" before \"going to\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Welcome to Aswan!",
+        "phonicsFocus": "Proper noun stress (PYR-a-mids, AL-ex-AN-dri-a, AS-wan) & rising-falling tone for \"Let’s...\"",
+        "phonicsExamples": [
+          "PYR-a-mids",
+          "AS-wan",
+          "KAR-nak",
+          "Let’s visit Luxor!"
+        ],
+        "audioScript": "Hello tourists! Tomorrow morning at eight o’clock, our bus is going to take everyone to Philae Temple in Aswan. After lunch, we are going to sail in wooden feluccas across the sparkling Nile. Remember to bring your hats and cameras!",
+        "targetWordsToSpot": [
+          "Philae Temple",
+          "Aswan",
+          "feluccas",
+          "cameras"
+        ],
+        "comprehensionQuestion": {
+          "id": "u10-list-1",
+          "tier": "easy",
+          "question": "What are the visitors going to do after lunch?",
+          "options": [
+            "Climb Mount Sinai",
+            "Sail in wooden feluccas on the Nile",
+            "Take a flight back to Cairo",
+            "Visit a shopping mall"
+          ],
+          "correctIndex": 1,
+          "explanation": "The guide announces: \"After lunch, we are going to sail in wooden feluccas across the sparkling Nile.\"",
+          "whyOthersWrong": "None of the other activities are in the afternoon plan."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Plan a 1-day weekend tour of Egypt for a visiting friend.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "Where are you going to spend the mid-year holiday?",
+            "sampleA": "We’re going to visit Luxor to see the Valley of the Kings."
+          },
+          {
+            "q": "What are you going to pack in your bag?",
+            "sampleA": "I’m going to pack sunglasses, a hat, and my notebook."
+          }
+        ],
+        "photoDescriptionStarter": "In front of the Great Pyramids, palm trees frame the golden path where...",
+        "opinionStarter": "Tourists love visiting Egypt because..."
+      },
+      "readingDetective": {
+        "passageTitle": "A Postcard from Luxor",
+        "passageParagraphs": [
+          "Dear Samy, Greetings from sunny Luxor! Today our class visited Karnak Temple and walked between giant carved stone columns that are thousands of years old.",
+          "Tomorrow, we’re going to take an early ferry across the Nile to visit the West Bank. I’m going to buy you a small papyrus bookmark with your name in hieroglyphs! Best wishes, Tariq."
+        ],
+        "mainIdea": "Tariq shares his exciting Luxor visit and his next-day plan to cross the Nile.",
+        "contextWordClue": {
+          "word": "ferry",
+          "contextSentence": "Tomorrow, we’re going to take an early ferry across the Nile.",
+          "inferredMeaning": "A boat that carries passengers across a river (معدّية / قارب عبور)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u10-read-1",
+            "tier": "medium",
+            "question": "What souvenir is Tariq going to buy for Samy?",
+            "options": [
+              "A silver ring",
+              "A papyrus bookmark with hieroglyphs",
+              "A wooden camel",
+              "A football jersey"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 2 states: \"I’m going to buy you a small papyrus bookmark with your name in hieroglyphs!\"",
+            "whyOthersWrong": "No ring, camel, or jersey was chosen."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a Holiday Postcard to a Friend",
+        "taskGoalArabic": "اكتب بطاقة بريدية من 4 جمل تحكي فيها عن مكان ستزوره في مصر باستخدام going to.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "going",
+            "visit",
+            "are",
+            "to",
+            "Pyramids",
+            "We",
+            "the",
+            "."
+          ],
+          "correctSentence": "We are going to visit the Pyramids.",
+          "punctuationTip": "Capitalize \"Pyramids\" as a specific Egyptian landmark."
+        },
+        "modelParagraph": "Dear Jana, Next Friday, my family is going to travel to Alexandria! We are going to walk beside Qaitbay Citadel and eat fresh fish near the sea. How are you going to spend your weekend? Yours, Malak.",
+        "guidedStepsArabic": [
+          "1) تحية الصديق.",
+          "2) تحديد المكان والزمان المستقبلي.",
+          "3) جملتان بـ going to + سؤال ختامي."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u10-p1",
+          "tier": "easy",
+          "question": "Look at the schedule: Huda ______ going to visit Aswan next Friday.",
+          "options": [
+            "are",
+            "am",
+            "is",
+            "does"
+          ],
+          "correctIndex": 2,
+          "explanation": "Singular subject \"Huda\" takes \"is going to\".",
+          "whyOthersWrong": "\"are/am\" do not match \"Huda\"; \"does\" never precedes \"going to\"."
+        },
+        {
+          "id": "u10-p2",
+          "tier": "medium",
+          "question": "What are you going to ______ in your travel suitcase?",
+          "options": [
+            "packing",
+            "packed",
+            "packs",
+            "pack"
+          ],
+          "correctIndex": 3,
+          "explanation": "After \"going to\", always use the base verb (\"pack\").",
+          "whyOthersWrong": "Infinitive \"to\" rejects -ing, -ed, and -s endings."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Egyptian Explorer Invitation",
+        "scenarioArabic": "اقترح مكاناً سياحياً مصرياً على زائر أجنبي في 3 جمل واضحة.",
+        "starterFrames": [
+          "Let’s visit...",
+          "We are going to see..."
+        ]
+      }
+    },
+    {
+      "id": "u11",
+      "unitNumber": 11,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 4: I’m a Responsible Person",
+      "themeTitle": "I’m a Responsible Person",
+      "unitTitle": "Unit 11: Vacations",
+      "arabicSubtitle": "العطلات — الماضي المستمر والربط بـ when و while",
+      "photo": "/src/assets/images/arabic_g5_nile_river_1796089078385.jpg",
+      "photoCaption": "Peaceful vacation afternoon watching white sails glide down the Nile.",
+      "realLifeStarter": {
+        "situationTitle": "What Interrupted Our Picnic?",
+        "arabicSetup": "في الإجازة كانت الأسرة بتستمتع برحلة نيلية وفجأة ظهر دولفين أو طائر نادر! إزاي نحكي عن حدث كان مستمراً وقطعه حدث مفاجئ؟",
+        "dialogue": [
+          {
+            "speaker": "Rana",
+            "line": "What were you doing at four o’clock on your vacation?",
+            "arGloss": "كنت بتعملي إيه الساعة 4 في إجازتك؟"
+          },
+          {
+            "speaker": "Nour",
+            "line": "While we were sailing on the lake, a bright kingfisher landed on our boat!",
+            "arGloss": "بينما كنا بنبحر في البحيرة، طائر الرفراف الجميل نزل على القارب!"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "قارن الحدثين: الإبحار (were sailing — طويل ومستمر) وهبوط الطائر (landed — سريع وفجائي). إيه الفرق بين الكلمتين؟",
+        "highlightPhrases": [
+          "While we were sailing",
+          "landed",
+          "What were you doing"
+        ],
+        "discoveryTakeaway": "الحدث الطويل الذي كان مستمراً في الماضي يأخذ (was / were + verb-ing)، والحدث المفاجئ الذي قطعه يأخذ الماضي البسيط (-ed / V2)!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "suitcase",
+          "ipa": "/ˈsuːtkeɪs/",
+          "arabicPronunciation": "سوت كيس",
+          "arabicMeaning": "حقيبة سفر",
+          "partOfSpeech": "noun",
+          "naturalExample": "Pack your light clothes and camera neatly in your suitcase.",
+          "exampleArabicHint": "رتب ملابسك الخفيفة والكاميرا بانتظام في حقيبة سفرك.",
+          "retrievalPrompt": "A large bag with a handle for carrying clothes on trips: ______",
+          "retrievalAnswer": "suitcase"
+        },
+        {
+          "word": "souvenirs",
+          "ipa": "/ˌsuːvəˈnɪərz/",
+          "arabicPronunciation": "سوڤِنيرز",
+          "arabicMeaning": "هدايا تذكارية",
+          "partOfSpeech": "noun (plural)",
+          "naturalExample": "We bought wooden keychains as souvenirs for our grandparents.",
+          "exampleArabicHint": "اشترينا ميداليات خشبية كهدايا تذكارية لأجدادنا.",
+          "retrievalPrompt": "Small gifts bought on holiday to remember a place: ______",
+          "retrievalAnswer": "souvenirs"
+        },
+        {
+          "word": "passport",
+          "ipa": "/ˈpɑːspɔːrt/",
+          "arabicPronunciation": "باسپورت",
+          "arabicMeaning": "جواز سفر",
+          "partOfSpeech": "noun",
+          "naturalExample": "Check your passport before arriving at the airport gate.",
+          "exampleArabicHint": "تأكد من جواز سفرك قبل الوصول إلى بوابة المطار.",
+          "retrievalPrompt": "Official booklet needed to travel to another country: ______",
+          "retrievalAnswer": "passport"
+        },
+        {
+          "word": "adventure",
+          "ipa": "/ədˈventʃər/",
+          "arabicPronunciation": "أدڤِنتشر",
+          "arabicMeaning": "مغامرة",
+          "partOfSpeech": "noun",
+          "naturalExample": "Camping under the desert stars was our best family adventure.",
+          "exampleArabicHint": "التخييم تحت نجوم الصحراء كان أفضل مغامرة عائلية لنا.",
+          "retrievalPrompt": "An exciting and unusual trip or experience: ______",
+          "retrievalAnswer": "adventure"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Past Continuous (was/were + -ing) + While / When",
+        "discoveryQuestions": [
+          {
+            "prompt": "Which subjects take \"was\" and which take \"were\"?",
+            "clue": "Singular vs plural.",
+            "answer": "I / He / She / It → was; We / You / They → were."
+          },
+          {
+            "prompt": "Which tense usually follows \"While\"?",
+            "clue": "Look at \"While we were sailing...\".",
+            "answer": "Past Continuous (was/were + -ing)."
+          }
+        ],
+        "egyptianArabicExplanation": "الماضي المستمر (was / were + الفعل + ing) عامل زي تصوير فيديو لحاجة كانت شغالة في الماضي، وفجأة حصلت لقطة سريعة (ماضي بسيط)! افتكر حيلة الامتحان السهلة: بعد While دايماً دور على was/were + -ing، وبعد When غالباً تلاقي الفعل القصير المفاجئ!",
+        "officialRuleSummary": "Past Continuous: Subject + was/were + verb-ing (in-progress past action). Use \"While + Past Continuous, Past Simple\" and \"Past Continuous + when + Past Simple\".",
+        "formulaPattern": "While + was/were + V-ing, V2 (Past Simple) | was/were + V-ing + when + V2",
+        "examples": [
+          {
+            "en": "I was packing my suitcase when the doorbell rang.",
+            "ar": "كنت أجهز حقيبة سفري عندما رن جرس الباب.",
+            "spotlight": "was packing ... when ... rang"
+          },
+          {
+            "en": "While they were hiking in Sinai, they saw wild goats.",
+            "ar": "بينما كانوا يتنزهون في سيناء، رأوا الماعز البري.",
+            "spotlight": "While ... were hiking"
+          }
+        ],
+        "differenceCheck": {
+          "title": "While vs. When",
+          "formA": "While Mona was reading, the phone rang.",
+          "useA": "\"While\" introduces the LONG ongoing action (was/were + -ing).",
+          "formB": "Mona was reading when the phone rang.",
+          "useB": "\"When\" introduces the SHORT interrupting action (Past Simple).",
+          "examClue": "Blank right after \"While\" → was/were + -ing. Blank right after \"When\" → Past Simple V2!"
+        },
+        "commonMistake": {
+          "wrong": "While I walked on the beach, I found a shell.",
+          "right": "While I was walking on the beach, I found a shell.",
+          "why": "After \"While\", show the ongoing action using \"was/were + -ing\"."
+        }
+      },
+      "listeningLab": {
+        "title": "Pronouncing -ed Endings & Holiday Stories",
+        "phonicsFocus": "Past regular -ed endings: /t/ (walked, packed), /d/ (played, sailed), /ɪd/ (visited, rested)",
+        "phonicsExamples": [
+          "packed /t/",
+          "sailed /d/",
+          "visited /ɪd/",
+          "wanted /ɪd/"
+        ],
+        "audioScript": "Last July, my family traveled to Hurghada for three sunny days. First, we packed our suitcases and checked our tickets. While we were snorkeling near the coral reef, we spotted colorful parrotfish! Everyone rested happily at the hotel by evening.",
+        "targetWordsToSpot": [
+          "traveled",
+          "packed",
+          "snorkeling",
+          "rested"
+        ],
+        "comprehensionQuestion": {
+          "id": "u11-list-1",
+          "tier": "medium",
+          "question": "Which past verb in the audio ends with the /ɪd/ sound?",
+          "options": [
+            "packed",
+            "traveled",
+            "spotted",
+            "checked"
+          ],
+          "correctIndex": 2,
+          "explanation": "Verbs ending in /t/ or /d/ like \"spot → spotted\" and \"rest → rested\" add the /ɪd/ syllable.",
+          "whyOthersWrong": "\"packed\" and \"checked\" end in /t/; \"traveled\" ends in /d/."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Tell a 2-sentence vacation story using \"While\" or \"When\".",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What were you doing at 7 p.m. last night?",
+            "sampleA": "I was reading an adventure book in my room."
+          },
+          {
+            "q": "Did you buy any souvenirs on your last trip?",
+            "sampleA": "Yes, I bought a colorful mug for my mom."
+          }
+        ],
+        "photoDescriptionStarter": "While tourists were watching the sunset over the river, small white boats...",
+        "opinionStarter": "Planning a vacation checklist early helps us..."
+      },
+      "readingDetective": {
+        "passageTitle": "Lost Map in the Oasis",
+        "passageParagraphs": [
+          "During spring break, Omar and his father camped near Siwa Oasis. While they were setting up their green tent before sunset, a playful gust of wind blew their trail map behind a date palm.",
+          "Omar chased after the fluttering paper quickly and caught it just before it fell into a salt spring. His father laughed and called him the smartest map-catcher in the desert!"
+        ],
+        "mainIdea": "A quick reaction saved the family’s desert map during a windy vacation campout.",
+        "contextWordClue": {
+          "word": "fluttering",
+          "contextSentence": "Omar chased after the fluttering paper quickly.",
+          "inferredMeaning": "Moving and flapping lightly in the wind (يتطاير / يرفرف)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u11-read-1",
+            "tier": "medium",
+            "question": "What were Omar and his father doing when the wind blew the map?",
+            "options": [
+              "Cooking dinner",
+              "Setting up their tent",
+              "Swimming in a spring",
+              "Buying souvenirs"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 1 tells us: \"While they were setting up their green tent, a gust of wind blew their trail map.\"",
+            "whyOthersWrong": "The other actions did not happen at that moment."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a 4-Sentence Vacation Story",
+        "taskGoalArabic": "احكِ موقفاً من عطلة سابقة مستخدماً Past Simple + Past Continuous.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "was",
+            "photos",
+            "taking",
+            "I",
+            "saw",
+            "dolphin",
+            "when",
+            "I",
+            "a",
+            "."
+          ],
+          "correctSentence": "I was taking photos when I saw a dolphin.",
+          "punctuationTip": "Keep the long action before \"when\" and the sudden action after it."
+        },
+        "modelParagraph": "Last summer, we visited Marsa Matrouh. On the second morning, while I was building a big sandcastle with my sister, a friendly crab walked right beside our bucket! We took a funny picture and gently watched it return to the sea.",
+        "guidedStepsArabic": [
+          "1) حدد زمان ومكان العطلة.",
+          "2) استخدم جملة بـ While أو When.",
+          "3) اختم بشعورك أو النتيجة."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u11-p1",
+          "tier": "easy",
+          "question": "While Sara ______ lunch, her friend knocked on the door.",
+          "options": [
+            "cook",
+            "was cooking",
+            "were cooking",
+            "cooked"
+          ],
+          "correctIndex": 1,
+          "explanation": "Singular \"Sara\" after \"While\" needs Past Continuous \"was cooking\".",
+          "whyOthersWrong": "\"were\" is plural; \"cook/cooked\" miss the continuous action."
+        },
+        {
+          "id": "u11-p2",
+          "tier": "challenge",
+          "question": "We were cycling down the path when it suddenly ______ to rain.",
+          "options": [
+            "starts",
+            "was starting",
+            "started",
+            "start"
+          ],
+          "correctIndex": 2,
+          "explanation": "After \"when\" for a sudden interruption, use Past Simple (\"started\").",
+          "whyOthersWrong": "The interruption takes Past Simple V2, not continuous or present."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "Freeze-Frame Memory",
+        "scenarioArabic": "اكتب جملة تحكي ماذا كنت تفعل لحظة حدوث موقف مضحك أو مفاجئ.",
+        "starterFrames": [
+          "I was ... when ...",
+          "While we were ..., ..."
+        ]
+      }
+    },
+    {
+      "id": "u12",
+      "unitNumber": 12,
+      "term": "term2",
+      "termLabel": "Term 2 · Theme 4: I’m a Responsible Person",
+      "themeTitle": "I’m a Responsible Person",
+      "unitTitle": "Unit 12: Fiction Reader & Local Heritage",
+      "arabicSubtitle": "قصة المغامرة العائلية والتراث المحلي — المبني للمجهول البسيط ومراجعة الأزمنة",
+      "photo": "/src/assets/images/english_g5_egypt_visit_1796090711495.jpg",
+      "photoCaption": "Discovering Egypt’s timeless heritage and famous landmarks together as a curious family.",
+      "realLifeStarter": {
+        "situationTitle": "A Secret Message in the Museum!",
+        "arabicSetup": "في نهاية القصة العائلية، بتتجمع العيلة في ورشة تراث مصرية وبيكتشفوا كيف تُصنع الأشياء القديمة والمشهورة في مصر!",
+        "dialogue": [
+          {
+            "speaker": "Guide",
+            "line": "This ancient scroll was written thousands of years ago, and fine Egyptian cotton is grown along our rich Delta!",
+            "arGloss": "اللفافة الأثرية دي كُتِبت من آلاف السنين، والقطن المصري الفاخر يُزرع على طول الدلتا الخصبة!"
+          },
+          {
+            "speaker": "Bassem",
+            "line": "And look at the silver lanterns—were they made by local artisans?",
+            "arGloss": "وبص على الفوانيس الفضة — هل هي صُنعت على يد حرفيين محليين؟"
+          }
+        ]
+      },
+      "discoverTheLanguage": {
+        "noticePrompt": "في جملة \"cotton is grown\" و \"scroll was written\"، هل القطن بيزرع نفسه ولا يُزرع؟ وليه استخدمنا is / was + التصريف الثالث؟",
+        "highlightPhrases": [
+          "was written",
+          "is grown",
+          "were they made"
+        ],
+        "discoveryTakeaway": "لما يهمنا الحدث أو الشيء نفسه (مثل يُزرع القطن / بُنيت الأهرامات) نستخدم المبني للمجهول: (am/is/are للمضارع، أو was/were للماضي) + التصريف الثالث p.p.!"
+      },
+      "vocabularyExplorer": [
+        {
+          "word": "heritage",
+          "ipa": "/ˈherɪtɪdʒ/",
+          "arabicPronunciation": "هيريتيدج",
+          "arabicMeaning": "التراث",
+          "partOfSpeech": "noun",
+          "naturalExample": "We should proudly protect our cultural heritage for future children.",
+          "exampleArabicHint": "يجب أن نحمي تراثنا الثقافي بفخر لأطفال المستقبل.",
+          "retrievalPrompt": "Traditions, monuments, and crafts passed down from past generations: ______",
+          "retrievalAnswer": "heritage"
+        },
+        {
+          "word": "clue",
+          "ipa": "/kluː/",
+          "arabicPronunciation": "كلو",
+          "arabicMeaning": "دليل / خيط لحل لغز",
+          "partOfSpeech": "noun",
+          "naturalExample": "The hero found a clever clue hidden inside the wooden box.",
+          "exampleArabicHint": "وجد البطل دليلاً ذكياً مخبأً داخل الصندوق الخشبي.",
+          "retrievalPrompt": "A hint that helps you solve a mystery or puzzle: ______",
+          "retrievalAnswer": "clue"
+        },
+        {
+          "word": "character",
+          "ipa": "/ˈkærəktər/",
+          "arabicPronunciation": "كارَكتَر",
+          "arabicMeaning": "شخصية في قصة",
+          "partOfSpeech": "noun",
+          "naturalExample": "My favorite character in the adventure story is brave and kind.",
+          "exampleArabicHint": "شخصيتي المفضلة في قصة المغامرة شجاعة ولطيفة.",
+          "retrievalPrompt": "A person or animal inside a fiction story: ______",
+          "retrievalAnswer": "character"
+        },
+        {
+          "word": "discover",
+          "ipa": "/dɪˈskʌvər/",
+          "arabicPronunciation": "ديسكاڤَر",
+          "arabicMeaning": "يكتشف",
+          "partOfSpeech": "verb",
+          "naturalExample": "They worked together to discover the secret of the old map.",
+          "exampleArabicHint": "عملوا معاً لاكتشاف سر الخريطة القديمة.",
+          "retrievalPrompt": "To find something hidden or unknown for the first time: ______",
+          "retrievalAnswer": "discover"
+        }
+      ],
+      "grammarDiscovery": {
+        "grammarTitle": "Intro to Passive Voice (Present & Past) + Complete Tenses Review",
+        "discoveryQuestions": [
+          {
+            "prompt": "In \"The Pyramids were built by ancient Egyptians\", who did the building?",
+            "clue": "Look after \"by\".",
+            "answer": "Ancient Egyptians (introduced with \"by\")."
+          },
+          {
+            "prompt": "Which past participle goes with \"is\": \"grow\" → \"is ___\"?",
+            "clue": "Irregular p.p. of grow.",
+            "answer": "grown (is grown)."
+          }
+        ],
+        "egyptianArabicExplanation": "في المبني للمجهول (Passive)، البطل في أول الجملة هو الشيء اللي اتعمل! لو بتحكي عن حقيقة دلوقتي زي صناعة وزراعة (القطن يُزرع) قول: is / are + التصريف الثالث. ولو بتحكي عن حاجة تاريخية قديمة اتعملت في الماضي (الأهرامات بُنيت) قول: was / were + التصريف الثالث (p.p.)!",
+        "officialRuleSummary": "Present Passive: Object + am/is/are + past participle (p.p.). Past Passive: Object + was/were + past participle (p.p.). Use \"by + agent\" if we mention who performed the action.",
+        "formulaPattern": "is/are + p.p. (fact now) | was/were + p.p. (finished past)",
+        "examples": [
+          {
+            "en": "Delicious dates are grown in Siwa Oasis.",
+            "ar": "يُزرع البلح اللذيذ في واحة سيوة.",
+            "spotlight": "are grown"
+          },
+          {
+            "en": "The Karnak columns were carved out of strong stone.",
+            "ar": "نُحتت أعمدة الكرنك من الحجر القوي.",
+            "spotlight": "were carved"
+          }
+        ],
+        "differenceCheck": {
+          "title": "Active Sentence vs. Passive Sentence",
+          "formA": "Farmers grow rice in the Delta.",
+          "useA": "Active: Focus on WHO does it (Farmers).",
+          "formB": "Rice is grown in the Delta.",
+          "useB": "Passive: Focus on WHAT receives the action (Rice).",
+          "examClue": "If the subject at the start cannot do the action itself (e.g., \"The letter\", \"Cotton\", \"The bridge\"), use BE + past participle!"
+        },
+        "commonMistake": {
+          "wrong": "Egyptian carpets are make by hand.",
+          "right": "Egyptian carpets are made by hand.",
+          "why": "Passive voice always requires the past participle (\"made\"), not the base verb."
+        }
+      },
+      "listeningLab": {
+        "title": "The Mystery Key Finale",
+        "phonicsFocus": "Expressive reading fluency: pausing at commas/periods and raising excitement for surprises",
+        "phonicsExamples": [
+          "First, ...",
+          "Suddenly, ...",
+          "What a clever clue!",
+          "At last, they solved it."
+        ],
+        "audioScript": "Narrator: At sunset, the family unlocked the small museum chest. Inside lay a shiny brass compass wrapped in soft silk. Grandpa smiled warmly and said, \"This compass was given to my father sixty years ago. Our real treasure is discovering Egypt together!\"",
+        "targetWordsToSpot": [
+          "compass",
+          "silk",
+          "sixty years ago",
+          "treasure"
+        ],
+        "comprehensionQuestion": {
+          "id": "u12-list-1",
+          "tier": "medium",
+          "question": "When was the brass compass given to Grandpa’s father?",
+          "options": [
+            "Last Tuesday",
+            "Ten years ago",
+            "Sixty years ago",
+            "Next summer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Grandpa says: \"This compass was given to my father sixty years ago.\"",
+          "whyOthersWrong": "The timing in the audio is explicitly sixty years ago."
+        }
+      },
+      "speakingLab": {
+        "roleplayPrompt": "Retell the ending of a story you liked and name 1 Egyptian product made by artisans.",
+        "questionAndAnswerPairs": [
+          {
+            "q": "What is grown in the Nile Delta?",
+            "sampleA": "Cotton, rice, and oranges are grown in the fertile Nile Delta."
+          },
+          {
+            "q": "Who was your favorite story character and why?",
+            "sampleA": "Grandpa was my favorite because he stayed calm and encouraged everyone."
+          }
+        ],
+        "photoDescriptionStarter": "Standing in front of our ancient heritage, we remember that these monuments were built...",
+        "opinionStarter": "Teamwork makes any family adventure successful because..."
+      },
+      "readingDetective": {
+        "passageTitle": "Story Review: A Fantastic Family Adventure",
+        "passageParagraphs": [
+          "In \"A Fantastic Family Adventure\", young twins Kareem and Salma follow four mysterious riddles left by their grandfather across Cairo’s old streets and museums.",
+          "At first, Kareem worries he might fail, yet Salma reminds him to read every clue carefully. Together they discover that old stories and teamwork are the greatest heritage any family can share."
+        ],
+        "mainIdea": "Curiosity, careful reading, and family cooperation help solve mysteries and appreciate heritage.",
+        "contextWordClue": {
+          "word": "riddles",
+          "contextSentence": "They follow four mysterious riddles left by their grandfather.",
+          "inferredMeaning": "Clever puzzle questions you must think to solve (ألغاز / فوازير)"
+        },
+        "comprehensionQuestions": [
+          {
+            "id": "u12-read-1",
+            "tier": "medium",
+            "question": "How did the twins solve their grandfather’s riddles?",
+            "options": [
+              "By guessing quickly",
+              "By reading clues carefully and working together",
+              "By staying home",
+              "By asking a stranger for money"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraph 2 shows Salma reminds Kareem to read every clue carefully and cooperate.",
+            "whyOthersWrong": "Guessing wildly and staying home contradict the plot."
+          }
+        ]
+      },
+      "writingWorkshop": {
+        "taskTitle": "Write a 4-Sentence Story Summary",
+        "taskGoalArabic": "لخّص قصة قصيرة محدداً الشخصيات والمشكلة والنهاية مستخدماً Passive و Past Simple.",
+        "scrambleExercise": {
+          "jumbledWords": [
+            "were",
+            "stone",
+            "built",
+            "The",
+            "from",
+            "temples",
+            "giant",
+            "."
+          ],
+          "correctSentence": "The temples were built from giant stone.",
+          "punctuationTip": "Check passive order: Plural noun + were + past participle (built)."
+        },
+        "modelParagraph": "Title: The Hidden Compass. Characters: Maya, her brother Adam, and Grandma. Beginning: While Maya was cleaning the attic, she found an old map. Middle: A golden clue was hidden inside a pottery jar. Ending: Together, they discovered old family photographs and learned about their heritage!",
+        "guidedStepsArabic": [
+          "1) العنوان والشخصيات.",
+          "2) البداية والمشكلة.",
+          "3) الحل والنهاية السعيدة."
+        ]
+      },
+      "practiceAndExam": [
+        {
+          "id": "u12-p1",
+          "tier": "easy",
+          "question": "Cotton ______ in Egypt every year.",
+          "options": [
+            "grow",
+            "is grown",
+            "grows",
+            "was grew"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cotton does not grow itself; present passive takes \"is + past participle (grown)\".",
+          "whyOthersWrong": "\"grow/grows\" need a human subject; \"was grew\" uses V2 instead of p.p."
+        },
+        {
+          "id": "u12-p2",
+          "tier": "challenge",
+          "question": "These ancient bowls ______ from river clay 3,000 years ago.",
+          "options": [
+            "are made",
+            "were made",
+            "made",
+            "was made"
+          ],
+          "correctIndex": 1,
+          "explanation": "Plural \"bowls\" + \"3,000 years ago\" requires Past Passive \"were made\".",
+          "whyOthersWrong": "\"are made\" is present; \"was made\" is singular; \"made\" is active."
+        }
+      ],
+      "realCommunicationChallenge": {
+        "missionTitle": "My Grade 5 Graduation Reflection",
+        "scenarioArabic": "اكتب 3 جمل بالإنجليزية عن أهم شيء تعلمته هذا العام وما أنت فخور به.",
+        "starterFrames": [
+          "This year I learned how to...",
+          "I am proud because now I can..."
+        ]
+      }
+    }
+  ],
+  "foundation": {
+    "phonicsRescue": [
+      {
+        "group": "Short vs Long Vowels",
+        "rule": "Silent \"e\" at the end makes the vowel say its name!",
+        "examples": [
+          "hat → hate",
+          "kit → kite",
+          "not → note",
+          "cub → cube"
+        ]
+      },
+      {
+        "group": "Magic Two-Letter Sounds",
+        "rule": "Two letters team up to make ONE brand-new sound:",
+        "examples": [
+          "sh = ش (shirt)",
+          "ch = تش (chair)",
+          "th = ث/ذ (three / this)",
+          "ph = ف (pharmacy)"
+        ]
+      },
+      {
+        "group": "Quiet Letters (Silent)",
+        "rule": "Written on paper, silent on your tongue:",
+        "examples": [
+          "k before n: know",
+          "w before r: write",
+          "t in listen",
+          "b after m: climb"
+        ]
+      },
+      {
+        "group": "Past -ed 3 Sounds",
+        "rule": "How -ed sounds at the end of regular past verbs:",
+        "examples": [
+          "/t/ walked, packed",
+          "/d/ played, cleaned",
+          "/ɪd/ visited, wanted"
+        ]
+      }
+    ],
+    "survivalWords": [
+      {
+        "word": "because",
+        "ar": "لأن",
+        "cue": "لبيان السبب"
+      },
+      {
+        "word": "between",
+        "ar": "بين شيئين",
+        "cue": "حرف جر للمكان"
+      },
+      {
+        "word": "always",
+        "ar": "دائماً",
+        "cue": "100% من الوقت"
+      },
+      {
+        "word": "never",
+        "ar": "أبداً",
+        "cue": "0% من الوقت"
+      },
+      {
+        "word": "should",
+        "ar": "ينبغي أن",
+        "cue": "للنصيحة الجيدة"
+      },
+      {
+        "word": "healthy",
+        "ar": "صحي",
+        "cue": "طعام أو أسلوب حياة"
+      },
+      {
+        "word": "environment",
+        "ar": "البيئة",
+        "cue": "العالم من حولنا"
+      },
+      {
+        "word": "discover",
+        "ar": "يكتشف",
+        "cue": "يجد شيئاً جديداً"
+      },
+      {
+        "word": "yesterday",
+        "ar": "أمس",
+        "cue": "مفتاح الماضي البسيط"
+      },
+      {
+        "word": "tomorrow",
+        "ar": "غداً",
+        "cue": "مفتاح المستقبل going to"
+      },
+      {
+        "word": "different",
+        "ar": "مختلف",
+        "cue": "عكس same"
+      },
+      {
+        "word": "important",
+        "ar": "مهم",
+        "cue": "صفة أساسية للكتابة"
+      }
+    ],
+    "instructionsDecoder": [
+      {
+        "en": "Listen and circle",
+        "ar": "استمع وضع دائرة حول الإجابة الصحيحة",
+        "tip": "ركز على أول جملتين في النص المسموع"
+      },
+      {
+        "en": "Choose the correct answer",
+        "ar": "اختر الإجابة الصحيحة من بين الأقواس",
+        "tip": "اقرأ الجملة كاملة وحدد زمنها قبل الاختيار"
+      },
+      {
+        "en": "Rearrange the words to make correct sentences",
+        "ar": "أعد ترتيب الكلمات المبعثرة لتكوين جملة مفيدة",
+        "tip": "ابحث عن الفاعل أولاً ثم الفعل ثم الباقي"
+      },
+      {
+        "en": "Read and answer the questions",
+        "ar": "اقرأ القطعة ثم أجب عن الأسئلة",
+        "tip": "ابحث عن الكلمة المفتاحية في السؤال وطابقها داخل الفقرة"
+      },
+      {
+        "en": "Punctuate the following",
+        "ar": "ضع علامات الترقيم المناسبة",
+        "tip": "الحرف الأول دائماً Capital، وأسماء البلاد والأشخاص Capital، وفي الآخر نقطة أو علامة استفهام"
+      }
+    ],
+    "sentenceStarterPuzzles": [
+      {
+        "jumbled": [
+          "grow",
+          "Farmers",
+          "rice",
+          "Egypt",
+          "in",
+          "."
+        ],
+        "answer": "Farmers grow rice in Egypt.",
+        "hintArabic": "فاعل (Farmers) + فعل (grow) + مفعول (rice) + مكان."
+      },
+      {
+        "jumbled": [
+          "did",
+          "Where",
+          "go",
+          "yesterday",
+          "you",
+          "?"
+        ],
+        "answer": "Where did you go yesterday?",
+        "hintArabic": "أداة استفهام + did + فاعل + مصدر الفعل + الزمن؟"
+      },
+      {
+        "jumbled": [
+          "going",
+          "We",
+          "to",
+          "Luxor",
+          "visit",
+          "are",
+          "."
+        ],
+        "answer": "We are going to visit Luxor.",
+        "hintArabic": "الفاعل + are + going to + الفعل + المكان."
+      }
+    ]
+  },
+  "mockExams": [
+    {
+      "id": "en-exam-t1",
+      "title": "Term 1 Comprehensive Exam (Units 1–6)",
+      "scope": "الترم الأول كاملاً · مواصفات الوزارة",
+      "readingPassageTitle": "A Green Friday in Giza",
+      "readingPassage": "Every Friday morning, Youssef helps his uncle in a small organic garden near Giza. Right now, they are watering tomato plants and picking fresh mint. Youssef loves gardening because he enjoys eating healthy food. Last Friday, it was very windy, so they stayed inside the greenhouse and checked the soil.",
+      "questions": [
+        {
+          "id": "ex1-q1",
+          "tier": "exam",
+          "question": "Based on the passage: Why does Youssef love gardening?",
+          "options": [
+            "Because he hates sports",
+            "Because he enjoys eating healthy food",
+            "Because it rains every day",
+            "Because he wants to sell cars"
+          ],
+          "correctIndex": 1,
+          "explanation": "The text states: \"Youssef loves gardening because he enjoys eating healthy food.\"",
+          "whyOthersWrong": "Sports, daily rain, and selling cars are not in the text."
+        },
+        {
+          "id": "ex1-q2",
+          "tier": "exam",
+          "question": "Would you like ______ fresh orange juice?",
+          "options": [
+            "any",
+            "some",
+            "a",
+            "many"
+          ],
+          "correctIndex": 1,
+          "explanation": "Unit 1 rule: Polite offers (\"Would you like...\") use \"some\".",
+          "whyOthersWrong": "\"any\" is for negatives/ordinary questions; \"a/many\" do not fit uncountable juice."
+        },
+        {
+          "id": "ex1-q3",
+          "tier": "exam",
+          "question": "She ______ late for school.",
+          "options": [
+            "always is",
+            "is never",
+            "never are",
+            "do never"
+          ],
+          "correctIndex": 1,
+          "explanation": "Unit 3 rule: Frequency adverbs (\"never/always\") go AFTER am/is/are.",
+          "whyOthersWrong": "Putting the adverb before \"is\" violates verb-to-be order."
+        },
+        {
+          "id": "ex1-q4",
+          "tier": "exam",
+          "question": "Listen! The students ______ an environmental song right now.",
+          "options": [
+            "sing",
+            "sang",
+            "are singing",
+            "is singing"
+          ],
+          "correctIndex": 2,
+          "explanation": "Unit 4 rule: \"Listen!\" and \"right now\" + plural subject \"students\" → \"are singing\".",
+          "whyOthersWrong": "\"is singing\" is singular; \"sing/sang\" are wrong tenses."
+        },
+        {
+          "id": "ex1-q5",
+          "tier": "exam",
+          "question": "______ eat too many chips before handball training!",
+          "options": [
+            "Doesn’t",
+            "Didn’t",
+            "Don’t",
+            "Shouldn’t"
+          ],
+          "correctIndex": 2,
+          "explanation": "Unit 2 rule: Direct negative commands start with \"Don’t + base verb\".",
+          "whyOthersWrong": "Commands cannot start with Doesn’t/Didn’t/Shouldn’t without a subject."
+        }
+      ]
+    },
+    {
+      "id": "en-exam-t2",
+      "title": "Term 2 Comprehensive Exam (Units 7–12)",
+      "scope": "الترم الثاني كاملاً · مواصفات الوزارة",
+      "readingPassageTitle": "Exploring Aswan Heritage",
+      "readingPassage": "Last winter, Hania traveled with her family to Aswan. While they were sailing in a wooden felucca on the Nile, they saw colorful Nubian houses built from mud bricks. Many famous ancient temples were built in Aswan thousands of years ago. Next spring, Hania is going to return with her school science club!",
+      "questions": [
+        {
+          "id": "ex2-q1",
+          "tier": "exam",
+          "question": "From the passage: What were the Nubian houses made from?",
+          "options": [
+            "Plastic sheets",
+            "Mud bricks",
+            "Ice blocks",
+            "Glass walls"
+          ],
+          "correctIndex": 1,
+          "explanation": "The passage explicitly says \"colorful Nubian houses built from mud bricks\".",
+          "whyOthersWrong": "Plastic, ice, and glass walls contradict the passage."
+        },
+        {
+          "id": "ex2-q2",
+          "tier": "exam",
+          "question": "Did Tarek ______ to the pharmacy last night?",
+          "options": [
+            "went",
+            "goes",
+            "going",
+            "go"
+          ],
+          "correctIndex": 3,
+          "explanation": "Unit 8 rule: After \"Did\" in Past Simple questions, always use the base verb \"go\".",
+          "whyOthersWrong": "\"went\" is past, and \"goes/going\" never follow \"Did\"."
+        },
+        {
+          "id": "ex2-q3",
+          "tier": "exam",
+          "question": "A Nile crocodile is ______ than a desert spider.",
+          "options": [
+            "dangerous",
+            "more dangerous",
+            "most dangerous",
+            "the most dangerous"
+          ],
+          "correctIndex": 1,
+          "explanation": "Unit 9 rule: Comparing two animals with a long adjective + \"than\" requires \"more dangerous\".",
+          "whyOthersWrong": "\"the most...\" is superlative without \"than\"."
+        },
+        {
+          "id": "ex2-q4",
+          "tier": "exam",
+          "question": "While we ______ on the beach, we found a bright shell.",
+          "options": [
+            "walked",
+            "walk",
+            "were walking",
+            "was walking"
+          ],
+          "correctIndex": 2,
+          "explanation": "Unit 11 rule: \"While\" + plural subject \"we\" takes Past Continuous \"were walking\".",
+          "whyOthersWrong": "\"was\" is singular; \"walked/walk\" miss the ongoing action."
+        },
+        {
+          "id": "ex2-q5",
+          "tier": "exam",
+          "question": "Fine Egyptian cotton ______ in the Nile Delta.",
+          "options": [
+            "is grown",
+            "grows",
+            "grown",
+            "were grown"
+          ],
+          "correctIndex": 0,
+          "explanation": "Unit 12 rule: Singular uncountable \"cotton\" in Present Passive takes \"is grown\".",
+          "whyOthersWrong": "\"were grown\" is plural; \"grows\" is active; \"grown\" misses \"is\"."
+        }
+      ]
+    }
+  ]
+}
