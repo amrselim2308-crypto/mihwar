@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ExternalLink, FileText, Globe2, GraduationCap, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ExternalLink, FileText, Globe2, GraduationCap, ShieldCheck, ClipboardList, BookMarked, NotebookPen, ListChecks, LibraryBig } from "lucide-react";
 import { LIBRARY_CATEGORIES, LIBRARY_CURRICULUM_BY_COUNTRY, LIBRARY_FORMATS, localizedOption, type LibrarySubject, type LibraryTerm } from "../../../shared/library-catalog";
 import SiteShell from "@/components/SiteShell";
 import { t } from "@/lib/i18n";
@@ -118,6 +118,29 @@ export default function LibraryPage({ lang, setLang, user, onLogin }: SharedPage
       <div className="library-content">
         <LibraryFilters lang={lang} filters={filters} onChange={changeFilters} onClear={() => changeFilters(emptyFilters)} />
         <section className="library-main" aria-label={t(lang, "Library resources", "موارد المكتبة")}>
+
+          {!savedOnly && <section className="library-category-section" aria-label={t(lang, "Browse by section", "تصفح حسب القسم")}>
+            <div className="library-category-heading"><div><span>{t(lang, "FIND WHAT YOU NEED", "اختار القسم المناسب")}</span><h2>{t(lang, "Explore library sections", "أقسام المكتبة")}</h2></div><button type="button" className={filters.category ? "library-category-reset is-active" : "library-category-reset"} onClick={() => changeFilters({ ...filters, category: "" })}>{t(lang, "All resources", "كل الموارد")}</button></div>
+            <div className="library-category-grid">
+              {LIBRARY_CATEGORIES.map(category => {
+                const categoryIcons = { official_textbook: BookOpen, authorized_reference: BookMarked, study_notes: NotebookPen, past_exams: ClipboardList, question_bank: ListChecks };
+                const Icon = categoryIcons[category.value];
+                const descriptions = {
+                  official_textbook: t(lang, "Curriculum books from official education sources.", "الكتب الدراسية الصادرة عن المصادر التعليمية الرسمية."),
+                  authorized_reference: t(lang, "Licensed books and approved learning references.", "كتب مرخّصة ومراجع تعليمية مصرح باستخدامها."),
+                  study_notes: t(lang, "Teacher notes, explanations and concise summaries.", "مذكرات المعلمين والشرح والملخصات المركزة."),
+                  past_exams: t(lang, "Previous exam papers and revision practice.", "نماذج امتحانات سابقة للتدريب والمراجعة."),
+                  question_bank: t(lang, "Organized questions to test understanding.", "أسئلة منظمة لقياس الفهم والتدرب.")
+                };
+                const selected = filters.category === category.value;
+                return <button type="button" key={category.value} className={selected ? "library-category-card is-selected" : "library-category-card"} aria-pressed={selected} onClick={() => changeFilters({ ...filters, category: selected ? "" : category.value })}>
+                  <span className="library-category-icon"><Icon size={19} /></span><span className="library-category-copy"><strong>{localizedOption(category, lang)}</strong><small>{descriptions[category.value]}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span>
+                </button>;
+              })}
+              <a className="library-category-card library-category-series" href="/literary-library"><span className="library-category-icon"><LibraryBig size={19} /></span><span className="library-category-copy"><strong>{t(lang, "Literary Library", "المكتبة الأدبية")}</strong><small>{t(lang, "Browse author folders and literary collections.", "تصفح مجلدات الكتّاب والمجموعات الأدبية.")}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span></a>
+            </div>
+          </section>}
+
           <div className="library-toolbar"><div className="library-toolbar-copy"><strong>{savedOnly ? t(lang, "Your saved pages", "صفحاتك المحفوظة") : t(lang, "Browse approved resources", "تصفح الموارد المعتمدة")}</strong><span>{savedOnly ? t(lang, `${resultItems.length} saved items match`, `${resultItems.length} موارد محفوظة مطابقة`) : t(lang, "Only administrator-approved items appear in results.", "لا تظهر في النتائج إلا الموارد التي وافقت عليها الإدارة.")}</span></div><button type="button" className="library-saved-toggle" aria-pressed={savedOnly} onClick={() => { setSavedOnly(value => !value); setPage(1); }}><Bookmark size={14} />{savedOnly ? t(lang, "Browse all", "تصفح الكل") : t(lang, "Saved pages", "الصفحات المحفوظة")}</button></div>
 
           {!savedOnly && <div className="library-source-panel">{officialSources.map(source => <article className="library-source-card" key={source.key}><span className="library-source-icon"><FileText size={17} /></span><div><strong>{localizedOption(source.title, lang)}</strong><p>{localizedOption(source.detail, lang)}</p><a href={source.href} target="_blank" rel="noopener noreferrer">{localizedOption(source.note, lang)}<ExternalLink size={12} /></a></div></article>)}<p className="library-source-note">{t(lang, "Official textbooks and third-party works are linked at their source unless Mihwar has documented redistribution rights. A teacher upload is not an official ministry resource.", "تُعرض الكتب الرسمية وأعمال الغير كرابط للمصدر ما لم يوثق محور حق إعادة نشرها. مساهمة المعلم ليست موردًا وزاريًا رسميًا.")}</p></div>}

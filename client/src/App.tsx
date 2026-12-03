@@ -18,6 +18,7 @@ const TeacherApplyPage = lazy(() => import("./pages/TeacherApplyPage"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const StudyAssistant = lazy(() => import("./pages/StudyAssistant"));
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
+const LiteraryLibraryPage = lazy(() => import("./pages/LiteraryLibraryPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const BooksSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.BooksSuitePage })));
 const Book7AgriPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.Book7AgriPage })));
@@ -73,6 +74,7 @@ function AppRouter() {
               <Route path="/admin">{() => <AdminDashboard {...shared} />}</Route>
               <Route path="/study">{() => <StudyAssistant {...shared} />}</Route>
               <Route path="/library">{() => <LibraryPage {...shared} />}</Route>
+              <Route path="/literary-library">{() => <LiteraryLibraryPage {...shared} />}</Route>
               <Route path="/ai-engineering-office">{() => <AIEngineeringOfficePage {...shared} />}</Route>
               <Route path="/books-suite">{() => <BooksSuitePage />}</Route>
               <Route path="/books-suite/agriculture">{() => <Book7AgriPage />}</Route>
