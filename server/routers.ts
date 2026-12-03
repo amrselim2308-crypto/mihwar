@@ -37,6 +37,9 @@ import {
   savePublicTeacherApplication,
   setTeacherReviewState,
   updatePublicTeacherApplicationStatus,
+  createMarketplaceInquiry,
+  listMarketplaceInquiries,
+  updateMarketplaceInquiry,
 } from "./db";
 import { auditLog, bookingRequests, teacherReviews, paymentAttempts, teacherBlockedSlots, teacherAvailability } from "../drizzle/schema";
 import { and, desc, eq, gte, inArray, lte } from "drizzle-orm";
@@ -150,6 +153,29 @@ export const appRouter = router({
   catalog: router({
     subjects: publicProcedure.query(() => supportedSubjects),
     curricula: publicProcedure.query(() => supportedCurricula),
+  }),
+  marketplace: router({
+    submitInquiry: rateLimitedProcedure(5).input(z.object({
+      inquiryType: z.enum(["seller", "buyer"]),
+      category: z.string().trim().min(2).max(80),
+      fullName: z.string().trim().min(2).max(160),
+      phone: z.string().trim().min(8).max(32).regex(/^\\+?[0-9][0-9 ()-]{7,25}$/),
+      email: z.string().trim().email().max(320).optional().or(z.literal("")),
+      country: z.string().trim().min(2).max(80),
+      city: z.string().trim().min(2).max(120),
+      details: z.string().trim().min(15).max(3000),
+      contactConsent: z.literal(true),
+      website: z.string().max(180).optional(),
+    })).mutation(async ({ input }) => {
+      if (input.website?.trim()) return { success: true };
+      await createMarketplaceInquiry({
+        inquiryType: input.inquiryType, category: input.category,
+        fullName: input.fullName, phone: input.phone, email: input.email || null,
+        country: input.country, city: input.city, details: input.details,
+        contactConsent: input.contactConsent,
+      });
+      return { success: true };
+    }),
   }),
   teachers: router({
     search: publicProcedure.input(teacherFilter).query(({ input }) => searchApprovedTeachers(input ?? {})),
@@ -427,6 +453,23 @@ export const appRouter = router({
   }),
   admin: router({
     overview: adminProcedure.query(() => getAdminOverview()),
+    marketplaceInquiries: adminProcedure.query(({ ctx }) => {
+      ctx.res.setHeader("Cache-Control", "private, no-store");
+      return listMarketplaceInquiries().then(async rows => {
+        await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.marketplace_inquiries_viewed", "marketplace_inquiry", null, "success", { resultCount: rows.length });
+        return rows;
+      });
+    }),
+    updateMarketplaceInquiry: rateLimitedAdminProcedure(120).input(z.object({
+      id: z.number().int().positive(),
+      status: z.enum(["contacted", "closed"]),
+      adminNote: z.string().trim().max(2000).optional(),
+    })).mutation(async ({ input, ctx }) => {
+      const updated = await updateMarketplaceInquiry(input.id, input.status, input.adminNote);
+      if (!updated) throw new TRPCError({ code: "NOT_FOUND", message: "Marketplace inquiry not found" });
+      await recordAction(ctx.user.id, ctx.req.ip, ctx.req.get("X-Request-Id"), "admin.marketplace_inquiry_updated", "marketplace_inquiry", input.id, "success", { status: input.status });
+      return updated;
+    }),
     applications: adminProcedure.query(() => listPendingTeacherApplications()),
     publicTeacherApplications: adminProcedure.query(({ ctx }) => {
       ctx.res.setHeader("Cache-Control", "private, no-store");
