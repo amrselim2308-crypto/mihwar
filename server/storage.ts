@@ -102,7 +102,7 @@ export async function storageScanObject(relKey: string, contentType: string): Pr
   const response = await fetch(scannerUrl, {
     method: "POST",
     headers: { Authorization: `Bearer ${ENV.malwareScanToken}`, "Content-Type": contentType, "X-File-Name": key.split("/").at(-1) ?? "upload" },
-    body: bytes,
+    body: Buffer.from(bytes) as unknown as BodyInit,
     signal: AbortSignal.timeout(90_000),
   });
   if (!response.ok) throw new Error(`Malware scanner returned HTTP ${response.status}`);
