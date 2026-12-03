@@ -592,6 +592,28 @@ export const libraryBookmarks = mysqlTable("library_bookmarks", {
   userResourceUnique: uniqueIndex("library_bookmarks_user_resource_uq").on(table.userId, table.resourceId),
 }));
 
+
+/** Marketplace leads are private requests; they do not create orders or payments. */
+export const marketplaceInquiries = mysqlTable("marketplace_inquiries", {
+  id: int("id").autoincrement().primaryKey(),
+  inquiryType: mysqlEnum("inquiryType", ["seller", "buyer"]).notNull(),
+  category: varchar("category", { length: 80 }).notNull(),
+  fullName: varchar("fullName", { length: 160 }).notNull(),
+  phone: varchar("phone", { length: 32 }).notNull(),
+  email: varchar("email", { length: 320 }),
+  country: varchar("country", { length: 80 }).notNull(),
+  city: varchar("city", { length: 120 }).notNull(),
+  details: text("details").notNull(),
+  contactConsent: boolean("contactConsent").notNull(),
+  status: mysqlEnum("status", ["new", "contacted", "closed"]).default("new").notNull(),
+  adminNote: text("adminNote"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIndex: index("marketplace_inquiries_status_created_idx").on(table.status, table.createdAt),
+  typeIndex: index("marketplace_inquiries_type_idx").on(table.inquiryType, table.createdAt),
+}));
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 export type TeacherProfile = typeof teacherProfiles.$inferSelect;
