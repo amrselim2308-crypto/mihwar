@@ -22,9 +22,9 @@ function safeName(name: string, mime: TeacherUploadMetadata["mimeType"]) {
     : mime === "image/jpeg" ? ".jpg"
     : mime === "image/png" ? ".png"
     : mime === "video/mp4" ? ".mp4" : ".webm";
-  let safe = name.normalize("NFC").replace(/[\\/\\u0000-\\u001f\\u007f]/g, "_").replace(/^\\.+/, "").trim().replace(/[. ]+$/, "");
+  let safe = name.normalize("NFC").replace(/[\\/\u0000-\u001f\u007f]/g, "_").replace(/^\.+/, "").trim().replace(/[. ]+$/, "");
   if (!safe) safe = "teacher-application-file";
-  if (!safe.toLowerCase().endsWith(extension)) safe = safe.replace(/\\.[^.]{1,12}$/, "") + extension;
+  if (!safe.toLowerCase().endsWith(extension)) safe = safe.replace(/\.[^.]{1,12}$/, "") + extension;
   return safe.slice(0, 180);
 }
 
@@ -32,7 +32,7 @@ function signature(value: string) {
   return createHmac("sha256", ENV.cookieSecret).update(value).digest();
 }
 
-function signClaims(claims: UploadClaims) {
+function signClaims(claims: UploadClaims) {\n  if (!ENV.cookieSecret || ENV.cookieSecret.length < 32) throw new Error("Upload signing is not configured");
   const payload = Buffer.from(JSON.stringify(claims)).toString("base64url");
   return payload + "." + signature(payload).toString("base64url");
 }
