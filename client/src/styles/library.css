@@ -145,3 +145,25 @@
   border-radius: 14px;
   color: #ffffff;
 }
+
+
+/* Clear library section cards */
+.library-category-section{margin:0 0 20px;padding:18px;border:1px solid rgba(45,212,191,.22);border-radius:14px;background:linear-gradient(145deg,rgba(8,38,34,.72),rgba(5,22,20,.9))}
+.library-category-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.library-category-heading>div>span{font-size:9px;letter-spacing:.12em;font-weight:800;color:#f5d58b}
+.library-category-heading h2{margin:4px 0 0;color:#fff;font-size:19px}
+.library-category-reset{border:1px solid rgba(45,212,191,.32);border-radius:8px;background:rgba(8,38,34,.8);color:#a7f3d0;padding:8px 11px;font-size:10px;white-space:nowrap}
+.library-category-reset.is-active{background:#0d5b55;color:#fff;border-color:#2dd4bf}
+.library-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.library-category-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:88px;padding:12px;text-align:start;text-decoration:none;border:1px solid rgba(45,212,191,.2);border-radius:10px;background:rgba(5,26,23,.8);color:#fff;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.library-category-card:hover{border-color:#2dd4bf;background:rgba(13,91,85,.42);transform:translateY(-2px)}
+.library-category-card.is-selected{border-color:#f5d58b;background:rgba(13,91,85,.55);box-shadow:inset 0 0 0 1px rgba(245,213,139,.2)}
+.library-category-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:9px;background:linear-gradient(145deg,#0d5b55,#0f766e);color:#fef08a}
+.library-category-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.library-category-copy strong{font-size:11px;line-height:1.4;color:#fff}
+.library-category-copy small{font-size:9px;line-height:1.55;color:#b7cfc4}
+.library-category-arrow{flex:none;color:#f5d58b;font-size:16px}
+.library-category-series{border-style:dashed;background:rgba(42,33,20,.38)}
+.library-category-series .library-category-icon{background:linear-gradient(145deg,#795b2d,#a17b3e)}
+@media(max-width:900px){.library-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.library-category-section{padding:13px}.library-category-grid{grid-template-columns:1fr}.library-category-card{min-height:76px}.library-category-heading h2{font-size:16px}}
