@@ -37,6 +37,8 @@ export function SiteShell({
     ["/", t(lang, "Home", "الرئيسية")],
     ["/contact", t(lang, "Contact", "تواصل معنا")],
     ["/literary-library", t(lang, "Literary Library", "المكتبة الأدبية")],
+    ["/reviews", t(lang, "Study reviews", "المراجعات التعليمية")],
+    ["/marketplace/requests", t(lang, "Market inquiries", "طلبات سوق محور")],
     ["/academy", t(lang, "Academy", "الأكاديمية")],
     ["/thanawiya", t(lang, "Secondary education", "الثانوية العامة")],
     ["/academy/careers", t(lang, "Career paths", "المسارات المهنية")],
@@ -70,7 +72,7 @@ export function SiteShell({
       <footer className="site-footer" id="contact">
         <div className="footer-main">
           <div className="footer-brand-block"><Brand small /><p>{t(lang, "From information to awareness. We learn to understand life.", "من المعلومة إلى الوعي. نتعلم لفهم الحياة.")}</p></div>
-          <div className="footer-col"><h3>{t(lang, "Explore", "اكتشف")}</h3><Link href="/teachers">{t(lang, "Find a teacher", "ابحث عن معلّم")}</Link><Link href="/teacher/apply">{t(lang, "For teachers", "للمعلمين")}</Link><Link href="/study">{t(lang, "Study guide", "مساعد الدراسة")}</Link><Link href="/library">{t(lang, "Digital library", "المكتبة الرقمية")}</Link></div>
+          <div className="footer-col"><h3>{t(lang, "Explore", "اكتشف")}</h3><Link href="/teachers">{t(lang, "Find a teacher", "ابحث عن معلّم")}</Link><Link href="/teacher/apply">{t(lang, "For teachers", "للمعلمين")}</Link><Link href="/study">{t(lang, "Study guide", "مساعد الدراسة")}</Link><Link href="/library">{t(lang, "Digital library", "المكتبة الرقمية")}</Link><Link href="/reviews">{t(lang, "Study reviews", "المراجعات التعليمية")}</Link></div>
           <div className="footer-col"><h3>{t(lang, "The Mihwar promise", "وعد محور")}</h3><span>{t(lang, "Profiles reviewed before listing", "مراجعة الملفات قبل عرضها")}</span><span>{t(lang, "Clear lesson requests", "طلبات دروس واضحة")}</span><span>{t(lang, "Progress parents can follow", "تقدم يمكن لولي الأمر متابعته")}</span></div>
           <div className="footer-col"><h3>{t(lang, "Important", "معلومات")}</h3><a href="/#faq">{t(lang, "Frequently asked questions", "الأسئلة الشائعة")}</a><Link href="/contact">{t(lang, "Contact", "التواصل")}</Link><a href="mailto:info@mihwar-edu.com">info@mihwar-edu.com</a><Link href="/privacy">{t(lang, "Privacy notice", "إشعار الخصوصية")}</Link><Link href="/terms">{t(lang, "Terms of use", "شروط الاستخدام")}</Link><span className="footer-note">{t(lang, "Privacy and terms are not published yet.", "لم تُنشر سياسة الخصوصية أو شروط الاستخدام بعد.")}</span></div>
         </div>

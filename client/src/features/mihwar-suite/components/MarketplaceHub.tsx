@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'wouter';
 import {
   CheckCircle2,
   Minus,
@@ -94,9 +95,7 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerCity, setCustomerCity] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'card' | 'cohort'>(
-    'cod'
-  );
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'cohort'>('cod');
   const [checkoutError, setCheckoutError] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
     null
@@ -256,9 +255,7 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
     const paymentLabel =
       paymentMethod === 'cod'
         ? 'الدفع عند الاستلام (COD)'
-        : paymentMethod === 'card'
-          ? 'بطاقة بنكية / إلكترونية'
-          : 'فاتورة دفعة كلية / مجموعة';
+        : 'فاتورة دفعة كلية / مجموعة';
 
     setConfirmedOrder({
       orderNumber: orderNum,
@@ -328,7 +325,7 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                   : ''
               }`}
             >
-              الطلاب والطب والهندسة
+              الطلبة والمستلزمات التعليمية
             </button>
             <button
               type="button"
@@ -343,6 +340,9 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
             </button>
           </nav>
 
+          <Link href="/marketplace/requests" className="hidden lg:inline-flex rounded-lg border border-[#0B6E7A] px-3 py-2 text-xs font-extrabold text-[#0B6E7A] hover:bg-[#E7F3F1] dark:text-[#7AD7DC] dark:border-[#28616A]">
+            تسجيل بائع / طلب منتج
+          </Link>
           {/* Zone 3: PWA Install Button + Theme Toggle + Cart Action */}
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton compact />
@@ -387,7 +387,7 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                     سوق مِحور المتكامل · الشحن لمصر والسعودية والإمارات
                   </div>
                   <h1 className="text-2xl sm:text-4xl font-extrabold text-[#084F5A] dark:text-white leading-tight text-balance">
-                    سوق الأجريتك والزراعة المنزلية وسوق أدوات الطلاب والطب والهندسة
+                    السوق الزراعي والتقنيات الحديثة وسوق مستلزمات الطلبة والتعليم
                   </h1>
                   <p className="text-base sm:text-lg text-[#1D4B54] dark:text-[#C5E4E8] leading-relaxed">
                     من أنظمة الزراعة المائية والاستزراع السمكي المنزلي وزراعة الأسطح
@@ -405,14 +405,14 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-extrabold rounded-xl bg-gradient-to-l from-[#0B6E7A] to-[#1D9BA6] text-white hover:from-[#085964] hover:to-[#178791] shadow-sm transition-all cursor-pointer whitespace-nowrap"
                   >
                     <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                    <span>تسوّق الأجريتك والمنزل</span>
+                    <span>السوق الزراعي والتقنيات الحديثة</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDivisionSelect('students')}
                     className="inline-flex items-center gap-2 px-4 py-3 text-sm font-extrabold rounded-xl bg-white dark:bg-[#0E2027] border border-[#2CB1B8] dark:border-[#38B6BE] text-[#084F5A] dark:text-[#7AD7DC] hover:bg-[#E6F7F7] dark:hover:bg-[#13333D] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>أدوات الطلاب والطب والهندسة</span>
+                    <span>سوق الطلبة والمستلزمات التعليمية</span>
                   </button>
                   <button
                     type="button"
@@ -438,6 +438,33 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
           </div>
         </section>
 
+        {/* Two-market expansion roadmap */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+          <div className="rounded-2xl border border-[#D5E6E7] dark:border-[#1B3A44] bg-white dark:bg-[#0E2027] p-5 sm:p-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+              <div>
+                <div className="text-xs font-extrabold text-[#0F766E] dark:text-[#5EEAD4]">مساران واضحان داخل سوق محور</div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#084F5A] dark:text-white mt-1">سوقان متخصصان تحت منصة واحدة</h2>
+                <p className="text-sm text-[#557078] dark:text-[#A9C9CE] mt-2">نوسّع التشكيلة تدريجيًا مع اعتماد الموردين والمنتجات قبل عرضها للبيع.</p>
+              </div>
+              <span className="text-xs font-bold rounded-full px-3 py-2 bg-[#EAF6F1] text-[#176345] dark:bg-[#12352C] dark:text-[#8CE0B8]">التوسع على مراحل</span>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#D7E9DC] bg-[#F5FAF6] dark:bg-[#10251F] dark:border-[#244A3A] p-4">
+                <div className="font-extrabold text-[#176345] dark:text-[#8CE0B8] mb-2">السوق الزراعي والتقنيات الحديثة</div>
+                <p className="text-sm leading-6 text-[#45665A] dark:text-[#B8D7C9]">معدات وأدوات زراعية، أنظمة ري وتنقيط، بذور، أسمدة ومدخلات زراعية، أجهزة قياس واستشعار، وقطع غيار وصيانة.</p>
+                <div className="text-xs font-bold text-[#527466] dark:text-[#A4C8B7] mt-3">المعروض حاليًا: الزراعة المائية، الاستزراع المنزلي، أجهزة القياس، وبعض مستلزمات الزراعة.</div>
+              </div>
+              <div className="rounded-xl border border-[#D6E7EC] bg-[#F3F9FA] dark:bg-[#10232A] dark:border-[#244954] p-4">
+                <div className="font-extrabold text-[#0B6875] dark:text-[#7AD7DC] mb-2">سوق الطلبة والمستلزمات التعليمية</div>
+                <p className="text-sm leading-6 text-[#45636A] dark:text-[#B8D5D9]">كتب ومراجع، أدوات مكتبية، حقائب، أدوات مدرسية وجامعية، حاسبات وإلكترونيات تعليمية، ومستلزمات الهندسة والطب.</p>
+                <div className="text-xs font-bold text-[#527078] dark:text-[#A4C8CE] mt-3">المعروض حاليًا: باقات مدرسية وأدوات هندسية وطبية مختارة.</div>
+              </div>
+            </div>
+            <p className="text-xs leading-6 text-[#7A6A4B] dark:text-[#D9C79E] mt-4">تنبيه: أقسام الموردين وطلبات الشراء والبيع الفعلي تحتاج ربطًا خلفيًا واعتماد حسابات البائعين؛ لا نعرضها كخدمة مفعّلة قبل اكتمالها. الدفع الإلكتروني مؤجل للمرحلة الأخيرة.</p>
+          </div>
+        </section>
+
         {/* Catalog Controls Bar: Search, Divisions, Currency, Group Bundle Pricing */}
         <section
           id="market-catalog"
@@ -450,8 +477,8 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                 {(
                   [
                     ['all', 'كل المنتجات (14)'],
-                    ['agritech', 'سوق الأجريتك والزراعة المنزلية'],
-                    ['students', 'سوق الطلاب والطب والهندسة'],
+                    ['agritech', 'السوق الزراعي والتقنيات الحديثة'],
+                    ['students', 'سوق الطلبة والمستلزمات التعليمية'],
                     ['bundles', 'باقات الكلية والاشتراكات'],
                   ] as const
                 ).map(([key, label]) => (
@@ -996,16 +1023,14 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                 <div className="p-6 rounded-2xl bg-[#ECFDF5] dark:bg-[#0F352A] border-2 border-[#10B981] space-y-3">
                   <div className="flex items-center gap-2 text-[#047857] dark:text-[#6EE7B7] font-extrabold text-lg">
                     <PackageCheck className="w-6 h-6" />
-                    <span>تم تأكيد الطلب {confirmedOrder.orderNumber}</span>
+                    <span>تم تجهيز ملخص الطلب {confirmedOrder.orderNumber}</span>
                   </div>
                   <p className="text-sm text-[#064E3B] dark:text-[#CBE6DC] leading-relaxed">
-                    شكرًا لك يا {confirmedOrder.customerName}. جارٍ تجهيز شحنتك (
-                    {confirmedOrder.itemCount} قطعة) للتوصيل إلى{' '}
-                    {confirmedOrder.city}. طريقة الدفع:{' '}
-                    {confirmedOrder.paymentMethod}.
+                    شكرًا لك يا {confirmedOrder.customerName}. هذا ملخص محلي لطلبك المكوّن من (
+                    {confirmedOrder.itemCount} قطعة) إلى {confirmedOrder.city}. طريقة الدفع المختارة: {confirmedOrder.paymentMethod}. لم يتم إرسال الطلب أو بدء الشحن.
                   </p>
                   <div className="text-base font-extrabold text-[#047857] dark:text-[#6EE7B7] tabular-nums">
-                    الإجمالي المؤكد: {confirmedOrder.totalFormatted}
+                    إجمالي تقديري: {confirmedOrder.totalFormatted}
                   </div>
                   <button
                     type="button"
@@ -1116,8 +1141,9 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                     className="p-4 rounded-xl bg-white dark:bg-[#0E2027] border border-[#CFE4E6] dark:border-[#1B3A44] space-y-3"
                   >
                     <h3 className="text-sm font-extrabold text-[#084F5A] dark:text-white">
-                      بيانات التوصيل والدفع
+                      بيانات الطلب والتوصيل
                     </h3>
+                    <p className="text-xs leading-6 text-[#8A5A12] bg-[#FFF8E8] border border-[#F3D99B] rounded-lg px-3 py-2">هذه نسخة تجهيز الطلبات: عند التأكيد سيظهر ملخص محلي للتجربة فقط، ولن يُرسل الطلب إلى بائع أو يُحصّل أي مبلغ في هذه المرحلة.</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <input
                         type="text"
@@ -1155,7 +1181,6 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                       {(
                         [
                           ['cod', 'الدفع عند الاستلام (COD)'],
-                          ['card', 'بطاقة إلكترونية'],
                           ['cohort', 'فاتورة مجموعة كلية'],
                         ] as const
                       ).map(([pmKey, pmLabel]) => (
@@ -1207,7 +1232,7 @@ export const MarketplaceHub: React.FC<MarketplaceHubProps> = ({
                       type="submit"
                       className="w-full py-3 rounded-xl bg-gradient-to-l from-[#0B6E7A] to-[#1D9BA6] text-white text-sm font-extrabold hover:from-[#085964] hover:to-[#178791] cursor-pointer"
                     >
-                      تأكيد الطلب الآن
+                      تجهيز ملخص الطلب
                     </button>
                   </form>
                 </>

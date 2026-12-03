@@ -11,6 +11,7 @@ import {
   teacherProfiles,
   teacherReviews,
   paymentAttempts,
+  marketplaceInquiries,
   type TeacherProfile,
   users,
 } from "../drizzle/schema";
@@ -530,4 +531,51 @@ export async function getAdminOverview() {
     students: children.length,
     bookings: await getBookingsSummary(),
   };
+}
+
+export type MarketplaceInquiryInput = {
+  inquiryType: "seller" | "buyer";
+  category: string;
+  fullName: string;
+  phone: string;
+  email: string | null;
+  country: string;
+  city: string;
+  details: string;
+  contactConsent: true;
+};
+
+export async function createMarketplaceInquiry(input: MarketplaceInquiryInput) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const [result] = await db.insert(marketplaceInquiries).values(input);
+  return { id: Number(result.insertId), status: "new" as const };
+}
+
+export async function listMarketplaceInquiries() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select({
+    id: marketplaceInquiries.id, inquiryType: marketplaceInquiries.inquiryType,
+    category: marketplaceInquiries.category, fullName: marketplaceInquiries.fullName,
+    phone: marketplaceInquiries.phone, email: marketplaceInquiries.email,
+    country: marketplaceInquiries.country, city: marketplaceInquiries.city,
+    details: marketplaceInquiries.details, status: marketplaceInquiries.status,
+    adminNote: marketplaceInquiries.adminNote, createdAt: marketplaceInquiries.createdAt,
+  }).from(marketplaceInquiries).orderBy(desc(marketplaceInquiries.createdAt)).limit(200);
+}
+
+export async function updateMarketplaceInquiry(id: number, status: "contacted" | "closed", adminNote?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const existing = await db.select({ id: marketplaceInquiries.id }).from(marketplaceInquiries)
+    .where(eq(marketplaceInquiries.id, id)).limit(1);
+  if (!existing.length) return null;
+  await db.update(marketplaceInquiries).set({ status, ...(adminNote === undefined ? {} : { adminNote }) })
+    .where(eq(marketplaceInquiries.id, id));
+  const rows = await db.select({
+    id: marketplaceInquiries.id, status: marketplaceInquiries.status,
+    adminNote: marketplaceInquiries.adminNote,
+  }).from(marketplaceInquiries).where(eq(marketplaceInquiries.id, id)).limit(1);
+  return rows[0] ?? null;
 }

@@ -19,6 +19,8 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const StudyAssistant = lazy(() => import("./pages/StudyAssistant"));
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
 const LiteraryLibraryPage = lazy(() => import("./pages/LiteraryLibraryPage"));
+const ReviewCenterPage = lazy(() => import("./pages/ReviewCenterPage"));
+const MarketplaceInquiryPage = lazy(() => import("./pages/MarketplaceInquiryPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const BooksSuitePage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.BooksSuitePage })));
 const Book7AgriPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.Book7AgriPage })));
@@ -75,10 +77,12 @@ function AppRouter() {
               <Route path="/study">{() => <StudyAssistant {...shared} />}</Route>
               <Route path="/library">{() => <LibraryPage {...shared} />}</Route>
               <Route path="/literary-library">{() => <LiteraryLibraryPage {...shared} />}</Route>
+              <Route path="/reviews">{() => <ReviewCenterPage {...shared} />}</Route>
               <Route path="/ai-engineering-office">{() => <AIEngineeringOfficePage {...shared} />}</Route>
               <Route path="/books-suite">{() => <BooksSuitePage />}</Route>
               <Route path="/books-suite/agriculture">{() => <Book7AgriPage />}</Route>
               <Route path="/thanawiya">{() => <ThanawiyaSuitePage />}</Route>
+              <Route path="/marketplace/requests">{() => <MarketplaceInquiryPage {...shared} />}</Route>
               <Route path="/marketplace">{() => <MarketplaceSuitePage />}</Route>
               <Route path="/engineering-hub">{() => <EngineeringSuitePage />}</Route>
               <Route path="/academy">{() => <AcademySuitePage />}</Route>
