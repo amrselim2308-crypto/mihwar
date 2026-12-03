@@ -56,7 +56,7 @@ export default function ContributionForm({ lang }: { lang: Language }) {
     if (!gradeCode) { setMessageIsError(true); setMessage(t(lang, "Choose the grade.", "اختر الصف.")); return; }
     if (format === "pdf" && !file && !externalUrl) { setMessageIsError(true); setMessage(t(lang, "Choose a PDF file or enter an HTTPS PDF link.", "اختر ملف PDF أو أدخل رابط PDF آمنًا.")); return; }
     if (format !== "pdf" && !externalUrl) { setMessageIsError(true); setMessage(t(lang, "Enter an HTTPS resource link.", "أدخل رابط المورد بصيغة HTTPS.")); return; }
-    if (file && file.size > 5 * 1024 * 1024) { setMessageIsError(true); setMessage(t(lang, "The PDF must be 5 MB or smaller.", "يجب ألا يتجاوز PDF حجم 5 ميجابايت.")); return; }
+    if (file && file.size > 3 * 1024 * 1024) { setMessageIsError(true); setMessage(t(lang, "The PDF must be 3 MB or smaller.", "يجب ألا يتجاوز PDF حجم 3 ميجابايت.")); return; }
     try {
       const fileBase64 = file ? await readBase64(file) : undefined;
       submit.mutate({
@@ -92,7 +92,7 @@ export default function ContributionForm({ lang }: { lang: Language }) {
       <label className="library-field"><span>{t(lang, "Format", "نوع المورد")}</span><select value={format} onChange={event => { setFormat(event.target.value as typeof format); setFile(null); }}>{LIBRARY_FORMATS.map(option => <option key={option.value} value={option.value}>{localizedOption(option, lang)}</option>)}</select></label>
       <label className="library-field library-field-wide"><span>{t(lang, "Resource title", "عنوان المورد")}</span><input name="title" minLength={3} maxLength={240} required placeholder={t(lang, "For example: Term 1 reading review", "مثال: مراجعة القراءة للفصل الأول")} /></label>
       <label className="library-field library-field-wide"><span>{t(lang, "Short description", "وصف مختصر")}</span><textarea name="description" rows={3} maxLength={3000} placeholder={t(lang, "What will learners find useful?", "ما الفائدة التي سيجدها الطالب؟")} /></label>
-      <label className="library-field"><span>{t(lang, "Original PDF only (max 5 MB)", "ملف PDF أصلي فقط (حتى 5 ميجابايت)")}</span><input type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] ?? null)} disabled={!fileUploadAllowed} /></label>
+      <label className="library-field"><span>{t(lang, "Original PDF only (max 3 MB)", "ملف PDF أصلي فقط (حتى 3 ميجابايت)")}</span><input type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] ?? null)} disabled={!fileUploadAllowed} /></label>
       <label className="library-field"><span>{t(lang, "HTTPS resource link", "رابط المورد الآمن")}</span><input name="externalUrl" type="url" placeholder="https://…" /></label>
       <label className="library-field"><span>{t(lang, "Academic year (optional)", "العام الدراسي (اختياري)")}</span><input name="academicYear" placeholder="2026-2027" /></label>
       <label className="library-field"><span>{t(lang, "Publisher / creator", "الناشر أو المؤلف")}</span><input name="publisherName" maxLength={180} /></label>
