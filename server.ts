@@ -11,6 +11,9 @@ import { publicPlatformScript } from "./server/_core/publicConfig";
 import { registerPaymobWebhook } from "./server/_core/paymob";
 import { requireCsrf } from "./server/_core/security";
 import { ENV } from "./server/_core/env";
+import { sql } from "drizzle-orm";
+import { getDb } from "./server/db";
+import { checkStorageConnection } from "./server/storage";
 
 /**
  * Vercel's Express runtime invokes this exported app for dynamic requests.
@@ -42,18 +45,37 @@ app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use(requireCsrf);
 
-app.get("/api/health", (_req, res) => {
+app.get("/api/health", async (_req, res) => {
   const sessionConfigured = ENV.cookieSecret.length >= 64;
-  const databaseConfigured = Boolean(ENV.databaseUrl);
-  const storageConfigured = Boolean(
-    ENV.s3Bucket && ENV.s3Region && ENV.s3AccessKeyId &&
-    ENV.s3SecretAccessKey && ENV.s3Endpoint
-  );
-  const ready = sessionConfigured && databaseConfigured && storageConfigured;
-  res.status(200).json({
+  let databaseConnected = false;
+  let storageConnected = false;
+
+  if (ENV.databaseUrl) {
+    try {
+      const db = await getDb();
+      if (db) {
+        await db.execute(sql`SELECT 1`);
+        databaseConnected = true;
+      }
+    } catch {
+      databaseConnected = false;
+    }
+  }
+
+  if (ENV.s3Bucket && ENV.s3Region && ENV.s3AccessKeyId && ENV.s3SecretAccessKey && ENV.s3Endpoint) {
+    try {
+      await checkStorageConnection();
+      storageConnected = true;
+    } catch {
+      storageConnected = false;
+    }
+  }
+
+  const ready = sessionConfigured && databaseConnected && storageConnected;
+  res.status(ready ? 200 : 503).json({
     status: ready ? "ok" : "degraded",
     runtime: "vercel-express",
-    checks: { sessionConfigured, databaseConfigured, storageConfigured },
+    checks: { sessionConfigured, databaseConnected, storageConnected },
   });
 });
 
