@@ -304,12 +304,12 @@ export async function savePublicTeacherApplication(
           preparedDocuments.map(document => ({ ...document, applicationId })),
         );
       }
-      return true;
+      return applicationId;
     });
-    return { saved };
+    return { saved: Boolean(saved), applicationId: typeof saved === "number" ? saved : null };
   } catch (error) {
     const dbError = error as { code?: string; errno?: number };
-    if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) return { saved: false };
+    if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) return { saved: false, applicationId: null };
     throw error;
   }
 }
