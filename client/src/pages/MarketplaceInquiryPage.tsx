@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import type { SharedPageProps } from "@/pages/Home";
@@ -18,7 +18,7 @@ export default function MarketplaceInquiryPage(props: SharedPageProps) {
   const submit = trpc.marketplace.submitInquiry.useMutation();
   const isAr = props.lang === "ar";
   const reset = () => { setFullName(""); setPhone(""); setEmail(""); setCity(""); setDetails(""); setConsent(false); };
-  const onSubmit = (event: React.FormEvent) => {
+  const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     submit.mutate({ inquiryType: kind, category, fullName, phone, email, country, city, details, contactConsent: true, website }, { onSuccess: reset });
   };
