@@ -120,8 +120,8 @@ export const libraryRouter = router({
     let storageKey: string | null = null;
     if (input.fileBase64) {
       const bytes = Buffer.from(input.fileBase64, "base64");
-      if (bytes.byteLength === 0 || bytes.byteLength > 5 * 1024 * 1024 || bytes.subarray(0, 5).toString("ascii") !== "%PDF-") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Upload a valid PDF file up to 5 MB" });
+      if (bytes.byteLength === 0 || bytes.byteLength > 3 * 1024 * 1024 || bytes.subarray(0, 5).toString("ascii") !== "%PDF-") {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Upload a valid PDF file up to 3 MB" });
       }
       try {
         const uploaded = await storagePut(`mihwar/library/${randomUUID()}.pdf`, bytes, "application/pdf");
