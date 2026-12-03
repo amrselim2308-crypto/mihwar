@@ -74,7 +74,7 @@ export async function createTeacherUploadTickets(applicationId: number, files: T
       ...metadata, originalName: safeName(metadata.originalName, mime), applicationId, key,
       exp: Math.floor(Date.now() / 1000) + 30 * 60,
     };
-    const signed = await storageCreateSignedUploadUrl(key, mime, 300);
+    const signed = await storageCreateSignedUploadUrl(key, mime, 600);
     return { url: signed.url, method: "PUT" as const, headers: signed.headers, token: signClaims(claims), originalName: claims.originalName };
   }));
 }
