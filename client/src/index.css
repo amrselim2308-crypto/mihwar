@@ -1943,28 +1943,28 @@ body { background: #F6F5EF; color: #203A35; }
 /* MIHWAR: replace white page surfaces with warm beige only.
    Keep the Earth hero, layout, typography, and accent colors unchanged. */
 :root {
-  --cream: #F1E7D5;
-  --paper: #F1E7D5;
-  --mihwar-bg-primary: #F1E7D5;
-  --mihwar-bg-secondary: #F1E7D5;
-  --mihwar-surface: #F1E7D5;
+  --cream: #E6D5B8;
+  --paper: #E6D5B8;
+  --mihwar-bg-primary: #E6D5B8;
+  --mihwar-bg-secondary: #E6D5B8;
+  --mihwar-surface: #E6D5B8;
 }
 body,
 .site-frame {
-  background-color: #F1E7D5;
+  background-color: #E6D5B8;
 }
 .button-light,
 .mihwar-final-secondary {
-  background-color: #F1E7D5;
+  background-color: #E6D5B8;
 }
 /* All non-hero routes: page canvas and white utility surfaces become beige. */
 .site-frame main:not(:has(.mihwar-landing-v2)) {
-  background-color: #F1E7D5;
+  background-color: #E6D5B8;
 }
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-white"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#fff"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#FFF"] {
-  background-color: #F1E7D5 !important;
+  background-color: #E6D5B8 !important;
 }
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#020"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#03"],
@@ -1980,23 +1980,23 @@ body,
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0D"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0E"],
 .site-frame main:not(:has(.mihwar-landing-v2)) [class*="bg-[#0F"] {
-  background: #F1E7D5 !important;
+  background: #E6D5B8 !important;
 }
 /* Light homepage cards and surfaces below/around the unchanged hero. */
 .subject-tile {
-  background: rgba(241, 231, 213, .78);
+  background: rgba(230, 213, 184, .86);
 }
 .subject-tile:hover {
-  background: #F1E7D5;
+  background: #E6D5B8;
 }
 .mihwar-about-section,
 .mihwar-everyone-section {
-  background: linear-gradient(135deg, #F1E7D5, #E9DDC8);
+  background: linear-gradient(135deg, #E6D5B8, #DCC6A3);
 }
 .mihwar-content-card,
 .mihwar-philosophy-item {
-  background: linear-gradient(145deg, #F1E7D5, #E9DDC8);
+  background: linear-gradient(145deg, #E6D5B8, #DCC6A3);
 }
 .mihwar-final-cta {
-  background: linear-gradient(135deg, #F1E7D5, #E9DDC8);
+  background: linear-gradient(135deg, #E6D5B8, #DCC6A3);
 }
