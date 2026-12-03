@@ -66,7 +66,7 @@ export async function storageCreateSignedUploadUrl(
   relKey: string,
   contentType: string,
   expiresIn = 300,
-): Promise<{ key: string; url: string }> {
+): Promise<{ key: string; url: string; headers: Record<string, string> }> {
   const key = normalizeKey(relKey);
   if (!contentType || contentType.length > 120) throw new Error("Invalid upload content type");
   if (!Number.isInteger(expiresIn) || expiresIn < 60 || expiresIn > 600) {
