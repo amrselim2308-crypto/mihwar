@@ -89,7 +89,15 @@ export async function storageScanObject(relKey: string, contentType: string): Pr
   if (!object.Body) throw new Error("Uploaded object is empty");
   const bytes = await object.Body.transformToByteArray();
   if (bytes.byteLength > 100 * 1024 * 1024) throw new Error("Uploaded object exceeds scanner limit");
-  const response = await fetch(ENV.malwareScanUrl, {
+  const validSignature = contentType === "application/pdf" ? Buffer.from(bytes).subarray(0, 5).toString("ascii") === "%PDF-"
+    : contentType === "image/jpeg" ? bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+    : contentType === "image/png" ? Buffer.from(bytes).subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+    : contentType === "video/mp4" ? Buffer.from(bytes).subarray(4, 8).toString("ascii") === "ftyp"
+    : contentType === "video/webm" ? Buffer.from(bytes).subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3])) : false;
+  if (!validSignature) throw new Error("Uploaded file signature does not match its declared type");
+  const scannerUrl = new URL(ENV.malwareScanUrl);
+  if (scannerUrl.protocol !== "https:") throw new Error("Malware scanner URL must use HTTPS");
+  const response = await fetch(scannerUrl, {
     method: "POST",
     headers: { Authorization: `Bearer ${ENV.malwareScanToken}`, "Content-Type": contentType, "X-File-Name": key.split("/").at(-1) ?? "upload" },
     body: bytes,
