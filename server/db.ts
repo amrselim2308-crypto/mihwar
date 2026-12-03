@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray, like, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, isNull, like, lte, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   bookingRequests,
@@ -19,7 +19,7 @@ import { ENV } from "./_core/env";
 import { canTransitionBookingStatus, type BookingStatus, type BookingTransitionTarget } from "./booking-state";
 import type { PreparedPublicApplicationDocument } from "./teacher-application-documents";
 import { randomUUID } from "node:crypto";
-import { storagePut } from "./storage";
+import { storageDeleteObject, storagePut } from "./storage";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -304,14 +304,89 @@ export async function savePublicTeacherApplication(
           preparedDocuments.map(document => ({ ...document, applicationId })),
         );
       }
-      return true;
+      return applicationId;
     });
-    return { saved };
+    return { saved: Boolean(saved), applicationId: typeof saved === "number" ? saved : null };
   } catch (error) {
     const dbError = error as { code?: string; errno?: number };
-    if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) return { saved: false };
+    if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) return { saved: false, applicationId: null };
     throw error;
   }
+}
+
+export async function attachPublicTeacherApplicationDocument(input: {
+  applicationId: number;
+  documentType: "qualification" | "experience" | "supporting" | "intro_video";
+  originalName: string;
+  mimeType: "application/pdf" | "image/jpeg" | "image/png" | "video/mp4" | "video/webm";
+  fileSize: number;
+  storageKey: string;
+  scanStatus: "pending_scan" | "clean" | "infected";
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const application = await db.select({ id: teacherPublicApplications.id })
+    .from(teacherPublicApplications)
+    .where(eq(teacherPublicApplications.id, input.applicationId)).limit(1);
+  if (!application.length) throw new Error("Teacher application not found");
+  const existing = await db.select({ id: teacherPublicApplicationDocuments.id })
+    .from(teacherPublicApplicationDocuments)
+    .where(eq(teacherPublicApplicationDocuments.storageKey, input.storageKey)).limit(1);
+  if (existing.length) return;
+  await db.insert(teacherPublicApplicationDocuments).values({
+    ...input,
+    storageVerifiedAt: new Date(),
+    retentionExpiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+  });
+}
+
+export async function deletePublicTeacherApplicationDocument(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const rows = await db.select({ storageKey: teacherPublicApplicationDocuments.storageKey })
+    .from(teacherPublicApplicationDocuments)
+    .where(eq(teacherPublicApplicationDocuments.id, id)).limit(1);
+  if (!rows.length) return false;
+  if (rows[0].storageKey) await storageDeleteObject(rows[0].storageKey);
+  await db.update(teacherPublicApplicationDocuments)
+    .set({ deletedAt: new Date(), storageKey: null })
+    .where(eq(teacherPublicApplicationDocuments.id, id));
+  return true;
+}
+
+export async function deleteExpiredTeacherApplicationDocuments(now = new Date()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const expired = await db.select({
+    id: teacherPublicApplicationDocuments.id,
+    storageKey: teacherPublicApplicationDocuments.storageKey,
+  }).from(teacherPublicApplicationDocuments)
+    .where(and(
+      lte(teacherPublicApplicationDocuments.retentionExpiresAt, now),
+      isNull(teacherPublicApplicationDocuments.deletedAt),
+      isNotNull(teacherPublicApplicationDocuments.storageKey),
+    ))
+    .limit(50);
+  const results = await Promise.allSettled(expired.map(async item => {
+    if (item.storageKey) await storageDeleteObject(item.storageKey);
+    await db.update(teacherPublicApplicationDocuments)
+      .set({ deletedAt: now, storageKey: null })
+      .where(eq(teacherPublicApplicationDocuments.id, item.id));
+  }));
+  return {
+    deleted: results.filter(result => result.status === "fulfilled").length,
+    failed: results.filter(result => result.status === "rejected").length,
+  };
+}
+
+export async function updatePublicTeacherApplicationDocumentScanStatus(
+  id: number,
+  scanStatus: "clean" | "infected" | "pending_scan",
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(teacherPublicApplicationDocuments).set({ scanStatus })
+    .where(eq(teacherPublicApplicationDocuments.id, id));
 }
 
 export async function listPublicTeacherApplications() {
@@ -327,9 +402,10 @@ export async function listPublicTeacherApplications() {
       originalName: teacherPublicApplicationDocuments.originalName,
       mimeType: teacherPublicApplicationDocuments.mimeType,
       fileSize: teacherPublicApplicationDocuments.fileSize,
+      scanStatus: teacherPublicApplicationDocuments.scanStatus,
       createdAt: teacherPublicApplicationDocuments.createdAt,
     }).from(teacherPublicApplicationDocuments)
-      .where(inArray(teacherPublicApplicationDocuments.applicationId, rows.map(row => row.id)))
+      .where(and(inArray(teacherPublicApplicationDocuments.applicationId, rows.map(row => row.id)), isNull(teacherPublicApplicationDocuments.deletedAt)))
       .orderBy(teacherPublicApplicationDocuments.id)
     : [];
   const documentsByApplication = new Map<number, typeof documentRows>();
@@ -357,6 +433,7 @@ export async function getPublicTeacherApplicationDocument(id: number) {
     mimeType: teacherPublicApplicationDocuments.mimeType,
     fileSize: teacherPublicApplicationDocuments.fileSize,
     storageKey: teacherPublicApplicationDocuments.storageKey,
+    scanStatus: teacherPublicApplicationDocuments.scanStatus,
   }).from(teacherPublicApplicationDocuments)
     .innerJoin(teacherPublicApplications, eq(teacherPublicApplications.id, teacherPublicApplicationDocuments.applicationId))
     .where(eq(teacherPublicApplicationDocuments.id, id))

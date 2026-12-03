@@ -17,6 +17,8 @@ export const ENV = {
   get s3SecretAccessKey() { return process.env.S3_SECRET_ACCESS_KEY ?? ""; },
   get s3ForcePathStyle() { return process.env.S3_FORCE_PATH_STYLE === "true"; },
   get s3ServerSideEncryption() { return process.env.S3_SERVER_SIDE_ENCRYPTION === "true"; },
+  get malwareScanUrl() { return process.env.MALWARE_SCAN_URL ?? ""; },
+  get malwareScanToken() { return process.env.MALWARE_SCAN_TOKEN ?? ""; },
   get googleMapsApiKey() { return process.env.GOOGLE_MAPS_API_KEY ?? ""; },
   get aiModel() { return process.env.AI_MODEL ?? "gpt-4o-mini"; },
   get aiApiBaseUrl() { return process.env.AI_API_BASE_URL ?? ""; },

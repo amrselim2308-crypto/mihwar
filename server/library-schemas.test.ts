@@ -59,6 +59,10 @@ describe("library request validation", () => {
     expect(libraryContributionSchema.safeParse(validContribution({ countryCode: "SA", gradeCode: "SA_I2" })).success).toBe(true);
   });
 
+  it("caps Base64 PDF payloads below the Vercel request-body ceiling", () => {
+    expect(libraryContributionSchema.safeParse(validContribution({ fileBase64: "A".repeat(4_250_001) })).success).toBe(false);
+  });
+
   it("requires affirmative rights acknowledgement and blocks teacher uploads of official textbooks", () => {
     expect(libraryContributionSchema.safeParse(validContribution({ rightsConfirmed: false })).success).toBe(false);
     expect(libraryContributionSchema.safeParse(validContribution({ category: "official_textbook" })).success).toBe(false);

@@ -1,15 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "vite build",
-  "outputDirectory": "dist/public",
-  "rewrites": [
+  "framework": "express",
+  "installCommand": "pnpm install --frozen-lockfile --prod=false",
+  "buildCommand": "pnpm exec vite build && node scripts/prepare-vercel-assets.mjs",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "public/vercel-runtime/**",
+      "maxDuration": 60
+    }
+  },
+  "crons": [
     {
-      "source": "/",
-      "destination": "/previews/mihwar_command_hub.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "path": "/api/cron/teacher-application-retention",
+      "schedule": "0 3 * * *"
     }
   ]
 }

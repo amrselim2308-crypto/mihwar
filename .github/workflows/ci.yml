@@ -24,6 +24,14 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm build
+      - name: Prepare and verify Vercel assets
+        run: |
+          node scripts/prepare-vercel-assets.mjs
+          test -f public/vercel-runtime/index.html
+          test -f public/vercel-runtime/home.html
+          test ! -f public/index.html
+      - name: Validate Vercel configuration
+        run: node --input-type=module -e "import fs from 'node:fs'; const c = JSON.parse(fs.readFileSync('vercel.json', 'utf8')); if (c.framework !== 'express' || !c.functions?.['server.ts']?.includeFiles) process.exit(1)"
       - run: pnpm preflight
         env:
           MIHWAR_CI_ONLY: "true"
