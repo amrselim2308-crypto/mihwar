@@ -1,9 +1,9 @@
-import { COOKIE_NAME } from "@shared/const";
-import { invokeLLM } from "./_core/llm";
+import { COOKIE_NAME } from "@shared/const.js";
+import { invokeLLM } from "./_core/llm.js";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { getSessionCookieOptions } from "./_core/cookies";
-import { systemRouter } from "./_core/systemRouter";
+import { getSessionCookieOptions } from "./_core/cookies.js";
+import { systemRouter } from "./_core/systemRouter.js";
 import {
   adminProcedure,
   protectedProcedure,
@@ -12,7 +12,7 @@ import {
   rateLimitedProcedure,
   rateLimitedProtectedProcedure,
   router,
-} from "./_core/trpc";
+} from "./_core/trpc.js";
 import {
   addChildProfile,
   changeBookingStatus,
@@ -42,17 +42,17 @@ import {
   createMarketplaceInquiry,
   listMarketplaceInquiries,
   updateMarketplaceInquiry,
-} from "./db";
-import { auditLog, bookingRequests, teacherReviews, paymentAttempts, teacherBlockedSlots, teacherAvailability } from "../drizzle/schema";
+} from "./db.js";
+import { auditLog, bookingRequests, teacherReviews, paymentAttempts, teacherBlockedSlots, teacherAvailability } from "../drizzle/schema.js";
 import { and, desc, eq, gte, inArray, lte } from "drizzle-orm";
-import { getDb } from "./db";
-import { canTransitionBookingStatus } from "./booking-state";
-import { libraryRouter } from "./library-router";
-import { teacherUploadMetadataSchema, createTeacherUploadTickets, finalizeTeacherUpload } from "./teacher-application-uploads";
-import { cancelUnpaidBooking, completePaidBooking, createPaymobCheckout } from "./_core/paymob";
-import { storageGetSignedUrl, storageScanObject } from "./storage";
-import { requirePermission } from "./_core/rbac";
-import { writeAuditEvent } from "./_core/audit";
+import { getDb } from "./db.js";
+import { canTransitionBookingStatus } from "./booking-state.js";
+import { libraryRouter } from "./library-router.js";
+import { teacherUploadMetadataSchema, createTeacherUploadTickets, finalizeTeacherUpload } from "./teacher-application-uploads.js";
+import { cancelUnpaidBooking, completePaidBooking, createPaymobCheckout } from "./_core/paymob.js";
+import { storageGetSignedUrl, storageScanObject } from "./storage.js";
+import { requirePermission } from "./_core/rbac.js";
+import { writeAuditEvent } from "./_core/audit.js";
 
 const supportedSubjects = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Arabic", "Islamic Education", "General Science", "Computer Science"] as const;
 const supportedCurricula = ["UAE Ministry", "Egyptian Ministry", "Saudi Ministry", "British (IGCSE/GCSE/A-Level)", "American", "IB", "CBSE", "Other"] as const;
