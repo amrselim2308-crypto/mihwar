@@ -1,5 +1,5 @@
-import { COOKIE_NAME, ONE_DAY_MS } from "@shared/const";
-import { ForbiddenError } from "@shared/_core/errors";
+import { COOKIE_NAME, ONE_DAY_MS } from "../../shared/const.js";
+import { ForbiddenError } from "../../shared/_core/errors.js";
 import { parse as parseCookieHeader } from "cookie";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
@@ -93,3 +93,4 @@ class SDKServer {
 }
 
 export const sdk = new SDKServer();
+
