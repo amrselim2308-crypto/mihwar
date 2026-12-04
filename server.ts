@@ -3,17 +3,17 @@ import express from "express";
 import path from "node:path";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { appRouter } from "./server/routers";
-import { createContext } from "./server/_core/context";
-import { registerStandaloneAuthRoutes } from "./server/_core/standaloneAuth";
-import { registerStorageProxy } from "./server/_core/storageProxy";
-import { publicPlatformScript } from "./server/_core/publicConfig";
-import { registerPaymobWebhook } from "./server/_core/paymob";
-import { requireCsrf } from "./server/_core/security";
-import { ENV } from "./server/_core/env";
-import { sql } from "drizzle-orm";
-import { deleteExpiredTeacherApplicationDocuments, getDb } from "./server/db";
-import { checkStorageConnection } from "./server/storage";
+import { appRouter } from "./server/routers.js";
+import { createContext } from "./server/_core/context.js";
+import { registerStandaloneAuthRoutes } from "./server/_core/standaloneAuth.js";
+import { registerStorageProxy } from "./server/_core/storageProxy.js";
+import { publicPlatformScript } from "./server/_core/publicConfig.js";
+import { registerPaymobWebhook } from "./server/_core/paymob.js";
+import { requireCsrf } from "./server/_core/security.js";
+import { ENV } from "./server/_core/env.js";
+import { sql } from "drizzle-orm.js";
+import { deleteExpiredTeacherApplicationDocuments, getDb } from "./server/db.js";
+import { checkStorageConnection } from "./server/storage.js";
 
 /**
  * Vercel's Express runtime invokes this exported app for dynamic requests.
