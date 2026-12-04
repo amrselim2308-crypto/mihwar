@@ -1,4 +1,4 @@
-import { COOKIE_NAME } from "@shared/const.js";
+import { COOKIE_NAME } from "../shared/const.js";
 import { invokeLLM } from "./_core/llm.js";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";

@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomUUID, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import type { Express, NextFunction, Request, Response } from "express";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
-import { COOKIE_NAME, ONE_DAY_MS } from "@shared/const";
+import { COOKIE_NAME, ONE_DAY_MS } from "../../shared/const.js";
 import { authCredentials, emailVerificationTokens, passwordResetTokens, users } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { getSessionCookieOptions } from "./cookies";
@@ -477,3 +477,4 @@ export function registerStandaloneAuthRoutes(app: Express) {
     res.json({ success: true });
   }));
 }
+

@@ -24,6 +24,15 @@ describe("self-hosted platform configuration", () => {
     await expect(listLLMModels()).rejects.toThrow("AI_API_KEY");
     expect(request).not.toHaveBeenCalled();
   });
+  it("does not retry non-retryable AI provider responses", async () => {
+    vi.stubEnv("AI_API_BASE_URL", "https://example.ai/v1");
+    vi.stubEnv("AI_API_KEY", "test-only-key");
+    const request = vi.fn(async () => new Response("unauthorized", { status: 401, statusText: "Unauthorized" }));
+    vi.stubGlobal("fetch", request);
+
+    await expect(invokeLLM({ messages: [{ role: "user", content: "hello" }] })).rejects.toThrow("401 Unauthorized");
+    expect(request).toHaveBeenCalledTimes(1);
+  });
   it.each([
     ["https://api.openai.com/v1", "https://api.openai.com/v1/chat/completions"],
     ["https://generativelanguage.googleapis.com/v1beta/openai/", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"],
@@ -54,3 +63,4 @@ describe("self-hosted platform configuration", () => {
     expect(await sdk.verifySession(token)).toBeNull();
   });
 });
+

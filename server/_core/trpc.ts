@@ -1,4 +1,4 @@
-import { NOT_ADMIN_ERR_MSG, UNAUTHED_ERR_MSG } from '@shared/const';
+import { NOT_ADMIN_ERR_MSG, UNAUTHED_ERR_MSG } from '../../shared/const.js';
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
@@ -85,3 +85,4 @@ export function rateLimitedProtectedProcedure(limit: number, windowMs = 10 * 60_
 export function rateLimitedAdminProcedure(limit: number, windowMs = 10 * 60_000) {
   return adminProcedure.use(rateLimitMiddleware(limit, windowMs));
 }
+
