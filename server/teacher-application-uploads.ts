@@ -1,8 +1,8 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import { ENV } from "./_core/env";
-import { storageCreateSignedUploadUrl, storageHeadObject, storageScanObject } from "./storage";
-import { attachPublicTeacherApplicationDocument } from "./db";
+import { ENV } from "./_core/env.js";
+import { storageCreateSignedUploadUrl, storageHeadObject, storageScanObject } from "./storage.js";
+import { attachPublicTeacherApplicationDocument } from "./db.js";
 
 export const MAX_TEACHER_DOCUMENT_BYTES = 5 * 1024 * 1024;
 export const MAX_TEACHER_VIDEO_BYTES = 100 * 1024 * 1024;

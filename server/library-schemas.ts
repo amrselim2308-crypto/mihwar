@@ -9,7 +9,7 @@ import {
   LIBRARY_TERMS,
   TEACHER_LIBRARY_CATEGORIES,
   gradeForCode,
-} from "../shared/library-catalog";
+} from "../shared/library-catalog.js";
 
 function optionValues<T extends string>(options: readonly { value: T }[]): [T, ...T[]] {
   return options.map(option => option.value) as [T, ...T[]];

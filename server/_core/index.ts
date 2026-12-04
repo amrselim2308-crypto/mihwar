@@ -2,14 +2,14 @@ import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerStandaloneAuthRoutes } from "./standaloneAuth";
-import { registerStorageProxy } from "./storageProxy";
-import { publicPlatformScript } from "./publicConfig";
-import { registerPaymobWebhook } from "./paymob";
-import { appRouter } from "../routers";
-import { createContext } from "./context";
-import { serveStatic, setupVite } from "./vite";
-import { requireCsrf } from "./security";
+import { registerStandaloneAuthRoutes } from "./standaloneAuth.js";
+import { registerStorageProxy } from "./storageProxy.js";
+import { publicPlatformScript } from "./publicConfig.js";
+import { registerPaymobWebhook } from "./paymob.js";
+import { appRouter } from "../routers.js";
+import { createContext } from "./context.js";
+import { serveStatic, setupVite } from "./vite.js";
+import { requireCsrf } from "./security.js";
 import { randomUUID } from "node:crypto";
 
 async function startServer() {

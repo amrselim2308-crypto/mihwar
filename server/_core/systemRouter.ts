@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { notifyOwner } from "./notification";
-import { adminProcedure, publicProcedure, router } from "./trpc";
-import { ENV } from "./env";
+import { notifyOwner } from "./notification.js";
+import { adminProcedure, publicProcedure, router } from "./trpc.js";
+import { ENV } from "./env.js";
 
 export const systemRouter = router({
   paymentReadiness: publicProcedure.query(() => {

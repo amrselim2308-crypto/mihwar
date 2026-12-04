@@ -1,14 +1,14 @@
 import crypto from "node:crypto";
-import { capturedPaymentMatchesAttempt, splitMinorAmount, type PaymobCallback } from "../payments/paymob-domain";
+import { capturedPaymentMatchesAttempt, splitMinorAmount, type PaymobCallback } from "../payments/paymob-domain.js";
 import type { Express, Request, Response } from "express";
 import { and, desc, eq } from "drizzle-orm";
-import { ENV } from "./env";
-import { getDb } from "../db";
-import { writeAuditEvent } from "./audit";
+import { ENV } from "./env.js";
+import { getDb } from "../db.js";
+import { writeAuditEvent } from "./audit.js";
 import {
   bookingRequests, teacherProfiles, users,
   paymentAttempts, providerWebhookEvents, financialLedgerEntries,
-} from "../../drizzle/schema";
+} from "../../drizzle/schema.js";
 
 const ALLOWED_BASE_URLS = new Set([
   "https://accept.paymob.com",

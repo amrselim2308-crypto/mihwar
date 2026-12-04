@@ -1,4 +1,4 @@
-import type { BookingRequest } from "../drizzle/schema";
+import type { BookingRequest } from "../drizzle/schema.js";
 
 export type BookingStatus = BookingRequest["status"];
 export type BookingTransitionTarget = Extract<BookingStatus, "confirmed" | "cancelled" | "completed">;
