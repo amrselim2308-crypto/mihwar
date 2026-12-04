@@ -14,12 +14,12 @@ import {
   marketplaceInquiries,
   type TeacherProfile,
   users,
-} from "../drizzle/schema";
-import { ENV } from "./_core/env";
-import { canTransitionBookingStatus, type BookingStatus, type BookingTransitionTarget } from "./booking-state";
-import type { PreparedPublicApplicationDocument } from "./teacher-application-documents";
+} from "../drizzle/schema.js";
+import { ENV } from "./_core/env.js";
+import { canTransitionBookingStatus, type BookingStatus, type BookingTransitionTarget } from "./booking-state.js";
+import type { PreparedPublicApplicationDocument } from "./teacher-application-documents.js";
 import { randomUUID } from "node:crypto";
-import { storageDeleteObject, storagePut } from "./storage";
+import { storageDeleteObject, storagePut } from "./storage.js";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 

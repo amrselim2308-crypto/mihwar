@@ -1,10 +1,10 @@
 import { NOT_ADMIN_ERR_MSG, UNAUTHED_ERR_MSG } from '../../shared/const.js';
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
-import type { TrpcContext } from "./context";
-import { requirePermission, type Permission } from "./rbac";
-import { getDb } from "../db";
-import { incrementAuthRateLimit } from "./authRateLimit";
+import type { TrpcContext } from "./context.js";
+import { requirePermission, type Permission } from "./rbac.js";
+import { getDb } from "../db.js";
+import { incrementAuthRateLimit } from "./authRateLimit.js";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
@@ -85,4 +85,3 @@ export function rateLimitedProtectedProcedure(limit: number, windowMs = 10 * 60_
 export function rateLimitedAdminProcedure(limit: number, windowMs = 10 * 60_000) {
   return adminProcedure.use(rateLimitMiddleware(limit, windowMs));
 }
-

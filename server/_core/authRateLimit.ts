@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
-import { authRateLimits } from "../../drizzle/schema";
-import type { getDb } from "../db";
+import { authRateLimits } from "../../drizzle/schema.js";
+import type { getDb } from "../db.js";
 
 const WINDOW_MS = 10 * 60_000;
 let lastCleanupAt = 0;

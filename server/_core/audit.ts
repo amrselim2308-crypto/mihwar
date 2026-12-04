@@ -1,5 +1,5 @@
-import { auditLog } from "../../drizzle/schema";
-import { getDb } from "../db";
+import { auditLog } from "../../drizzle/schema.js";
+import { getDb } from "../db.js";
 
 export type AuditOutcome = "success" | "failure";
 

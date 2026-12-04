@@ -2,15 +2,15 @@ import { createHash, createHmac, randomUUID, scrypt as scryptCallback, timingSaf
 import type { Express, NextFunction, Request, Response } from "express";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { COOKIE_NAME, ONE_DAY_MS } from "../../shared/const.js";
-import { authCredentials, emailVerificationTokens, passwordResetTokens, users } from "../../drizzle/schema";
-import { getDb } from "../db";
-import { getSessionCookieOptions } from "./cookies";
-import { sdk } from "./sdk";
-import { generateTotpSecret, verifyTotp } from "./totp";
-import { decryptTotpSecret, encryptTotpSecret } from "./totpSecretVault";
-import { getPublicAppUrl, isEmailDeliveryConfigured, sendTransactionalEmail } from "./email";
-import { clearLoginFailures, incrementAuthRateLimit, isLoginLocked, isRequestRateLimited, recordLoginFailure } from "./authRateLimit";
-import { auditLog } from "../../drizzle/schema";
+import { authCredentials, emailVerificationTokens, passwordResetTokens, users } from "../../drizzle/schema.js";
+import { getDb } from "../db.js";
+import { getSessionCookieOptions } from "./cookies.js";
+import { sdk } from "./sdk.js";
+import { generateTotpSecret, verifyTotp } from "./totp.js";
+import { decryptTotpSecret, encryptTotpSecret } from "./totpSecretVault.js";
+import { getPublicAppUrl, isEmailDeliveryConfigured, sendTransactionalEmail } from "./email.js";
+import { clearLoginFailures, incrementAuthRateLimit, isLoginLocked, isRequestRateLimited, recordLoginFailure } from "./authRateLimit.js";
+import { auditLog } from "../../drizzle/schema.js";
 
 function deriveKey(password: string, salt: string, length: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -477,4 +477,3 @@ export function registerStandaloneAuthRoutes(app: Express) {
     res.json({ success: true });
   }));
 }
-

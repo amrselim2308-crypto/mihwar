@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { gradeForCode } from "../shared/library-catalog";
-import { adminProcedure, protectedProcedure, publicProcedure, rateLimitedProtectedProcedure, router } from "./_core/trpc";
-import { getTeacherProfileForUser } from "./db";
-import { storageGetSignedUrl, storagePut } from "./storage";
+import { gradeForCode } from "../shared/library-catalog.js";
+import { adminProcedure, protectedProcedure, publicProcedure, rateLimitedProtectedProcedure, router } from "./_core/trpc.js";
+import { getTeacherProfileForUser } from "./db.js";
+import { storageGetSignedUrl, storagePut } from "./storage.js";
 import {
   createLibraryResource,
   deleteLibraryBookmark,
@@ -14,11 +14,11 @@ import {
   listPendingLibraryResources,
   reviewLibraryResource,
   saveLibraryBookmark,
-} from "./library-db";
-import { libraryContributionSchema, libraryReviewSchema, librarySearchSchema } from "./library-schemas";
-import { requirePermission } from "./_core/rbac";
-import { writeAuditEvent } from "./_core/audit";
-import type { User } from "../drizzle/schema";
+} from "./library-db.js";
+import { libraryContributionSchema, libraryReviewSchema, librarySearchSchema } from "./library-schemas.js";
+import { requirePermission } from "./_core/rbac.js";
+import { writeAuditEvent } from "./_core/audit.js";
+import type { User } from "../drizzle/schema.js";
 
 const idInput = z.object({ resourceId: z.number().int().positive() });
 const bookmarkInput = idInput.extend({ pageNumber: z.number().int().min(1).max(100_000) });

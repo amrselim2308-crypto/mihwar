@@ -3,13 +3,13 @@ import { ForbiddenError } from "../../shared/_core/errors.js";
 import { parse as parseCookieHeader } from "cookie";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
-import type { User } from "../../drizzle/schema";
-import * as db from "../db";
-import { ENV } from "./env";
+import type { User } from "../../drizzle/schema.js";
+import * as db from "../db.js";
+import { ENV } from "./env.js";
 import { randomUUID } from "node:crypto";
 import { eq, and } from "drizzle-orm";
-import { revokedSessions, users } from "../../drizzle/schema";
-import { getDb } from "../db";
+import { revokedSessions, users } from "../../drizzle/schema.js";
+import { getDb } from "../db.js";
 
 export type SessionPayload = {
   openId: string;
@@ -93,4 +93,3 @@ class SDKServer {
 }
 
 export const sdk = new SDKServer();
-

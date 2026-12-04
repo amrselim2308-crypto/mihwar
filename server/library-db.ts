@@ -1,8 +1,8 @@
 import { and, desc, eq, inArray, like, or } from "drizzle-orm";
-import { libraryBookmarks, libraryResources, teacherProfiles } from "../drizzle/schema";
-import { gradeForCode, subjectCodesForSearch } from "../shared/library-catalog";
-import { getDb } from "./db";
-import type { LibrarySearchInput, LibraryContributionInput } from "./library-schemas";
+import { libraryBookmarks, libraryResources, teacherProfiles } from "../drizzle/schema.js";
+import { gradeForCode, subjectCodesForSearch } from "../shared/library-catalog.js";
+import { getDb } from "./db.js";
+import type { LibrarySearchInput, LibraryContributionInput } from "./library-schemas.js";
 
 export function toPublicLibraryResource(row: typeof libraryResources.$inferSelect) {
   const privateFields = new Set(["storageKey", "uploaderUserId", "uploaderTeacherProfileId", "reviewerUserId", "reviewNote", "reviewedAt"]);
