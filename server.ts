@@ -135,6 +135,9 @@ app.use(
 );
 
 const runtimeHtmlDir = path.join(process.cwd(), "public", "vercel-runtime");
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(runtimeHtmlDir, "home.html"));
+});
 app.get("/404", (_req, res) => {
   res.status(404).sendFile(path.join(runtimeHtmlDir, "index.html"));
 });
