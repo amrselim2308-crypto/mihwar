@@ -11,7 +11,7 @@ import { publicPlatformScript } from "./server/_core/publicConfig.js";
 import { registerPaymobWebhook } from "./server/_core/paymob.js";
 import { requireCsrf } from "./server/_core/security.js";
 import { ENV } from "./server/_core/env.js";
-import { sql } from "drizzle-orm.js";
+import { sql } from "drizzle-orm";
 import { deleteExpiredTeacherApplicationDocuments, getDb } from "./server/db.js";
 import { checkStorageConnection } from "./server/storage.js";
 
