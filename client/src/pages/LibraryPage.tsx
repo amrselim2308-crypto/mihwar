@@ -138,6 +138,7 @@ export default function LibraryPage({ lang, setLang, user, onLogin }: SharedPage
                 </button>;
               })}
               <a className="library-category-card library-category-series" href="/literary-library"><span className="library-category-icon"><LibraryBig size={19} /></span><span className="library-category-copy"><strong>{t(lang, "Literary Library", "المكتبة الأدبية")}</strong><small>{t(lang, "Browse author folders and literary collections.", "تصفح مجلدات الكتّاب والمجموعات الأدبية.")}</small></span><span className="library-category-arrow">{lang === "ar" ? "←" : "→"}</span></a>
+              <a className="library-category-card library-category-series" href="https://ais-pre-rzwsyjr3zg745qxalrjolr-17262548843.europe-west3.run.app/library" target="_blank" rel="noopener noreferrer"><span className="library-category-icon"><BookMarked size={19} /></span><span className="library-category-copy"><strong>{t(lang, "MIHWAR Complete Library", "مكتبة مِحور الشاملة")}</strong><small>{t(lang, "Explore Mihwar books, learning stages and courses.", "استكشف كتب مِحور والمراحل الدراسية والكورسات.")}</small></span><span className="library-category-arrow" aria-label={t(lang, "Opens in a new tab", "تفتح في تبويب جديد")}>↗</span></a>
             </div>
           </section>}
 
