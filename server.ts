@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import path from "node:path";
+import { stat } from "node:fs/promises";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { appRouter } from "./server/routers.js";
@@ -135,6 +136,25 @@ app.use(
 );
 
 const runtimeHtmlDir = path.join(process.cwd(), "public", "vercel-runtime");
+const builtAssetsDir = path.join(process.cwd(), "public", "assets");
+app.get("/assets/*", async (req, res) => {
+  const relativePath = req.path.slice("/assets/".length);
+  const assetPath = path.resolve(builtAssetsDir, relativePath);
+  if (!assetPath.startsWith(`${builtAssetsDir}${path.sep}`)) {
+    res.sendStatus(404);
+    return;
+  }
+  try {
+    if (!(await stat(assetPath)).isFile()) {
+      res.sendStatus(404);
+      return;
+    }
+  } catch {
+    res.sendStatus(404);
+    return;
+  }
+  res.sendFile(assetPath, { maxAge: "1y", immutable: true });
+});
 app.get("/", (_req, res) => {
   res.sendFile(path.join(runtimeHtmlDir, "home.html"));
 });
