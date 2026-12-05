@@ -15,7 +15,7 @@
 
 /* Serene Maldives sand & light sea-mist archival reading surface */
 .aged-paper-surface {
-  background-color: #FFFFFF;
+  background-color: #D9CAA9;
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(226, 246, 247, 0.45) 0%, transparent 65%),
     radial-gradient(ellipse at 50% 100%, rgba(242, 232, 213, 0.35) 0%, transparent 65%);
@@ -36,9 +36,9 @@
 }
 
 .aged-cover-surface {
-  background-color: #FFFDF8;
+  background-color: #C8B28D;
   background-image:
-    linear-gradient(155deg, rgba(226, 246, 247, 0.55) 0%, rgba(255, 253, 248, 0.92) 48%, rgba(246, 237, 222, 0.65) 100%);
+    linear-gradient(155deg, rgba(217, 202, 169, 0.72) 0%, rgba(200, 178, 141, 0.96) 48%, rgba(185, 162, 125, 0.78) 100%);
   box-shadow:
     inset 0 0 48px rgba(11, 110, 122, 0.05),
     0 20px 48px -18px rgba(8, 79, 90, 0.18),
@@ -220,4 +220,18 @@
   width: auto;
   padding: 6px 8px;
   margin: 0;
+}
+
+
+/* Warm the remaining opaque white surfaces on light suite pages. */
+html:not(.dark) .mihwar-ecosystem [class*="bg-white"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F3F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F4F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#FAF7F0"] {
+  background-color: #D9CAA9 !important;
+  color: #203A35 !important;
+}
+html:not(.dark) .mihwar-ecosystem [class*="from-[#FFFFFF"],
+html:not(.dark) .mihwar-ecosystem [class*="to-[#FFFFFF"] {
+  background-image: linear-gradient(135deg, #C8B28D, #D9CAA9) !important;
 }
