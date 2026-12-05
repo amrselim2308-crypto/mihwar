@@ -221,3 +221,35 @@
   padding: 6px 8px;
   margin: 0;
 }
+
+
+/* Warm the reading surfaces to match Mihwar's platform beige. */
+.mihwar-ecosystem .aged-paper-surface {
+  background-color: #D9CAA9;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(11, 110, 122, 0.035) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(200, 178, 141, 0.18) 0%, transparent 65%);
+}
+.mihwar-ecosystem .aged-cover-surface {
+  background-color: #C8B28D;
+  background-image:
+    linear-gradient(155deg, rgba(217, 202, 169, 0.7) 0%, rgba(200, 178, 141, 0.96) 48%, rgba(185, 162, 125, 0.72) 100%);
+}
+html:not(.dark) .mihwar-ecosystem [class*="bg-white"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F3F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F4F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#FAF7F0"] {
+  background-color: #D9CAA9 !important;
+  color: #203A35 !important;
+}
+html:not(.dark) .mihwar-ecosystem [class*="from-[#FFFFFF"],
+html:not(.dark) .mihwar-ecosystem [class*="to-[#FFFFFF"] {
+  background-image: linear-gradient(135deg, #C8B28D, #D9CAA9) !important;
+}
+@media print {
+  .mihwar-ecosystem .aged-paper-surface,
+  .mihwar-ecosystem .aged-cover-surface {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+}
