@@ -235,3 +235,11 @@ html:not(.dark) .mihwar-ecosystem [class*="from-[#FFFFFF"],
 html:not(.dark) .mihwar-ecosystem [class*="to-[#FFFFFF"] {
   background-image: linear-gradient(135deg, #C8B28D, #D9CAA9) !important;
 }
+
+
+html:not(.dark) .mihwar-ecosystem :is(.aged-paper-surface, .aged-cover-surface, [class*="bg-white"], [class*="bg-[#F3F8F8"], [class*="bg-[#F4F8F8"], [class*="bg-[#FAF7F0"], [class*="from-[#FFFFFF"]) :is(h1, h2, h3, h4) {
+  color: #203A35 !important;
+}
+html:not(.dark) .mihwar-ecosystem :is(.aged-paper-surface, .aged-cover-surface, [class*="bg-white"], [class*="bg-[#F3F8F8"], [class*="bg-[#F4F8F8"], [class*="bg-[#FAF7F0"], [class*="from-[#FFFFFF"]) p {
+  color: #405A52 !important;
+}
