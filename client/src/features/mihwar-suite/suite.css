@@ -238,16 +238,16 @@
 }
 
 /* Replace opaque white and cool-white suite canvases with warm beige. */
-.mihwar-ecosystem [class*="bg-white"],
-.mihwar-ecosystem [class*="bg-[#F3F8F8"],
-.mihwar-ecosystem [class*="bg-[#F4F8F8"],
-.mihwar-ecosystem [class*="bg-[#FAF7F0"] {
+html:not(.dark) .mihwar-ecosystem [class*="bg-white"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F3F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F4F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#FAF7F0"] {
   background-color: #D9CAA9 !important;
   color: #203A35 !important;
 }
 
-.mihwar-ecosystem [class*="from-[#FFFFFF"],
-.mihwar-ecosystem [class*="to-[#FFFFFF"] {
+html:not(.dark) .mihwar-ecosystem [class*="from-[#FFFFFF"],
+html:not(.dark) .mihwar-ecosystem [class*="to-[#FFFFFF"] {
   background-image: linear-gradient(135deg, #C8B28D, #D9CAA9) !important;
 }
 
